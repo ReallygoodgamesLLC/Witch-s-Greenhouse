@@ -367,6 +367,11 @@ img{-webkit-user-drag:none;user-select:none}
 .hbplay span{font-family:var(--display);font-size:30px;line-height:1;text-shadow:0 3px 0 var(--green-deep)}
 .hbplay small{font-size:12px;font-weight:900}
 .hbplay:active{transform:translateY(2px)}
+.namebox{display:flex;flex-direction:column;gap:6px;width:100%}
+.namebox label{font-weight:900;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold)}
+.namebox input{font-family:var(--display);font-size:24px;padding:10px 14px;border-radius:14px;border:3px solid var(--gold-2);background:var(--cream);color:#3a2412;width:100%;box-sizing:border-box;-webkit-user-select:text;user-select:text}
+.namebox input:focus{outline:3px solid #fff;outline-offset:2px}
+.namebox small{font-weight:700;color:var(--muted);font-size:12.5px}
 .shtabs{display:flex;gap:6px;margin:2px 0 8px}
 .shtabs button{flex:1;min-height:40px;border-radius:12px;border:3px solid var(--gold-deep);background:var(--wood-2);color:var(--cream);font-family:var(--display);font-size:17px;cursor:pointer}
 .shtabs button[aria-selected="true"]{background:var(--gold);color:#3a1f0e;border-color:var(--gold-hi)}
@@ -401,6 +406,11 @@ img{-webkit-user-drag:none;user-select:none}
 .gw-track::-webkit-scrollbar{display:none}
 .gw-card{flex:none;width:min(600px,72vw);height:min(100%,calc(min(600px,72vw) * .62));scroll-snap-align:center;border-radius:24px;overflow:hidden;position:relative;border:5px solid var(--gold);box-shadow:0 6px 0 #b8860b,0 16px 30px rgba(0,0,0,.6);background:#000;transition:transform .25s,opacity .25s}
 .gw-card svg.scene{position:absolute;inset:0;width:100%;height:100%}
+.gw-card img.scene{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+button.gw-card{padding:0;font:inherit;cursor:pointer;text-align:left}
+button.gw-card:focus-visible{outline:4px solid #fff;outline-offset:3px}
+.gw-card .chip.open{background:linear-gradient(180deg,#ffe27a,#f0a500);color:#4a2a00;border-color:#8a5a00}
+.gw-card .veil{pointer-events:none}
 .gw-card .veil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,4,20,0) 40%,rgba(10,4,20,.85))}
 .gw-card .lock{position:absolute;left:50%;top:40%;transform:translate(-50%,-50%);width:76px;height:76px;border-radius:50%;background:rgba(20,8,30,.6);border:4px solid var(--gold-hi);display:flex;align-items:center;justify-content:center}
 .gw-card .lock svg{width:38px;height:42px}
@@ -766,6 +776,7 @@ body:has(#app.lv-twilight #levelView:not([hidden])) .backdrop{background-image:r
    The app keeps a strip at the top (and bottom) for its own buttons. The board sits in the middle of the
    screen, clear of those corner buttons, so it can grow up into that strip. */
 :root{--sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px)}
+html.native{--sat:0px}
 @media (orientation: landscape) and (min-aspect-ratio: 5/4) {
   #app[class*="lv-"]:has(#levelView:not([hidden])) .levelview{
     margin-top:calc(-8px - var(--sat));margin-bottom:calc(-8px - var(--sab));
@@ -802,7 +813,8 @@ body:has(#app.lv-twilight #levelView:not([hidden])) .backdrop{background-image:r
 .rotate{display:none}
 /* Tablets (iPad): bigger buttons on the greenhouse screen so they're easy to tap */
 @media (orientation: landscape) and (min-height: 700px) and (min-width: 1000px) {
-  #app.home-mode .hud{zoom:1.35}
+  #app.home-mode .hud{zoom:1.35;top:calc((max(8px, var(--sat) * 0.5 - 18px) - var(--sat) + 10px) / 1.35)!important}
+  html.native #app.home-mode .hud{top:14px!important}
   .hbleft,.hbplay{zoom:1.35}
   .storesheet{zoom:1.25}
 }
@@ -900,6 +912,64 @@ body:has(#app.lv-twilight #levelView:not([hidden])) .backdrop{background-image:r
 .wb-bar{height:16px;border-radius:8px;background:#e0c89a;border:2px solid #a8742e;overflow:hidden}
 .wb-bar i{display:block;height:100%;background:linear-gradient(90deg,#6fd35a,#2f9a3e);transition:width 1s ease-out}
 .wb-home{width:170px;font-size:20px}
+/* ---------- store: side drawer ---------- */
+.storesheet{left:auto;right:0;top:0;bottom:0;transform:none;width:min(560px, 48vw);max-height:none;border-radius:0;border:none;border-left:5px solid var(--gold);background:linear-gradient(#3a1e4a,#24122e);box-shadow:-20px 0 40px rgba(0,0,0,.5);padding:calc(12px + var(--sat)) max(16px, env(safe-area-inset-right,0px)) calc(12px + var(--sab)) 16px;animation:drawerIn .3s cubic-bezier(.2,1,.4,1);zoom:1!important;z-index:7;gap:10px}
+@keyframes drawerIn{from{transform:translateX(100%)}to{transform:none}}
+@media (prefers-reduced-motion: reduce){.storesheet{animation:none}}
+.storesheet .sh-head{gap:10px}
+.storesheet .sh-head h3{font-size:28px;flex:1}
+.shcoins{display:flex;align-items:center;gap:6px;background:rgba(0,0,0,.35);border:3px solid var(--gold-2);border-radius:999px;padding:3px 12px;color:#fff;font-family:var(--display);font-size:18px}
+.shcoins img{width:20px;height:20px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.storesheet .iconx{width:44px;height:44px;background:#f8efd8;color:#4a2a14;border:3px solid #8a5a2a;font-weight:900;font-size:18px}
+.storesheet .shtabs{gap:8px;margin:0}
+.storesheet .shtabs button{min-height:48px;border-radius:14px;border:2px solid rgba(255,255,255,.18);background:rgba(255,255,255,.08);color:#e8dcff;display:flex;align-items:center;justify-content:center;gap:6px}
+.storesheet .shtabs button i{font-style:normal;font-size:18px}
+.storesheet .shtabs button[aria-selected="true"]{background:linear-gradient(#ffe27a,#f0a500);color:#4a2a00;border-color:#8a5a00}
+.sdeal{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:linear-gradient(90deg,#8a2a5a,#5a2a8a);border:3px solid #ffb0d8;border-radius:16px;padding:6px 12px;color:#fff;cursor:pointer;font:inherit}
+.sdeal img{height:58px;width:52px;object-fit:contain;filter:drop-shadow(0 4px 4px rgba(0,0,0,.4))}
+.sdeal b{font-family:var(--display);font-weight:400;font-size:18px;display:block}
+.sdeal s{opacity:.7}
+.sdeal .dt{margin-left:auto;text-align:right;font-size:12px;font-weight:700;white-space:nowrap}
+.sdeal .dt em{display:block;font-style:normal;font-family:var(--display);font-size:18px;color:#ffe27a}
+.sdeal:focus-visible,.dcard:focus-visible,.sbuy button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.storesheet .sh-tip{color:#cbb6e6}
+.wares.plantwares{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.dcard{position:relative;display:flex;flex-direction:column;align-items:center;height:clamp(150px, 26vh, 200px);padding:0;border-radius:16px;background:radial-gradient(circle at 50% 35%,#fff6e0,#e8d2a8);border:3px solid #c89a4a;overflow:hidden;cursor:pointer;font:inherit;color:inherit}
+.dcard img.dthumb{flex:1 1 0;height:auto;min-height:0;width:100%;object-fit:contain;padding:8px 8px 2px;background:none;filter:drop-shadow(0 6px 4px rgba(80,40,10,.3))}
+.dcard .bar{flex:none!important;height:auto!important;width:100%;box-sizing:border-box;border:0;border-radius:0;background:#4a2a14;color:#fff;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 20px}
+.dcard .bar b{font-size:13px;font-weight:900;text-align:left;line-height:1.15}
+.dcard .price{display:flex;align-items:center;gap:4px;font-family:var(--display);font-size:16px;color:#ffe27a;white-space:nowrap}
+.dcard .price img{width:17px;height:17px}
+.dcard .price s{color:#d8c8b0;font-size:12px;margin-right:2px}
+.dcard .badges{position:absolute;top:7px;left:7px;display:flex;gap:4px}
+.dcard .badges i{font-style:normal;min-width:22px;height:22px;padding:0 5px;border-radius:999px;background:rgba(74,42,20,.85);color:#fff;font-size:11px;font-weight:900;display:flex;align-items:center;justify-content:center}
+.dcard .chip{position:absolute;top:7px;right:7px;border-radius:999px;padding:3px 9px;font-size:11px;font-weight:900;color:#fff;background:#3a9a3a}
+.dcard .chip.own{background:#5a7ab8}.dcard .chip.deal{background:#c83a7a}
+.dcard.sel{border-color:#ffe27a;box-shadow:0 0 0 4px rgba(255,226,122,.5)}
+.dcard.poor{filter:saturate(.75)}
+.dcard.placed .price{color:#8ee07a;font-family:inherit;font-size:12px;font-weight:900}
+.dcard.ready .price{color:#bfe9ff;font-family:inherit;font-size:12px;font-weight:900}
+.sh-key{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;padding:8px 12px;border-radius:12px;background:rgba(255,255,255,.07);border:2px solid rgba(255,255,255,.14);font-size:13px;font-weight:800;color:#e8dcff}
+.sh-key .kt{color:#ffe27a}
+.sh-key span{display:flex;align-items:center;gap:5px}
+.sh-key i{font-style:normal;min-width:22px;height:22px;border-radius:999px;background:#4a2a14;color:#fff;font-size:11px;font-weight:900;display:flex;align-items:center;justify-content:center}
+.sbuy{position:sticky;bottom:0;display:flex;gap:8px;padding-top:6px;background:linear-gradient(rgba(36,18,46,0),#24122e 30%)}
+.sbuy-go{flex:1;min-height:54px;border-radius:14px;background:linear-gradient(#7ad46a,#3a9a3a);border:3px solid #1e5a1e;color:#fff;font-family:var(--display);font-size:20px;display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;box-shadow:0 4px 0 #1e5a1e}
+.sbuy-go img{width:22px;height:22px}
+.sbuy-go.short{background:linear-gradient(#b8a8c8,#8a7a9a);border-color:#4a3a5a;box-shadow:0 4px 0 #4a3a5a}
+.sbuy-x{min-height:54px;padding:0 16px;border-radius:14px;background:rgba(255,255,255,.1);border:2px solid rgba(255,255,255,.25);color:#e8dcff;font-weight:900;cursor:pointer}
+body.store-open #app.home-mode .hud{visibility:hidden}
+@media (max-height: 500px) {
+  .storesheet{gap:7px}
+  .storesheet .sh-head h3{font-size:22px}
+  .storesheet .iconx{width:38px;height:38px}
+  .storesheet .shtabs button{min-height:40px;font-size:15px}
+  .sdeal{padding:3px 10px;gap:8px}.sdeal img{height:40px;width:38px}.sdeal b{font-size:15px}.sdeal .dt em{font-size:15px}
+  .storesheet #decorTip{display:none}
+  .sbuy-go,.sbuy-x{min-height:46px}
+}
+.pvlabel{position:fixed;z-index:6;transform:translate(-50%,-100%);background:rgba(30,15,40,.88);color:#ffe27a;border:2px solid #ffe27a;border-radius:999px;padding:5px 14px;font-weight:900;font-size:14px;white-space:nowrap;pointer-events:none}
 </style>
 
 <div class="backdrop" style="background-image:url(img/title.png)"></div>
@@ -935,8 +1005,9 @@ body:has(#app.lv-twilight #levelView:not([hidden])) .backdrop{background-image:r
     </div>
     <button type="button" class="hbplay" id="homePlay"><span>Play</span><small>Level 1</small></button>
     <div class="storesheet" id="storeSheet" hidden>
-      <div class="sh-head"><h3>Greenhouse Store</h3><button type="button" class="iconx" id="storeClose" aria-label="Close the store">✕</button></div>
-      <div class="shtabs" role="tablist" aria-label="Store sections"><button type="button" role="tab" id="tabRestore" aria-selected="true">Restore</button><button type="button" role="tab" id="tabDecor" aria-selected="false">Decor</button><button type="button" role="tab" id="tabFurn" aria-selected="false">Furniture</button></div>
+      <div class="sh-head"><h3>Store</h3><span class="shcoins"><img src="img/h_coin.png" alt=""><b id="storeCoins">0</b><span class="sr">coins</span></span><button type="button" class="iconx" id="storeClose" aria-label="Close the store">✕</button></div>
+      <div class="shtabs" role="tablist" aria-label="Store sections"><button type="button" role="tab" id="tabRestore" aria-selected="true"><i aria-hidden="true">🔨</i>Restore</button><button type="button" role="tab" id="tabDecor" aria-selected="false"><i aria-hidden="true">🌿</i>Plants</button><button type="button" role="tab" id="tabFurn" aria-selected="false"><i aria-hidden="true">🛋️</i>Decor</button></div>
+      <button type="button" class="sdeal" id="storeDeal" hidden></button>
       <div class="sh-next" id="storeNext"></div>
       <div class="meters" id="meters">
         <div class="meter"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3l7 7-3 1-5-5z" fill="#c8913e"/><path d="M13 6l5 5-6 7c-2 2-6 2-8 0-2-2-2-6 0-8z" fill="#e7b65a"/><path d="M5 19l-2 2" stroke="#e7b65a" stroke-width="2"/></svg><span class="ml">Tidy</span><div class="bar"><i id="tidyBar"></i></div><span id="tidyCount">0/0</span></div>
@@ -944,9 +1015,12 @@ body:has(#app.lv-twilight #levelView:not([hidden])) .backdrop{background-image:r
       </div>
       <p class="sh-tip">Every Garden level you win tidies one spot. Coins buy the items.</p>
       <div class="wares" id="storeItems"></div>
-      <p class="sh-tip" id="decorTip" hidden>Buy with coins and it appears in your greenhouse. Drag it anywhere you like. Tap it to put it away.</p>
+      <p class="sh-tip" id="decorTip" hidden>Tap something to see it in your greenhouse first.</p>
+      <div class="sh-key" id="decorKey" hidden><span class="kt">Where it fits:</span><span><i>F</i>Floor</span><span><i>B</i>Potting bench</span><span><i>D</i>Desk</span><span><i>S</i>Shelves or plant stand</span></div>
       <div class="wares plantwares" id="decorItems" hidden></div>
+      <div class="sbuy" id="storeBuy" hidden><button type="button" class="sbuy-go" id="storeBuyBtn"></button><button type="button" class="sbuy-x" id="storeBuyCancel">Cancel</button></div>
     </div>
+    <div class="pvlabel" id="pvLabel" hidden></div>
     <button type="button" class="putaway" id="putAway" hidden aria-label="Put it away"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><radialGradient id="paR" cx=".4" cy=".3" r=".8"><stop offset="0" stop-color="#fff8e8"/><stop offset="1" stop-color="#e8cf9e"/></radialGradient></defs><circle cx="50" cy="50" r="46" fill="url(#paR)" stroke="#8a5a2a" stroke-width="5"/><rect x="27" y="24" width="46" height="52" rx="5" fill="#9a6232" stroke="#4a2a10" stroke-width="3"/><rect x="31" y="29" width="17" height="38" rx="2" fill="#b8783e" stroke="#4a2a10" stroke-width="2"/><rect x="52" y="29" width="17" height="38" rx="2" fill="#b8783e" stroke="#4a2a10" stroke-width="2"/><circle cx="45" cy="48" r="2.4" fill="#ffd23f" stroke="#6a4a00"/><circle cx="55" cy="48" r="2.4" fill="#ffd23f" stroke="#6a4a00"/><rect x="25" y="20" width="50" height="6" rx="2" fill="#7a4a1e" stroke="#4a2a10" stroke-width="2"/><path d="M31 76 v5 M69 76 v5" stroke="#4a2a10" stroke-width="4" stroke-linecap="round"/></svg></button>
     <div class="placebar" id="placeBar" hidden><span id="placeText">Tap a glowing spot to place your plant</span><button type="button" id="placeCancel">Cancel</button></div>
     <div class="picker" id="picker" hidden></div>
@@ -1184,7 +1258,71 @@ function load(data) {
     }
   }
 }
-function save() { try { localStorage.setItem(SAVE_KEY, JSON.stringify(S)); } catch (e) {} }
+function save() { S.savedAt = Date.now(); try { localStorage.setItem(SAVE_KEY, JSON.stringify(S)); } catch (e) {} GC.dirty = true; }
+
+/* ---------- Player name, Game Center sign-in and cloud saves (iPhone/iPad app only) ---------- */
+const GC_ENABLED = false;   // Game Center is switched off for now; set to true when it's set up at Apple
+const GC = { plugin: null, player: null, dirty: false, busy: false };
+const isNativeApp = () => !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
+// In the iPhone/iPad app there's no claude.ai strip at the top: lay out as if the top inset were zero (the status bar is hidden).
+if (isNativeApp()) document.documentElement.classList.add('native');
+function gcPlugin() {
+  if (!GC_ENABLED) return null;
+  if (GC.plugin || !isNativeApp()) return GC.plugin;
+  try { GC.plugin = window.Capacitor.registerPlugin ? window.Capacitor.registerPlugin('GameCenter') : window.Capacitor.Plugins.GameCenter; } catch (e) { GC.plugin = null; }
+  return GC.plugin;
+}
+const cleanName = (n) => String(n || '').replace(/[^A-Za-z0-9 _]/g, '').replace(/\s+/g, ' ').trim().slice(0, 16);
+function askName(after, changing) {
+  const body = document.createElement('div'); body.className = 'namebox';
+  body.innerHTML = '<label for="nameIn">Your name</label><input id="nameIn" type="text" maxlength="16" autocomplete="nickname" autocapitalize="words" spellcheck="false"><small id="nameHint">3 to 16 letters or numbers. Shown on leaderboards later.</small>';
+  const inp = body.querySelector('input');
+  inp.value = S.username || cleanName(GC.player && (GC.player.alias || GC.player.displayName)) || ('Witch' + (1000 + rand(9000)));
+  const done = () => {
+    const n = cleanName(inp.value);
+    if (n.length < 3) { $('nameHint').textContent = 'Please use at least 3 letters or numbers.'; $('nameHint').style.color = '#ff9a8a'; sfx.bad(); return; }
+    S.username = n; save(); closeModal(); renderHud(); toast(changing ? 'Name changed to ' + n + '.' : 'Welcome to the greenhouse, ' + n + '!'); if (after) after();
+  };
+  modal({ title: changing ? 'Change your name' : 'What should we call you?', sub: changing ? '' : 'Pick a name for your witch.', body, buttons: [{ label: 'Save', onClick: done }].concat(changing ? [{ label: 'Cancel', alt: true, onClick: closeModal }] : []) });
+  inp.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); done(); } });
+  setTimeout(() => { try { inp.focus(); inp.select(); } catch (e) {} }, 80);
+}
+async function gcSignIn(manual) {
+  const p = gcPlugin(); if (!p) return null;
+  try {
+    const info = await p.signIn();
+    if (info && info.signedIn) { GC.player = info; S.gcId = info.playerId; if (!S.username && info.alias) { /* offer their Game Center nickname when they pick a name */ } await gcSync(); return info; }
+  } catch (e) { if (manual) toast('Game Center sign-in did not finish. You can sign in from the iPhone Settings app under Game Center.'); }
+  return null;
+}
+// Compare this device's progress with the Game Center copy and keep the newer one.
+async function gcSync() {
+  const p = gcPlugin(); if (!p || !GC.player || GC.busy) return; GC.busy = true;
+  try {
+    const r = await p.loadGame({ name: 'progress' });
+    let cloud = null; if (r && r.found && r.data) { try { cloud = JSON.parse(r.data); } catch (e) { cloud = null; } }
+    const fresh = !S.savedAt || (S.level <= 1 && !Object.keys(S.stars || {}).length);
+    if (cloud && cloud.merge && (cloud.savedAt || 0) > (S.savedAt || 0) + 5000) {
+      if (fresh) { useCloud(cloud); return; }
+      GC.busy = false;
+      modal({ title: 'Saved progress found', sub: 'Game Center has progress from ' + new Date(cloud.savedAt).toLocaleString() + ' (level ' + (cloud.level || 1) + '). This device is on level ' + S.level + '.', buttons: [
+        { label: 'Use Game Center progress', onClick: () => { closeModal(); useCloud(cloud); } },
+        { label: 'Keep this device', alt: true, onClick: () => { closeModal(); GC.dirty = true; gcPush(); } }
+      ] });
+      return;
+    }
+    GC.dirty = true; GC.busy = false; await gcPush();
+  } catch (e) { GC.busy = false; }
+}
+function useCloud(cloud) { try { localStorage.setItem(SAVE_KEY, JSON.stringify(cloud)); } catch (e) {} location.reload(); }
+async function gcPush() {
+  const p = gcPlugin(); if (!p || !GC.player || !GC.dirty || GC.busy) return;
+  GC.busy = true; GC.dirty = false;
+  try { await p.saveGame({ name: 'progress', data: JSON.stringify(S) }); } catch (e) { GC.dirty = true; }
+  GC.busy = false;
+}
+setInterval(() => gcPush(), 20000);
+document.addEventListener('visibilitychange', () => { if (document.hidden) gcPush(); });
 
 /* ---------- Sound ---------- */
 let AC = null;
@@ -1342,6 +1480,7 @@ function renderHud() {
   if (typeof updateHomeBadge === 'function') updateHomeBadge();
   $('hudEnergy').textContent = S.energy + '/' + ENERGY_MAX;
   $('hudCoins').textContent = fmt(S.coins);
+  const sc = document.getElementById('storeCoins'); if (sc) sc.textContent = fmt(S.coins);
 }
 function gainEnergy(n, fromRect) {
   const pill = $('energyPill');
@@ -3210,7 +3349,7 @@ function ensure3D() {
   use3D = false;
   try {
     const t = document.createElement('canvas'); if (!window.Home3D || !(t.getContext('webgl2') || t.getContext('webgl'))) throw new Error('no webgl');
-    Home3D.init($('scene3d'), { onWater: (c) => { if (!c || $('home').hidden) return; FX.burst(c.x, c.y - 20, ['#9fd4ff', '#ffffff', '#8ee07a', '#ffe08a'], 16, 0.9); FX.ring(c.x, c.y, '#9fd4ff', 40, 4); }, onTap: tap3D, canDrag: () => !placing && !restoring, onDragStart: (item) => { sfx.tap(); haptic('tick'); if (item) selectDecor(item.slice(6)); }, onDecorMove: (id, pos, c) => { decorState().placed[id] = pos; save(); sfx.swap(); haptic('land'); if (c) FX.ring(c.x, c.y + 20, '#ffe08a', 40, 4); }, onVanish: (p) => { const i = vanishN++; FX.burst(p.x, p.y, ['#fff3c4', '#ffffff', '#c8b89a'], 18, 1); FX.ring(p.x, p.y, '#fff3c4', 40, 4); tone(1200 + i * 90, 0.12, 'triangle', 0.06); haptic('tick'); } });
+    Home3D.init($('scene3d'), { onWater: (c) => { if (!c || $('home').hidden) return; FX.burst(c.x, c.y - 20, ['#9fd4ff', '#ffffff', '#8ee07a', '#ffe08a'], 16, 0.9); FX.ring(c.x, c.y, '#9fd4ff', 40, 4); }, onTap: tap3D, canDrag: () => !placing && !restoring, onDragStart: (item) => { sfx.tap(); haptic('tick'); if (item) selectDecor(item.slice(6)); }, onDecorMove: (id, pos, c, fromOn) => { decorState().placed[id] = pos; save(); sfx.swap(); haptic('land'); if (c) FX.ring(c.x, c.y + 20, '#ffe08a', 40, 4); if (pos.on || fromOn || id === 'spiralstand') { set3D({}); selectDecor(id); } }, onFurnDragStart: () => { sfx.tap(); haptic('tick'); selectDecor(null); }, onFurnMove: (key, pos, c) => { const ds = decorState(); ds.furn = ds.furn || {}; ds.furn[key] = pos; save(); sfx.swap(); haptic('land'); if (c) FX.ring(c.x, c.y + 20, '#ffe08a', 50, 5); set3D({}); }, onVanish: (p) => { const i = vanishN++; FX.burst(p.x, p.y, ['#fff3c4', '#ffffff', '#c8b89a'], 18, 1); FX.ring(p.x, p.y, '#fff3c4', 40, 4); tone(1200 + i * 90, 0.12, 'triangle', 0.06); haptic('tick'); } });
     use3D = true;
   } catch (e) { console.warn('3D greenhouse unavailable, using the drawn one', e); }
   $('home').classList.toggle('is3d', use3D);
@@ -3219,7 +3358,7 @@ function ensure3D() {
 function set3D(opts) {
   const cur = homeStage(); const t = S.home.tidy || 0; const seen = Math.min(S.home.seenTidy || 0, t);
   vanishN = 0;
-  Home3D.set({ stage: cur, owned: Object.assign({}, S.home.owned || {}), junk: stageJunk(cur), tidy: t, vanishFrom: t > seen ? seen : undefined, reveal: opts.item, decor: Object.assign({}, decorState().placed), spots: placing ? freeSpots(placing) : undefined });
+  Home3D.set({ stage: cur, owned: Object.assign({}, S.home.owned || {}), junk: stageJunk(cur), tidy: t, vanishFrom: t > seen ? seen : undefined, reveal: opts.item, decor: Object.assign({}, decorState().placed), furn: Object.assign({}, decorState().furn || {}), spots: placing ? freeSpots(placing) : undefined });
 }
 function tap3D(kind, info, item) {
   initAudio(); if (restoring) return;
@@ -3358,14 +3497,21 @@ function itemThumbSafe(it) {
 /* ---------- decor plants (realistic 3D, bought with coins) ---------- */
 const PLANT_DECOR = [
   { id: 'snake', name: 'Snake Plant', price: 80 }, { id: 'cactus', name: 'Moon Cactus', price: 90 }, { id: 'monstera', name: 'Monstera', price: 120 },
-  { id: 'pothos', name: 'Hanging Pothos', price: 150, hang: true }, { id: 'glowcap', name: 'Glowcap Mushrooms', price: 200 }, { id: 'pumpkin', name: 'Pumpkin Planter', price: 250 },
-  { id: 'bat', name: 'Bat Flower', price: 300 }, { id: 'lantern', name: 'Lantern Lily', price: 350 }, { id: 'crystal', name: 'Crystal Fern', price: 400 },
-  { id: 'bonsai', name: 'Bonsai Tree', price: 500 }, { id: 'mandrake', name: 'Mandrake', price: 600 }, { id: 'moonarch', name: 'Moonflower Arch', price: 800 }
+  { id: 'teacup', name: 'Teacup Moss', price: 140 }, { id: 'pothos', name: 'Hanging Pothos', price: 150, hang: true }, { id: 'pixie', name: 'Pixie Cap Mushrooms', price: 160 },
+  { id: 'moonstone', name: 'Moonstone Succulents', price: 180 }, { id: 'glowcap', name: 'Glowcap Mushrooms', price: 200 }, { id: 'flytrap', name: 'Venus Flytrap', price: 220 },
+  { id: 'pumpkin', name: 'Pumpkin Planter', price: 250 }, { id: 'thimble', name: 'Witch\u2019s Thimble', price: 260 }, { id: 'bat', name: 'Bat Flower', price: 300 },
+  { id: 'lantern', name: 'Lantern Lily', price: 350 }, { id: 'pitcher', name: 'Pitcher Plant', price: 380 }, { id: 'crystal', name: 'Crystal Fern', price: 400 },
+  { id: 'ivytrellis', name: 'Spider Ivy Trellis', price: 450 }, { id: 'bonsai', name: 'Bonsai Tree', price: 500 }, { id: 'ghostorchid', name: 'Ghost Orchid', price: 550 },
+  { id: 'mandrake', name: 'Mandrake', price: 600 }, { id: 'dragon', name: 'Dragon\u2019s Blood Tree', price: 650 }, { id: 'midnightrose', name: 'Midnight Rose Bush', price: 700 },
+  { id: 'moonarch', name: 'Moonflower Arch', price: 800 }
 ];
 const FURNITURE = [
-  { id: 'catbed', name: 'Cozy Cat Bed', price: 150, furn: true }, { id: 'floorlamp', name: 'Lantern Lamp', price: 220, furn: true }, { id: 'bench', name: 'Garden Bench', price: 300, furn: true },
-  { id: 'teatable', name: 'Tea Table', price: 350, furn: true }, { id: 'peacock', name: 'Wicker Peacock Chair', price: 450, furn: true }, { id: 'apothecary', name: 'Apothecary Cabinet', price: 600, furn: true },
-  { id: 'bookcase', name: 'Spellbook Shelf', price: 700, furn: true }, { id: 'bigcauldron', name: 'Bubbling Cauldron', price: 900, furn: true }
+  { id: 'catbed', name: 'Cozy Cat Bed', price: 150, furn: true }, { id: 'fairylights', name: 'Fairy-Light Garland', price: 180, furn: true, hang: true }, { id: 'rainbarrel', name: 'Rain Barrel', price: 200, furn: true },
+  { id: 'floorlamp', name: 'Lantern Lamp', price: 220, furn: true }, { id: 'herbrack', name: 'Herb Drying Rack', price: 240, furn: true, hang: true }, { id: 'spiralstand', name: 'Spiral Plant Stand', price: 280, furn: true, holds: true },
+  { id: 'bench', name: 'Garden Bench', price: 300, furn: true }, { id: 'nookrug', name: 'Reading Nook Rug', price: 320, furn: true }, { id: 'teatable', name: 'Tea Table', price: 350, furn: true },
+  { id: 'owlperch', name: 'Owl Perch', price: 380, furn: true }, { id: 'rocker', name: 'Rocking Chair', price: 420, furn: true }, { id: 'peacock', name: 'Wicker Peacock Chair', price: 450, furn: true },
+  { id: 'crystalball', name: 'Crystal Ball', price: 500, furn: true }, { id: 'globe', name: 'Star-Chart Globe', price: 550, furn: true }, { id: 'apothecary', name: 'Apothecary Cabinet', price: 600, furn: true },
+  { id: 'potionshelf', name: 'Potion Shelf', price: 650, furn: true }, { id: 'bookcase', name: 'Spellbook Shelf', price: 700, furn: true }, { id: 'bigcauldron', name: 'Bubbling Cauldron', price: 900, furn: true }
 ];
 const ALL_DECOR = () => PLANT_DECOR.concat(FURNITURE);
 const decorState = () => (S.decor = S.decor || { owned: {}, placed: {} });
@@ -3381,18 +3527,57 @@ function setStoreTab(t) {
   $('tabRestore').setAttribute('aria-selected', String(t === 'restore')); $('tabDecor').setAttribute('aria-selected', String(t === 'decor')); $('tabFurn').setAttribute('aria-selected', String(t === 'furn'));
   ['storeNext', 'meters', 'storeItems'].forEach((id) => { $(id).hidden = dec; }); $('storeSheet').querySelector('.sh-tip:not(#decorTip)').hidden = dec;
   $('decorTip').hidden = !dec; $('decorItems').hidden = !dec;
+  clearPreview(); renderDeal(); $('decorKey').hidden = true; $('storeCoins').textContent = fmt(S.coins);
   if (dec) renderDecor(); else renderStore();
 }
+// One item a day is 30% off.
+function dealToday() {
+  const d = new Date(); const key = d.getFullYear() * 400 + d.getMonth() * 32 + d.getDate(); const ds = decorState();
+  const all = ALL_DECOR(); const start = (key * 2654435761 % 4294967296) % all.length; let item = null;
+  for (let k = 0; k < all.length && !item; k++) { const c = all[(start + k) % all.length]; if (!ds.owned[c.id]) item = c; } if (!item) return null;
+  return { item, price: Math.max(10, Math.round(item.price * 0.7 / 10) * 10) };
+}
+const priceOf = (d) => { const dl = dealToday(); return dl && dl.item.id === d.id ? dl.price : d.price; };
+function dealLeft() { const n = new Date(), m = new Date(n.getFullYear(), n.getMonth(), n.getDate() + 1); const t = Math.max(0, m - n); return Math.floor(t / 3600000) + 'h ' + Math.floor(t / 60000) % 60 + 'm'; }
+function renderDeal() {
+  const el = $('storeDeal'); const dl = dealToday(); const dec = storeTab !== 'restore';
+  if (!dl || !dec) { el.hidden = true; return; }
+  el.hidden = false; el.innerHTML = '<img alt="" src="img/decor/p_' + dl.item.id + '.png"><div><b></b><span><s></s> \u2192 <span class="np"></span> coins</span></div><div class="dt">ends in<em></em></div>';
+  el.querySelector('b').textContent = 'Today\u2019s deal: ' + dl.item.name; el.querySelector('s').textContent = fmt(dl.item.price); el.querySelector('.np').textContent = fmt(dl.price); el.querySelector('em').textContent = dealLeft();
+  el.setAttribute('aria-label', 'Today\u2019s deal: ' + dl.item.name + ' for ' + dl.price + ' coins instead of ' + dl.item.price + '. Tap to see it.');
+}
+let pvId = null, pvRaf = 0;
+function clearPreview() { pvId = null; cancelAnimationFrame(pvRaf); $('pvLabel').hidden = true; $('storeBuy').hidden = true; if (use3D) Home3D.preview(null); document.querySelectorAll('.dcard.sel').forEach((c) => c.classList.remove('sel')); }
+function showPreview(d) {
+  if (!use3D) return; clearPreview(); pvId = d.id; const sp = findSpot(d.id, true); if (!sp) return;
+  Home3D.preview(d.id, sp); const lab = $('pvLabel'); lab.textContent = 'Previewing: ' + d.name; lab.hidden = false;
+  const follow = () => { if (pvId !== d.id || $('storeSheet').hidden) { lab.hidden = true; return; } const c = Home3D.itemScreen('preview'); if (c) { const r = Home3D.decorScreen ? null : null; lab.style.left = c.x + 'px'; lab.style.top = (c.y - 70) + 'px'; } pvRaf = requestAnimationFrame(follow); };
+  follow();
+  const price = priceOf(d), b = $('storeBuyBtn'); const short = S.coins < price;
+  b.classList.toggle('short', short); b.innerHTML = (short ? 'Need ' : 'Buy for ') + '<img alt="" src="img/h_coin.png"><span></span>'; b.querySelector('span').textContent = fmt(short ? price - S.coins : price) + (short ? ' more' : '');
+  b.setAttribute('aria-label', short ? 'You need ' + (price - S.coins) + ' more coins for the ' + d.name : 'Buy the ' + d.name + ' for ' + price + ' coins');
+  b.onclick = () => { const card = document.querySelector('.dcard[data-id="' + d.id + '"]'); buyDecor(d, card || b); };
+  $('storeBuy').hidden = false;
+}
 function renderDecor() {
-  const box = $('decorItems'); box.innerHTML = ''; const ds = decorState();
-  (storeTab === 'furn' ? FURNITURE : PLANT_DECOR).forEach((d) => {
-    const owned = !!ds.owned[d.id], placed = ds.placed[d.id] !== undefined;
-    const b = document.createElement('button'); b.type = 'button'; b.className = 'ware' + (placed ? ' placed' : owned ? ' ready' : (S.coins >= d.price ? ' afford' : ''));
-    b.innerHTML = '<img class="dthumb" alt="" src="img/decor/p_' + d.id + '.png"><b></b><span class="price"></span>';
+  const box = $('decorItems'); box.innerHTML = ''; const ds = decorState(); const plants = storeTab !== 'furn'; const dl = dealToday();
+  $('decorKey').hidden = !plants; renderDeal(); $('storeCoins').textContent = fmt(S.coins);
+  (plants ? PLANT_DECOR : FURNITURE).forEach((d) => {
+    const owned = !!ds.owned[d.id], placed = ds.placed[d.id] !== undefined, price = priceOf(d), isDeal = dl && dl.item.id === d.id;
+    const b = document.createElement('button'); b.type = 'button'; b.dataset.id = d.id; b.className = 'dcard' + (placed ? ' placed' : owned ? ' ready' : S.coins < price ? ' poor' : '') + (pvId === d.id ? ' sel' : '');
+    let badges = '';
+    if (d.hang) badges = '<i>Hangs</i>'; else if (d.holds) badges = '<i>Holds plants</i>';
+    else if (!d.furn && use3D) { const f = Home3D.fitsFor(d.id); badges = [['floor', 'F'], ['bench', 'B'], ['desk', 'D'], ['shelves', 'S']].filter(([k]) => f.includes(k) || (k === 'shelves' && f.includes('stand'))).map(([, l]) => '<i>' + l + '</i>').join(''); }
+    b.innerHTML = '<span class="badges" aria-hidden="true">' + badges + '</span>' + (pvId === d.id ? '<span class="chip">Previewing</span>' : isDeal && !owned ? '<span class="chip deal">Deal</span>' : owned ? '<span class="chip own">Yours</span>' : '') + '<img class="dthumb" alt="" src="img/decor/p_' + d.id + '.png"><span class="bar"><b></b><span class="price"></span></span>';
     b.querySelector('b').textContent = d.name; const pr = b.querySelector('.price');
-    if (placed) pr.textContent = 'Placed ✓'; else if (owned) pr.textContent = 'Tap to place'; else { pr.innerHTML = '<img alt="" src="img/h_coin.png"><span></span>'; pr.querySelector('span').textContent = fmt(d.price); }
-    b.setAttribute('aria-label', placed ? d.name + ', placed. Tap to move it' : owned ? d.name + ', owned. Tap to place it' : 'Buy ' + d.name + ' for ' + d.price + ' coins');
-    b.addEventListener('click', () => buyDecor(d, b));
+    if (placed) pr.textContent = 'Placed ✓'; else if (owned) pr.textContent = 'Tap to place'; else { pr.innerHTML = (isDeal ? '<s></s>' : '') + '<img alt="" src="img/h_coin.png"><span></span>'; pr.querySelector('span').textContent = fmt(price); if (isDeal) pr.querySelector('s').textContent = fmt(d.price); }
+    b.setAttribute('aria-label', placed ? d.name + ', placed. Tap to move it' : owned ? d.name + ', yours. Tap to place it' : d.name + ', ' + price + ' coins. Tap to preview it');
+    b.addEventListener('click', () => {
+      if (owned) { clearPreview(); buyDecor(d, b); return; }
+      sfx.tap(); document.querySelectorAll('.dcard.sel').forEach((c) => { c.classList.remove('sel'); const ch = c.querySelector('.chip:not(.own):not(.deal)'); if (ch) ch.remove(); });
+      b.classList.add('sel'); if (!b.querySelector('.chip')) b.insertAdjacentHTML('afterbegin', '<span class="chip">Previewing</span>');
+      showPreview(d);
+    });
     box.appendChild(b);
   });
 }
@@ -3400,14 +3585,25 @@ function buyDecor(d, el) {
   initAudio(); const ds = decorState();
   if (!use3D) { sfx.bad(); toast('Decor plants need the 3D greenhouse, which is not available on this device.'); return; }
   if (!ds.owned[d.id]) {
-    if (S.coins < d.price) { sfx.bad(); haptic('bad'); el.animate([{ transform: 'translateX(-5px)' }, { transform: 'translateX(5px)' }, { transform: 'translateX(0)' }], { duration: 220 }); toast('You need ' + fmt(d.price - S.coins) + ' more coins. Win Garden levels to earn them!'); return; }
-    S.coins -= d.price; ds.owned[d.id] = 1; renderHud(); save(); sfx.coin(); haptic('reward');
+    const price = priceOf(d);
+    if (S.coins < price) { sfx.bad(); haptic('bad'); el.animate([{ transform: 'translateX(-5px)' }, { transform: 'translateX(5px)' }, { transform: 'translateX(0)' }], { duration: 220 }); toast('You need ' + fmt(price - S.coins) + ' more coins. Win Garden levels to earn them!'); return; }
+    S.coins -= price; ds.owned[d.id] = 1; renderHud(); save(); sfx.coin(); haptic('reward');
     const r = el.getBoundingClientRect(); const [x, y] = rectCenter(r); FX.burst(x, y, ['#ffe08a', '#8ee07a', '#ffffff'], 20, 1.1);
   } else sfx.tap();
-  autoPlace(d.id);
+  clearPreview(); autoPlace(d.id);
 }
 // Put a newly bought (or unpacked) item on a free bit of floor; then the player drags it wherever they like.
 function autoPlace(id) {
+  const d = ALL_DECOR().find((x) => x.id === id); const ds = decorState();
+  const c = findSpot(id); if (!c) return;
+  closeStore(); ds.placed[id] = { x: c.x, z: c.z, hang: c.hang || undefined }; save(); Home3D.center();
+  set3D({ item: 'decor:' + id }); Home3D.sayHop();
+  setTimeout(() => { const sc = Home3D.itemScreen('decor:' + id); if (sc) { FX.flash(sc.x, sc.y, 120); FX.ring(sc.x, sc.y, '#ffe08a', 70, 7); FX.burst(sc.x, sc.y, ['#ffe08a', '#8ee07a', '#ffffff', '#c39bff'], 36, 1.4); floater(sc.x, sc.y - 30, d.name + '!', 20, '#ffe08a'); } selectDecor(id); }, 120);
+  sfx.win(); haptic('reward');
+  say('Drag the ' + d.name + ' anywhere you like!');
+}
+// A free bit of floor (or a free hook) for an item; preferLeft keeps store previews clear of the drawer.
+function findSpot(id, preferLeft) {
   const d = ALL_DECOR().find((x) => x.id === id); const ds = decorState(); const spots = Home3D.spots || [];
   const taken = Object.entries(ds.placed).filter(([k]) => k !== id).map(([k, v]) => Object.assign({ big: FURNITURE.some((f) => f.id === k) }, typeof v === 'object' ? v : spots[v])).filter((t) => t && t.x !== undefined);
   const gap = (c) => Math.min(99, ...taken.filter((t) => !!t.hang === !!c.hang).map((t) => Math.hypot(t.x - c.x, t.z - c.z) - (t.big || d.furn ? 0.7 : 0)));
@@ -3416,12 +3612,8 @@ function autoPlace(id) {
   // keep clear of the witch's workbench at the front, and prefer the open floor further back
   cands = cands.filter((c) => c.hang || Math.hypot(c.x + 0.6, c.z - 2.6) > 2.4);
   cands = cands.map((c) => Object.assign(c, { g: gap(c) })).sort((a, b) => (b.g >= 1.2) - (a.g >= 1.2) || (Math.abs(a.z + 2.6) + Math.abs(a.x) * 0.35) - (Math.abs(b.z + 2.6) + Math.abs(b.x) * 0.35));
-  const c = cands[0]; if (!c) return;
-  closeStore(); ds.placed[id] = { x: c.x, z: c.z, hang: c.hang || undefined }; save(); Home3D.center();
-  set3D({ item: 'decor:' + id }); Home3D.sayHop();
-  setTimeout(() => { const sc = Home3D.itemScreen('decor:' + id); if (sc) { FX.flash(sc.x, sc.y, 120); FX.ring(sc.x, sc.y, '#ffe08a', 70, 7); FX.burst(sc.x, sc.y, ['#ffe08a', '#8ee07a', '#ffffff', '#c39bff'], 36, 1.4); floater(sc.x, sc.y - 30, d.name + '!', 20, '#ffe08a'); } selectDecor(id); }, 120);
-  sfx.win(); haptic('reward');
-  say('Drag the ' + d.name + ' anywhere you like!');
+  if (preferLeft) { const good = cands.filter((c) => c.g >= 1.2 || c.hang); const pool = good.length ? good : cands; pool.sort((a, b) => Math.abs(a.x + 3) + Math.abs(a.z + 1) * 0.5 - (Math.abs(b.x + 3) + Math.abs(b.z + 1) * 0.5)); return pool[0] || null; }
+  return cands[0] || null;
 }
 // The little cupboard button sits at the bottom right of the chosen item and follows it.
 let putRaf = 0;
@@ -3435,8 +3627,8 @@ function selectDecor(id) {
 function putAwayDecor() {
   const id = selDecor; if (!id) return; const d = ALL_DECOR().find((x) => x.id === id);
   const r = $('putAway').getBoundingClientRect(); const [x, y] = rectCenter(r); FX.burst(x, y, ['#c8945a', '#ffe08a', '#ffffff'], 18, 1); sfx.swap(); haptic('tap');
-  delete decorState().placed[id]; save(); selectDecor(null); set3D({});
-  toast((d ? d.name : 'It') + ' is in your cupboard. Find it in the Store to bring it back out.');
+  const ds = decorState(); delete ds.placed[id]; let moved = 0; Object.keys(ds.placed).forEach((k) => { const v = ds.placed[k]; if (v && v.on === id) { delete ds.placed[k]; moved++; } }); save(); selectDecor(null); set3D({});
+  toast((d ? d.name : 'It') + ' is in your cupboard' + (moved ? ', and the plants on it too' : '') + '. Find them in the Store to bring them back out.');
 }
 function startPlacing(id) {
   const d = ALL_DECOR().find((x) => x.id === id); const spots = freeSpots(id);
@@ -3458,7 +3650,7 @@ function placeDecor(spot) {
 function decorMenu(id) {
   const d = PLANT_DECOR.find((x) => x.id === id); if (!d) return;
   modal({ title: d.name, sub: 'Drag it to move it anywhere in the greenhouse. You can also put it away for later.', hero: 'img/decor/p_' + id + '.png', buttons: [
-    { label: 'Put away', alt: true, onClick: () => { closeModal(); delete decorState().placed[id]; save(); set3D({}); toast(d.name + ' is safe in your Decor tab.'); } },
+    { label: 'Put away', alt: true, onClick: () => { closeModal(); delete decorState().placed[id]; save(); set3D({}); toast(d.name + ' is safe in your Plants tab.'); } },
     { label: 'Close', alt: true, onClick: closeModal }
   ] });
 }
@@ -3470,8 +3662,10 @@ function openWorld() {
   if (!gwBuilt && window.Art2D) {
     gwBuilt = true;
     const LOCK = '<svg viewBox="0 0 24 28" aria-hidden="true"><rect x="3" y="12" width="18" height="14" rx="3" fill="#ffe08a" stroke="#8a5a00" stroke-width="1.6"/><path d="M7 12 V8 a5 5 0 0 1 10 0 V12" fill="none" stroke="#ffe08a" stroke-width="3"/><circle cx="12" cy="18" r="2" fill="#8a5a00"/><rect x="11" y="18" width="2" height="5" fill="#8a5a00"/></svg>';
-    track.innerHTML = Art2D.BIOMES.map((b, i) => '<div class="gw-card" role="group" aria-label="' + b.name + ', locked">' + Art2D.biomeSVG(b).replace('<svg ', '<svg class="scene" ') + '<div class="veil"></div><span class="num">' + (i + 1) + ' / ' + Art2D.BIOMES.length + '</span><div class="lock">' + LOCK + '</div><div class="meta"><div><b>' + b.name + '</b><span>' + b.where + '</span></div><span class="chip">Locked</span></div></div>').join('');
-    dots.innerHTML = Art2D.BIOMES.map(() => '<i></i>').join('');
+    const GN = Art2D.BIOMES.length + 1;
+    track.innerHTML = '<button type="button" class="gw-card gw-home" id="gwHome" aria-label="Grandmother\u2019s Greenhouse, open. Go inside"><img class="scene" src="img/gh_grandmother.jpg" alt=""><div class="veil"></div><span class="num">1 / ' + GN + '</span><div class="meta"><div><b>Grandmother\u2019s Greenhouse</b><span>Where your journey begins</span></div><span class="chip open">Go inside</span></div></button>' + Art2D.BIOMES.map((b, i) => '<div class="gw-card" role="group" aria-label="' + b.name + ', locked">' + '<img class="scene" src="img/gh_' + b.id + '.jpg" alt="" loading="lazy">' + '<div class="veil"></div><span class="num">' + (i + 2) + ' / ' + GN + '</span><div class="lock">' + LOCK + '</div><div class="meta"><div><b>' + b.name + '</b><span>' + b.where + '</span></div><span class="chip">Locked</span></div></div>').join('');
+    dots.innerHTML = '<i></i>' + Art2D.BIOMES.map(() => '<i></i>').join('');
+    $('gwHome').onclick = closeWorld;   // it's the greenhouse you're already in
     track.addEventListener('scroll', () => requestAnimationFrame(gwMark), { passive: true });
     track.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') { e.preventDefault(); gwGo(1); } if (e.key === 'ArrowLeft') { e.preventDefault(); gwGo(-1); } if (e.key === 'Escape') closeWorld(); });
   }
@@ -3485,8 +3679,8 @@ function gwMark() {
 }
 function gwGo(d) { const n = $('gwTrack').children.length; gwCur = Math.max(0, Math.min(n - 1, gwCur + d)); sfx.tap(); $('gwTrack').scrollTo({ left: gwCur * gwStep(), behavior: REDUCED ? 'auto' : 'smooth' }); }
 function closeWorld() { sfx.tap(); $('ghWorld').hidden = true; $('homeWorld').focus({ preventScroll: true }); }
-function openStore() { initAudio(); sfx.tap(); if (placing) stopPlacing(); selectDecor(null); $('storeSheet').hidden = false; setStoreTab(storeTab); }
-function closeStore() { $('storeSheet').hidden = true; }
+function openStore() { initAudio(); sfx.tap(); if (placing) stopPlacing(); selectDecor(null); $('storeSheet').hidden = false; document.body.classList.add('store-open'); setStoreTab(storeTab); }
+function closeStore() { $('storeSheet').hidden = true; document.body.classList.remove('store-open'); clearPreview(); }
 function goPlay() { initAudio(); sfx.tap(); if (G.inLevel) switchTab('garden'); else openPreview(S.level); }
 function boxRect(b) {
   const sr = $('scene').getBoundingClientRect(); const k = sceneK();
@@ -3628,6 +3822,8 @@ function bindHome() {
   $('scene').addEventListener('click', tapScene);
   $('storeBtn').addEventListener('click', openStore);
   $('storeClose').addEventListener('click', () => { sfx.tap(); closeStore(); });
+  $('storeBuyCancel').addEventListener('click', () => { sfx.tap(); clearPreview(); renderDecor(); });
+  $('storeDeal').addEventListener('click', () => { const dl = dealToday(); if (!dl) return; const t = dl.item.furn ? 'furn' : 'decor'; if (storeTab !== t) setStoreTab(t); const card = document.querySelector('.dcard[data-id="' + dl.item.id + '"]'); if (card) { card.scrollIntoView({ block: 'nearest', behavior: REDUCED ? 'auto' : 'smooth' }); card.click(); } });
   $('tabRestore').addEventListener('click', () => { sfx.tap(); setStoreTab('restore'); });
   $('tabDecor').addEventListener('click', () => { sfx.tap(); setStoreTab('decor'); });
   $('placeCancel').addEventListener('click', () => { sfx.tap(); stopPlacing(); });
@@ -3682,9 +3878,13 @@ function startMusic(delay) {
 function stopMusic() { if (window.GHAudio) GHAudio.stop(); }
 document.addEventListener('visibilitychange', () => { if (document.hidden) stopMusic(); else if ($('title').hidden) startMusic(0.3); });
 function showSettings() {
+  const gcRow = GC_ENABLED && isNativeApp() ? [{ label: GC.player ? 'Game Center: ' + (GC.player.alias || 'Signed in') : 'Sign in to Game Center', alt: !!GC.player, onClick: () => { if (!GC.player) { closeModal(); gcSignIn(true).then((i) => { if (i) toast('Signed in to Game Center. Your progress is saved to iCloud.'); }); } } }] : [];
   modal({
     title: 'Settings',
+    sub: S.username ? 'Playing as ' + S.username : '',
     buttons: [
+      { label: 'Change Name', alt: true, onClick: () => askName(null, true) },
+      ...gcRow,
       { label: S.muted ? 'Sound: Off' : 'Sound: On', onClick: (btn) => { S.muted = !S.muted; if (S.muted && AC) { try { AC.close(); } catch (e) {} AC = null; } else initAudio(); if (S.muted) stopMusic(); else startMusic(0.2); btn.textContent = S.muted ? 'Sound: Off' : 'Sound: On'; save(); } },
       { label: S.noMusic ? 'Music: Off' : 'Music: On', onClick: (btn) => { S.noMusic = !S.noMusic; if (S.noMusic) stopMusic(); else startMusic(0.2); btn.textContent = S.noMusic ? 'Music: Off' : 'Music: On'; save(); } },
       { label: S.noVibe ? 'Vibration: Off' : 'Vibration: On', onClick: (btn) => { S.noVibe = !S.noVibe; save(); btn.textContent = S.noVibe ? 'Vibration: Off' : 'Vibration: On'; if (!S.noVibe) haptic('bomb'); } },
@@ -3702,6 +3902,7 @@ window.__wg = { G, makePotion, cellCenter, get COLS() { return COLS; }, planSpec
 function start(data) {
   load(data && data.merge ? data : null);
   tickEnergy(); renderHud();
+  if (isNativeApp()) setTimeout(() => gcSignIn(false), 600);
   bindBoard(); bindMerge(); bindHome();
   $('tabHome').addEventListener('click', () => { initAudio(); sfx.tap(); switchTab('home'); });
   $('tabGarden').addEventListener('click', () => { initAudio(); sfx.tap(); switchTab('garden'); });
@@ -3718,7 +3919,7 @@ function start(data) {
     if ($('home').hidden) switchTab('home');
     requestAnimationFrame(() => requestAnimationFrame(() => {
       $('title').animate([{ opacity: 1 }, { opacity: 0 }], { duration: 350, fill: 'forwards' }).onfinish = () => {
-        $('title').hidden = true; if (!S.seenHelp) setTimeout(() => showHelp(), 700);
+        $('title').hidden = true; const help = () => { if (!S.seenHelp) setTimeout(() => showHelp(), 300); }; if (!S.username) setTimeout(() => askName(help), 500); else help();
       };
     }));
   });
