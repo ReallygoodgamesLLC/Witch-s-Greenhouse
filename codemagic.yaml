@@ -1,0 +1,64 @@
+# Codemagic builds the iPhone/iPad app in the cloud and sends it to TestFlight.
+# The app ID and Apple ID are filled in. Only change the key name below if yours differs in Codemagic.
+workflows:
+  ios-testflight:
+    name: iOS to TestFlight
+    max_build_duration: 60
+    instance_type: mac_mini_m2
+    integrations:
+      app_store_connect: Witch Greenhouse API key        # CHANGE ME if you name your key differently in Codemagic
+    environment:
+      ios_signing:
+        distribution_type: app_store
+        bundle_identifier: com.reallygoodgame.witchsgreenhouse
+      vars:
+        APP_STORE_APPLE_ID: 6824743747
+        XCODE_WORKSPACE: ios/App/App.xcworkspace
+        XCODE_SCHEME: App
+      node: 20
+      xcode: latest
+      cocoapods: default
+    triggering:
+      events:
+        - push
+      branch_patterns:
+        - pattern: main
+    scripts:
+      - name: Install packages
+        script: npm install
+      - name: Create the iOS app from the game
+        script: |
+          if [ ! -d ios ]; then npx cap add ios; fi
+          npx cap sync ios
+      - name: App icon
+        script: npx @capacitor/assets generate --ios --iconBackgroundColor '#1d1027'
+      - name: Landscape only, full screen, iPhone and iPad
+        script: |
+          PL=ios/App/App/Info.plist
+          for KEY in UISupportedInterfaceOrientations "UISupportedInterfaceOrientations~ipad"; do
+            /usr/libexec/PlistBuddy -c "Delete :$KEY" "$PL" 2>/dev/null || true
+            /usr/libexec/PlistBuddy -c "Add :$KEY array" "$PL"
+            /usr/libexec/PlistBuddy -c "Add :$KEY:0 string UIInterfaceOrientationLandscapeLeft" "$PL"
+            /usr/libexec/PlistBuddy -c "Add :$KEY:1 string UIInterfaceOrientationLandscapeRight" "$PL"
+          done
+          /usr/libexec/PlistBuddy -c "Delete :UIRequiresFullScreen" "$PL" 2>/dev/null || true
+          /usr/libexec/PlistBuddy -c "Add :UIRequiresFullScreen bool true" "$PL"
+          /usr/libexec/PlistBuddy -c "Delete :ITSAppUsesNonExemptEncryption" "$PL" 2>/dev/null || true
+          /usr/libexec/PlistBuddy -c "Add :ITSAppUsesNonExemptEncryption bool false" "$PL"
+          /usr/libexec/PlistBuddy -c "Set :CFBundleDisplayName Witch's Greenhouse" "$PL" 2>/dev/null || /usr/libexec/PlistBuddy -c "Add :CFBundleDisplayName string Witch's Greenhouse" "$PL"
+      - name: Code signing
+        script: xcode-project use-profiles
+      - name: Build number (one higher than the last TestFlight build)
+        script: |
+          cd ios/App
+          LATEST=$(app-store-connect get-latest-testflight-build-number "$APP_STORE_APPLE_ID" || echo 0)
+          agvtool new-version -all $((LATEST + 1))
+          agvtool new-marketing-version 0.1.0
+      - name: Build the app
+        script: xcode-project build-ipa --workspace "$XCODE_WORKSPACE" --scheme "$XCODE_SCHEME"
+    artifacts:
+      - build/ios/ipa/*.ipa
+    publishing:
+      app_store_connect:
+        auth: integration
+        submit_to_testflight: true

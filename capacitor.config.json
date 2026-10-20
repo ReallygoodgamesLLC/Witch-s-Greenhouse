@@ -1,0 +1,14 @@
+{
+  "appId": "com.reallygoodgame.witchsgreenhouse",
+  "appName": "Witch's Greenhouse",
+  "webDir": "www",
+  "backgroundColor": "#1d1027",
+  "ios": {
+    "contentInset": "never",
+    "scrollEnabled": false,
+    "backgroundColor": "#1d1027"
+  },
+  "plugins": {
+    "StatusBar": { "overlaysWebView": true, "style": "DARK" }
+  }
+}
