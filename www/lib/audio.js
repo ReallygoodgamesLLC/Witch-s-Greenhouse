@@ -72,6 +72,30 @@
     spawn() { if (!ok()) return; for (let i = 0; i < 3; i++) osc(SFX, T(i * 0.07), N(14 + i * 5), 0.12, 'sine', 0.06, 0.3, N(26 + i * 5)); }
   };
 
+  /* ---------- match-3 board: the "Enchanted Forest" pack (marimba, kalimba, leaf rustles, bird chirps) ---------- */
+  function oscA(t, f, dur, type, vol, wet, f2, a) { const o = AC.createOscillator(), g = AC.createGain(); o.type = type; o.frequency.setValueAtTime(f, t); if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + dur); env(g, t, a || 0.002, vol, dur); o.connect(g); route(g, SFX, wet); o.start(t); o.stop(t + (a || 0.002) + dur + 0.05); }
+  function marimba(t, f, vol, wet = 0.2) { oscA(t, f, 0.45, 'sine', vol, wet); oscA(t, f * 4, 0.08, 'sine', vol * 0.35, wet); oscA(t, f * 10, 0.03, 'sine', vol * 0.12, 0, null, 0.001); }
+  function kalimba(t, f, vol, wet = 0.35) { oscA(t, f, 0.9, 'sine', vol, wet); oscA(t, f * 5.4, 0.06, 'sine', vol * 0.3, wet, null, 0.001); oscA(t, f * 2, 0.25, 'triangle', vol * 0.15, wet); }
+  function thump(t, f, vol) { oscA(t, f, 0.18, 'sine', vol, 0.05, f * 0.45); }
+  function chirp(t, f, vol) { for (let i = 0; i < 3; i++) oscA(t + i * 0.07, f, 0.06, 'sine', vol, 0.4, f * 1.35, 0.004); }
+  const PENT = [0, 2, 4, 7, 9, 12, 14, 16, 19, 21, 24, 26, 28];
+  let lastCollect = 0;
+  Object.assign(A.sfx, {
+    fTap() { if (!ok()) return; marimba(T(), N(31), 0.035, 0.1); },
+    fSwap() { if (!ok()) return; noise(SFX, T(), 0.14, 0.05, 'bandpass', 2500, 1200, 0.1); marimba(T(0.02), N(26), 0.03); },
+    fBad() { if (!ok()) return; marimba(T(), N(4), 0.07); marimba(T(0.1), N(3), 0.07); },
+    fMatch(c) { if (!ok()) return; const s = PENT[Math.min((c || 1) - 1, PENT.length - 3)]; marimba(T(), N(12 + s), 0.11); marimba(T(0.04), N(19 + s), 0.07); },
+    fSpecial() { if (!ok()) return; [0, 4, 7, 12].forEach((s, i) => kalimba(T(i * 0.06), N(24 + s), 0.06)); chirp(T(0.25), 2600, 0.03); },
+    fLine() { if (!ok()) return; noise(SFX, T(), 0.5, 0.08, 'bandpass', 1500, 4000, 0.2); for (let i = 0; i < 6; i++) marimba(T(0.03 + i * 0.035), N(19 + PENT[i]), 0.05); },
+    fBomb() { if (!ok()) return; thump(T(), 140, 0.32); noise(SFX, T(0.01), 0.7, 0.1, 'bandpass', 900, 3000, 0.3); [-12, 0, 7].forEach((s) => marimba(T(0.02), N(s), 0.09)); },
+    fBolt() { if (!ok()) return; for (let i = 0; i < 6; i++) chirp(T(i * 0.08), 2200 + i * 200, 0.025); [0, 4, 7].forEach((s, i) => kalimba(T(0.5 + i * 0.05), N(28 + s), 0.05)); },
+    fCollect() { if (!ok()) return; const now = AC.currentTime; if (now - lastCollect < 0.05) return; lastCollect = now; kalimba(T(), N(31 + [0, 2, 4][Math.floor(Math.random() * 3)]), 0.04); },
+    fGoal() { if (!ok()) return; [0, 4, 7, 12].forEach((s, i) => kalimba(T(i * 0.07), N(24 + s), 0.06)); },
+    fBonus(k) { if (!ok()) return; marimba(T(), N(19 + PENT[(k || 0) % 9]), 0.07); },
+    fWin() { if (!ok()) return; [0, 2, 4, 7, 9, 12, 14, 16, 19, 24].forEach((s, i) => kalimba(T(i * 0.08), N(12 + s), 0.06)); chirp(T(0.9), 2800, 0.03); chirp(T(1.15), 3100, 0.03); [0, 4, 7].forEach((s) => marimba(T(0.85), N(s), 0.08)); },
+    fLose() { if (!ok()) return; [7, 4, 2, 0].forEach((s, i) => kalimba(T(i * 0.22), N(12 + s), 0.06)); }
+  });
+
   /* ---------- app-opening sounds (pick one with A.openId) ---------- */
   A.OPENS = [
     { id: 'harp', name: 'Harp Swirl', blurb: 'A rising minor harp swirl ending on a soft bell.', play() { A.sfx.open(); } },

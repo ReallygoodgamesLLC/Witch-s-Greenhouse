@@ -385,6 +385,18 @@ img{-webkit-user-drag:none;user-select:none}
 .putaway:focus-visible{outline:3px solid #fff;outline-offset:2px;border-radius:50%}
 .placebar{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:7;display:flex;align-items:center;gap:12px;padding:8px 10px 8px 16px;border-radius:18px;border:3px solid var(--gold);background:rgba(20,8,30,.9);color:var(--cream);font-weight:900;font-size:15px;box-shadow:0 6px 18px rgba(0,0,0,.5);max-width:calc(100% - 32px)}
 .placebar button{min-height:40px;border-radius:999px;border:2px solid var(--gold-deep);background:var(--wood-2);color:var(--cream);font-family:var(--display);font-size:15px;padding:0 14px;cursor:pointer}
+.sheet.wide > .quests{grid-column:1 / -1;grid-row:auto}.sheet.wide:has(> .quests) > .btns{grid-column:1 / -1}
+.quests{grid-template-columns:1fr 1fr;column-gap:10px}.quests .qtop,.quests .qbonus{grid-column:1 / -1}@media (max-width:620px){.quests{grid-template-columns:1fr}}
+.hbtn.quests{background:#c87a2a}.hbtn.quests svg{width:38px;height:38px}
+.quests{display:grid;gap:8px;max-height:min(60vh,520px);overflow-y:auto;padding:2px 4px 2px 0;text-align:left}
+.qtop{display:grid;gap:4px;font-weight:800;color:#ffe27a}
+.qbar{height:9px;border-radius:5px;background:rgba(0,0,0,.35);overflow:hidden}.qbar i{display:block;height:100%;background:linear-gradient(90deg,#8ee07a,#ffe08a)}
+.qrow{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;padding:8px 10px;border-radius:12px;background:rgba(255,255,255,.07);border:2px solid rgba(255,255,255,.12)}
+.qrow .qt{display:grid;gap:3px;min-width:0}.qrow .qt b{font-size:14px}.qrow .qt small{font-size:11px;opacity:.75}
+.qrow.ready{border-color:#ffe08a;background:rgba(255,224,138,.12)}.qrow.done{opacity:.55}
+.qclaim{display:flex;align-items:center;gap:6px;min-width:112px;justify-content:center;padding:6px 10px;border-radius:999px;border:2px solid #c8945a;background:#4a2a5e;color:#fff;font:inherit;font-size:12px;font-weight:800;cursor:pointer}
+.qclaim img{width:24px;height:24px;object-fit:contain}.qrow.ready .qclaim{background:#3a9a3a;border-color:#ffe08a}.qclaim:disabled{cursor:default}
+.qbonus{background:linear-gradient(135deg,rgba(200,140,255,.18),rgba(255,224,138,.12))}
 .hbtn.ghworld{background:#2f8a5a}
 .cicon{width:46px;height:46px;overflow:visible;display:block}
 .tab .cicon{width:30px;height:30px}
@@ -902,6 +914,13 @@ html.native{--sat:0px}
   #app.home-mode .hud{position:absolute;z-index:5;top:calc(max(8px, var(--sat) * 0.5 - 18px) - var(--sat) + 10px);right:max(16px, calc(var(--sat) * 0.95));left:calc(max(16px,env(safe-area-inset-left,0px)) + 50px)}
   #app[class*="lv-"]:has(#levelView:not([hidden])) .hud{top:calc(max(8px, var(--sat) * 0.5 - 18px) - var(--sat));right:max(16px, calc(var(--sat) * 0.95));left:calc(max(16px,env(safe-area-inset-left,0px)) + 24px)}
   /* in the iPhone/iPad app the board must stay above the home bar at the bottom */
+  /* iPad/iPhone app: keep the goal box and spells below the back button, which sits under the status bar */
+  html.native #app[class*="lv-"]:has(#levelView:not([hidden])) .goalbar{padding-top:calc(env(safe-area-inset-top,0px) + 62px)}
+  html.native #app[class*="lv-"]:has(#levelView:not([hidden])) .boosters{padding-top:calc(env(safe-area-inset-top,0px) + 54px)}
+  /* the witch always fits inside the left column, never over the board (iPad's 4:3 screen leaves a narrow column) */
+  #app[class*="lv-"]:has(#levelView:not([hidden])) .lvwitch img{width:100%;height:118%;object-fit:contain;object-position:left bottom}
+  #app[class*="lv-"]:has(#levelView:not([hidden])) .lvwitch{height:min(52dvh,400px,calc(((100vw - 100dvh) / 2 - 4px) * 1.2))}
+  #app[class*="lv-"]:has(#levelView:not([hidden])) .lvwitch p{left:auto;right:4px;top:auto;bottom:100%;margin-bottom:-2%;max-width:min(150px,90%)}
   html.native #app[class*="lv-"]:has(#levelView:not([hidden])) .levelview{margin-top:-8px;margin-bottom:-8px;grid-template-columns:minmax(150px,1fr) minmax(0,calc(100dvh - 14px - var(--sab))) minmax(150px,1fr);padding-bottom:var(--sab);box-sizing:border-box}
 }
 
@@ -950,6 +969,7 @@ html.native{--sat:0px}
 .storesheet .sh-tip{color:#cbb6e6}
 .wares.plantwares{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .dcard{position:relative;display:flex;flex-direction:column;align-items:center;height:clamp(150px, 26vh, 200px);padding:0;border-radius:16px;background:radial-gradient(circle at 50% 35%,#fff6e0,#e8d2a8);border:3px solid #c89a4a;overflow:hidden;cursor:pointer;font:inherit;color:inherit}
+.dcard.pet .badges i{font-style:normal}.dcard.soon{cursor:default;opacity:.75;filter:saturate(.6)}.dcard.soon .q{flex:1 1 0;display:flex;align-items:center;justify-content:center;font:900 64px/1 system-ui;color:#c89a4a}.sh-key .kn{font-weight:700;color:#d8cdee}
 .dcard img.dthumb{flex:1 1 0;height:auto;min-height:0;width:100%;object-fit:contain;padding:8px 8px 2px;background:none;filter:drop-shadow(0 6px 4px rgba(80,40,10,.3))}
 .dcard .bar{flex:none!important;height:auto!important;width:100%;box-sizing:border-box;border:0;border-radius:0;background:#4a2a14;color:#fff;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 20px}
 .dcard .bar b{font-size:13px;font-weight:900;text-align:left;line-height:1.15}
@@ -1015,12 +1035,13 @@ body.store-open #app.home-mode .hud{visibility:hidden}
     <div class="hbleft">
       <button type="button" class="hbtn store" id="storeBtn"><span class="lbl">Store</span><img src="img/bb_chest.png" alt=""><span class="mini"><i id="storeMini"></i></span><span class="badge" id="storeBadge" hidden>!</span></button>
       <button type="button" class="hbtn" id="homeCauldron" aria-label="Cauldron"><svg class="cicon" viewBox="0 0 64 64" aria-hidden="true"><defs><radialGradient id="ciPot" cx=".4" cy=".3" r=".85"><stop offset="0" stop-color="#6a5a7a"/><stop offset=".6" stop-color="#2a1a3a"/><stop offset="1" stop-color="#0e0616"/></radialGradient><radialGradient id="ciBrew" cx=".5" cy=".5" r=".6"><stop offset="0" stop-color="#e8ffc0"/><stop offset=".5" stop-color="#7aec50"/><stop offset="1" stop-color="#2f9a1c"/></radialGradient></defs><ellipse class="ci-glow" cx="32" cy="24" rx="22" ry="10" fill="#9aff7a" opacity=".35"/><path d="M18 56l-4 5M46 56l4 5" stroke="#1a0e24" stroke-width="4" stroke-linecap="round"/><path d="M9 28 Q6 58 32 58 Q58 58 55 28Z" fill="url(#ciPot)" stroke="#0a0410" stroke-width="2"/><ellipse cx="32" cy="28" rx="24" ry="6.5" fill="#3a2a4a" stroke="#0a0410" stroke-width="2"/><ellipse class="ci-brew" cx="32" cy="28.6" rx="20.5" ry="4.6" fill="url(#ciBrew)"/><path d="M16 38 Q19 50 28 53" stroke="#9a8aaa" stroke-width="2" fill="none" opacity=".5" stroke-linecap="round"/><circle class="ci-b ci-b1" cx="26" cy="26" r="3" fill="#b8ff8a"/><circle class="ci-b ci-b2" cx="36" cy="26" r="2.4" fill="#d8ffb0"/><circle class="ci-b ci-b3" cx="31" cy="26" r="3.6" fill="#9aff7a"/><circle class="ci-b ci-b4" cx="40" cy="26" r="2" fill="#e8ffc0"/></svg><span class="cap">Cauldron</span><span class="badge" id="cBadge2" hidden>!</span></button>
+      <button type="button" class="hbtn quests" id="homeQuests" aria-label="Witch’s Quests"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M9 6h20a4 4 0 0 1 4 4v22a3 3 0 0 1-3 3H11a4 4 0 0 1-4-4V8" fill="#f8e8c0" stroke="#7a4a1a" stroke-width="2.4" stroke-linejoin="round"/><path d="M7 8a3 3 0 0 1 6 0v3H7z" fill="#e8c890" stroke="#7a4a1a" stroke-width="2.4" stroke-linejoin="round"/><path d="M15 15h12M15 20h12M15 25h8" stroke="#7a4a1a" stroke-width="2.4" stroke-linecap="round"/><path d="M28 24l2 2 4-5" stroke="#3a9a3a" stroke-width="3" fill="none" stroke-linecap="round"/></svg><span class="cap">Quests</span><span class="badge" id="questBadge" hidden>0</span></button>
       <button type="button" class="hbtn ghworld" id="homeWorld" aria-label="Greenhouses of the World"><svg viewBox="0 0 46 40" aria-hidden="true"><path d="M4 18 L23 4 L42 18Z" fill="#dff8ff" fill-opacity=".85" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><rect x="7" y="18" width="32" height="18" fill="#dff8ff" fill-opacity=".7" stroke="#fff" stroke-width="2"/><path d="M18 18 V36 M28 18 V36 M23 4 V18" stroke="#fff" stroke-width="2"/><circle cx="12" cy="31" r="4" fill="#5ac05a"/><circle cx="34" cy="31" r="4" fill="#ff8ac0"/></svg><span class="cap">Greenhouses</span></button>
     </div>
     <button type="button" class="hbplay" id="homePlay"><span>Play</span><small>Level 1</small></button>
     <div class="storesheet" id="storeSheet" hidden>
       <div class="sh-head"><h3>Store</h3><span class="shcoins"><img src="img/h_coin.png" alt=""><b id="storeCoins">0</b><span class="sr">coins</span></span><button type="button" class="iconx" id="storeClose" aria-label="Close the store">✕</button></div>
-      <div class="shtabs" role="tablist" aria-label="Store sections"><button type="button" role="tab" id="tabRestore" aria-selected="true"><i aria-hidden="true">🔨</i>Restore</button><button type="button" role="tab" id="tabDecor" aria-selected="false"><i aria-hidden="true">🌿</i>Plants</button><button type="button" role="tab" id="tabFurn" aria-selected="false"><i aria-hidden="true">🛋️</i>Decor</button></div>
+      <div class="shtabs" role="tablist" aria-label="Store sections"><button type="button" role="tab" id="tabRestore" aria-selected="true"><i aria-hidden="true">🔨</i>Restore</button><button type="button" role="tab" id="tabDecor" aria-selected="false"><i aria-hidden="true">🌿</i>Plants</button><button type="button" role="tab" id="tabFurn" aria-selected="false"><i aria-hidden="true">🛋️</i>Decor</button><button type="button" role="tab" id="tabPets" aria-selected="false"><i aria-hidden="true">🐾</i>Adopt</button></div>
       <button type="button" class="sdeal" id="storeDeal" hidden></button>
       <div class="sh-next" id="storeNext"></div>
       <div class="meters" id="meters">
@@ -1030,7 +1051,7 @@ body.store-open #app.home-mode .hud{visibility:hidden}
       <p class="sh-tip">Every Garden level you win tidies one spot. Coins buy the items.</p>
       <div class="wares" id="storeItems"></div>
       <p class="sh-tip" id="decorTip" hidden>Tap something to see it in your greenhouse first.</p>
-      <div class="sh-key" id="decorKey" hidden><span class="kt">Where it fits:</span><span><i>F</i>Floor</span><span><i>B</i>Potting bench</span><span><i>D</i>Desk</span><span><i>S</i>Shelves or plant stand</span></div>
+      <div class="sh-key" id="decorKey" hidden><span><i>F</i>Floor only</span><span class="kn">Every other plant also fits on shelves, benches and the desk.</span></div>
       <div class="wares plantwares" id="decorItems" hidden></div>
       <div class="sbuy" id="storeBuy" hidden><button type="button" class="sbuy-go" id="storeBuyBtn"></button><button type="button" class="sbuy-x" id="storeBuyCancel">Cancel</button></div>
     </div>
@@ -1503,7 +1524,7 @@ function winSplash(text) {
     [...text].forEach((ch, i) => { const s = document.createElement('span'); s.textContent = ch === ' ' ? '\u00a0' : ch; s.style.animationDelay = (i * 0.045) + 's'; t.appendChild(s); });
     t.setAttribute('aria-label', text); el.hidden = false; el.classList.remove('out'); void el.offsetWidth;
     const r = t.getBoundingClientRect(); for (let k = 0; k < 6; k++) setTimeout(() => FX.burst(r.left + Math.random() * r.width, r.top + Math.random() * r.height, ['#ffd23f', '#fff3b0', '#ffffff'], 12, 1), 250 + k * 160);
-    FX.confetti(90); sfx.win();
+    FX.confetti(90); sfx.fWin();
     let done = false; const finish = () => { if (done) return; done = true; el.classList.add('out'); setTimeout(() => { el.hidden = true; res(); }, 300); };
     el.onclick = finish; setTimeout(finish, REDUCED ? 900 : 2100);
   });
@@ -1545,6 +1566,7 @@ function tickEnergy() {
   $('hudTimer').textContent = S.energy >= ENERGY_MAX ? 'FULL' : String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
 }
 function renderHud() {
+  renderQuestBadge();
   $('hudStars').textContent = S.starBank;
   if (typeof updateHomeBadge === 'function') updateHomeBadge();
   $('hudEnergy').textContent = S.energy + '/' + ENERGY_MAX;
@@ -1759,7 +1781,7 @@ function startLevel(n, pre) {
   const def = levelDef(n || S.level); G.def = def; G.mask = def.mask.slice();
   G.goals = def.goals.map((g) => ({ ...g, have: 0 }));
   G.shown = G.goals.map(() => 0);
-  G.moves = def.moves; G.score = 0; G.sel = null; G.armed = null; G.busy = false;
+  G.moves = def.moves; G.score = 0; G.sel = null; G.armed = null; G.busy = false; G.usedBooster = !!(pre && pre.length);
   fillFresh();
   G.vines = new Map(def.vineCells.map(([i, l]) => [i, l]));
   G.webs = new Map((def.webCells || []).map((i) => [i, 1]));
@@ -1811,7 +1833,7 @@ function updateGoalCounts() {
     const d = $('goal' + i); if (!d) return;
     const left = Math.max(0, g.need - G.shown[i]);
     d.querySelector('b').textContent = left === 0 ? '✓' : left;
-    if (left === 0 && !d.classList.contains('done')) { d.classList.add('done', 'justdone'); const [x, y] = rectCenter(d.getBoundingClientRect()); FX.burst(x, y, ['#8ee07a', '#ffffff', '#ffe08a'], 18, 1); FX.ring(x, y, '#8ee07a', 46, 6); tone(1046, 0.18, 'triangle', 0.1); setTimeout(() => d.classList.remove('justdone'), 700); }
+    if (left === 0 && !d.classList.contains('done')) { d.classList.add('done', 'justdone'); const [x, y] = rectCenter(d.getBoundingClientRect()); FX.burst(x, y, ['#8ee07a', '#ffffff', '#ffe08a'], 18, 1); FX.ring(x, y, '#8ee07a', 46, 6); sfx.fGoal(); setTimeout(() => d.classList.remove('justdone'), 700); }
     d.classList.toggle('done', left === 0);
   });
 }
@@ -1971,7 +1993,7 @@ function goalHit(kind, type, i, src) {
     if (g.kind !== kind || (kind === 'tile' && g.type !== type) || g.have >= g.need) return;
     g.have++;
     const el = $('goal' + gi);
-    if (flightBudget-- > 0 && el && i >= 0) fly(src, cellRect(i), el.querySelector('img'), { size: G.cell * 0.9, dur: 620, delay: rand(120), done: () => { G.shown[gi] = Math.min(G.shown[gi] + 1, g.have); updateGoalCounts(); bump(el); } });
+    if (flightBudget-- > 0 && el && i >= 0) fly(src, cellRect(i), el.querySelector('img'), { size: G.cell * 0.9, dur: 620, delay: rand(120), done: () => { sfx.fCollect(); questEvent('collect'); G.shown[gi] = Math.min(G.shown[gi] + 1, g.have); updateGoalCounts(); bump(el); } });
     else { G.shown[gi] = g.have; updateGoalCounts(); }
   });
 }
@@ -2050,7 +2072,8 @@ async function blast(set, combo, creates) {
       ts.forEach((j, n) => { const [x1, y1] = cellCenter(j); FX.zap(x, y, x1, y1, 46); const tt = G.tiles[j]; const el = tt && G.els.get(tt.id); if (el) el.classList.add('zapped'); setD(j, n * (REDUCED ? 0 : 22)); });
       hold = Math.max(hold, REDUCED ? 250 : 760); });
     fx.moths.forEach(([i, tg]) => { fly(MOTH_SRC, cellRect(i), rectTarget(cellRect(tg)), { size: G.cell * 1.1, dur: 420, arc: -70, endScale: 1, done: (x, y) => { FX.burst(x, y, ['#c39bff', '#ffe08a', '#ffffff'], 18, 1.1); FX.shatter(x, y, ['#e8d0ff', '#ffffff', '#c39bff'], 10, 0.9); FX.ring(x, y, '#c39bff', G.cell, 5); } }); hold = Math.max(hold, 450); });
-    if (fx.bombs.length) sfx.boom(); else sfx.special();
+    if (fx.bombs.length) sfx.fBomb(); else if (fx.bolts.length) sfx.fBolt(); else sfx.fLine();
+    questEvent('special_use');
     shake(fx.bombs.length || fired.size > 1 ? 2 : 1);
     haptic(fx.bombs.length ? 'bomb' : fx.bolts.length ? 'bolt' : 'line');
     await wait(hold);
@@ -2079,7 +2102,8 @@ async function blast(set, combo, creates) {
     const cx = sx / nPop, cy = sy / nPop;
     if (nPop >= 6) FX.flash(cx, cy, G.cell * 2.2);
   }
-  sfx.match(combo); haptic(combo >= 2 || nPop >= 5 ? 'match2' : 'match');
+  sfx.fMatch(combo); haptic(combo >= 2 || nPop >= 5 ? 'match2' : 'match');
+  questEvent('match'); if (nPop) questEvent('clear', nPop); if (creates.length) questEvent('special_make', creates.length); if (combo === 3) questEvent('cascade3');
   if (combo >= 3 || nPop >= 8) shake(combo >= 4 || nPop >= 14 ? 2 : 1);
   renderMoves();
   await wait(290 + lastPop);
@@ -2095,7 +2119,7 @@ function applySpecials(creates) {
     FX.ring(x, y, col, G.cell, 6); FX.flash(x, y, G.cell * 1.5);
     FX.burst(x, y, s.special === 'rainbow' ? TILE_FX.rainbow : [col, '#ffffff', '#ffd23f'], 18, 1.2);
   });
-  if (creates.length) { sfx.special(); haptic('special'); }
+  if (creates.length) { sfx.fSpecial(); haptic('special'); }
 }
 function gravity() {
   for (let c = 0; c < COLS; c++) {
@@ -2157,6 +2181,7 @@ async function settle(combo, m, focus) {
 }
 async function activateAt(i) { await blast(new Set([i]), 1, []); await dropAndCollect(); await settle(1); }
 async function comboSwap(p, q) {
+  questEvent('combo');
   const A = G.tiles[p], B = G.tiles[q]; const ka = kindOf(A), kb = kindOf(B);
   const kinds = [ka, kb].sort().join('');
   const [x, y] = cellCenter(p); const r0 = rowOf(p), c0 = colOf(p);
@@ -2174,14 +2199,14 @@ async function comboSwap(p, q) {
     const targets = []; G.tiles.forEach((t, j) => { if (isColor(t) && t.type === color) targets.push(j); });
     targets.forEach((j) => { const t = G.tiles[j]; if (xk === 'B') makePotion(t, X.size === 'm' ? 'm' : 's'); else t.special = xk === 'M' ? 'moth' : (Math.random() < 0.5 ? 'lineH' : 'lineV'); tileEl(t); const [x1, y1] = cellCenter(j); FX.zap(x, y, x1, y1, 38); FX.ring(x1, y1, '#bfe8ff', G.cell * 0.7, 4); });
     comboText(xk === 'B' ? 'Potion Storm!' : xk === 'M' ? 'Moth Swarm!' : 'Sparkle Storm!', true);
-    sfx.special(); shake(1); await wait(650);
+    sfx.fSpecial(); shake(1); await wait(650);
     targets.forEach((j) => set.add(j)); title = '';
   } else if (kinds === 'LL') {
     A.special = 'cross'; B.special = null; title = 'Cross Blast!';
   } else if (kinds === 'BL') {
     A.special = null; B.special = null;
     for (let d = -1; d <= 1; d++) { row(r0 + d); col(c0 + d); if (r0 + d >= 0 && r0 + d < ROWS) FX.beam(br.left, br.top + (r0 + d + 0.5) * G.cell, br.right, br.top + (r0 + d + 0.5) * G.cell, '#ffb35a'); if (c0 + d >= 0 && c0 + d < COLS) FX.beam(br.left + (c0 + d + 0.5) * G.cell, br.top, br.left + (c0 + d + 0.5) * G.cell, br.bottom, '#ffb35a'); }
-    sfx.boom(); title = 'Mega Sparkle!';
+    sfx.fBomb(); title = 'Mega Sparkle!';
   } else if (kinds === 'BB') {
     A.special = 'bomb'; A.radius = (A.size === 'm' || B.size === 'm') ? 3 : 2; B.special = null; title = 'Potion Party!';
   } else if (kinds === 'MM') {
@@ -2208,9 +2233,9 @@ function useMove() { G.moves--; renderMoves(); }
 async function doSwap(a, b) {
   if (G.busy) return;
   const ta = G.tiles[a], tb = G.tiles[b]; if (!ta || !tb || !G.mask[a] || !G.mask[b]) return;
-  if (webbed(a) || webbed(b)) { setSel(null); sfx.bad(); haptic('bad'); [a, b].filter(webbed).forEach((i) => { const e = G.webEls.get(i) || G.vineEls.get(i); if (e) e.animate([{ transform: 'translateX(0)' }, { transform: 'translateX(-4px)' }, { transform: 'translateX(4px)' }, { transform: 'translateX(0)' }], { duration: 240 }); }); return; }
+  if (webbed(a) || webbed(b)) { setSel(null); sfx.fBad(); haptic('bad'); [a, b].filter(webbed).forEach((i) => { const e = G.webEls.get(i) || G.vineEls.get(i); if (e) e.animate([{ transform: 'translateX(0)' }, { transform: 'translateX(-4px)' }, { transform: 'translateX(4px)' }, { transform: 'translateX(0)' }], { duration: 240 }); }); return; }
   G.busy = true; clearHint(); setSel(null);
-  swapModel(a, b); renderTiles(true); sfx.swap(); haptic('swap'); await wait(200);
+  swapModel(a, b); renderTiles(true); sfx.fSwap(); haptic('swap'); await wait(200);
   const ka = kindOf(ta), kb = kindOf(tb);
   if (ka && kb) { useMove(); await comboSwap(b, a); }
   else if (ka === 'R' || kb === 'R') { useMove(); const rIdx = ka === 'R' ? b : a; const other = ka === 'R' ? tb : ta; await rainbowColor(rIdx, isColor(other) ? other.type : mostCommonType()); }
@@ -2219,7 +2244,7 @@ async function doSwap(a, b) {
     if (m.any) { useMove(); await settle(0, m, new Set([a, b])); }
     else if (ka || kb) { useMove(); await activateAt(ka ? b : a); }
     else {
-      swapModel(a, b); renderTiles(true); sfx.bad(); haptic('bad');
+      swapModel(a, b); renderTiles(true); sfx.fBad(); haptic('bad');
       [a, b].forEach((i) => { const e = G.tiles[i] && G.els.get(G.tiles[i].id); if (e) e.animate([{ filter: 'brightness(1)' }, { filter: 'brightness(.5) sepia(1) hue-rotate(-40deg)' }, { filter: 'brightness(1)' }], { duration: 300 }); });
       await wait(220); G.busy = false; armHint(); return;
     }
@@ -2241,16 +2266,17 @@ async function shuffleBoard() {
     if (!findMatches().any && hasMove()) break;
   }
   const br = $('board').getBoundingClientRect(); FX.flash(br.left + br.width / 2, br.top + br.height / 2, br.width * 0.6, 'rgba(210,170,255,');
-  sfx.special(); renderTiles(true); await wait(520);
+  sfx.fSpecial(); renderTiles(true); await wait(520);
   G.els.forEach((el) => el.classList.remove('swirl'));
 }
 
 async function winLevel() {
   G.busy = true; clearHint();
+  questEvent('win'); if (G.moves >= 5) questEvent('win_moves'); if (!G.usedBooster) questEvent('win_clean');
   const frac = G.moves / G.def.moves;
   const stars = frac >= 0.3 ? 3 : frac >= 0.12 ? 2 : 1;
   await wait(250);
-  { const br = $('board').getBoundingClientRect(); const bx = br.left + br.width / 2, by = br.top + br.height / 2; FX.flash(bx, by, br.width * 0.5, 'rgba(255,255,255,'); FX.bubble(bx, by, br.width * 0.7, 44, '255,190,240'); FX.bubble(bx, by, br.width * 0.45, 34); sfx.win(); haptic('win'); }
+  { const br = $('board').getBoundingClientRect(); const bx = br.left + br.width / 2, by = br.top + br.height / 2; FX.flash(bx, by, br.width * 0.5, 'rgba(255,255,255,'); FX.bubble(bx, by, br.width * 0.7, 44, '255,190,240'); FX.bubble(bx, by, br.width * 0.45, 34); sfx.fSpecial(); haptic('win'); }
   await wait(700);
   const left = G.moves; let bonus = 0;
   if (left > 0) {
@@ -2260,7 +2286,7 @@ async function winLevel() {
       const cands = []; G.tiles.forEach((t, j) => { if (isColor(t)) cands.push(j); });
       if (!cands.length) break;
       const i = cands[rand(cands.length)]; const t = G.tiles[i]; const [x, y] = cellCenter(i); const fr = REDUCED ? 6 : 16;
-      FX.comet(mx, my, x, y, fr, '#ffe08a'); tone(700 + k * 70, 0.1, 'triangle', 0.08); G.moves--; renderMoves(); bonus += 10;
+      FX.comet(mx, my, x, y, fr, '#ffe08a'); sfx.fBonus(k); G.moves--; renderMoves(); bonus += 10;
       setTimeout(() => { const col = TILE_FX[t.type] || TILE_FX.sunflower; FX.flash(x, y, G.cell * 1.4, 'rgba(255,255,255,'); FX.shatter(x, y, [col[0], '#ffffff', '#ffd23f'], 10, 1, G.cell * 0.14); FX.burst(x, y, col, 10, 1.1); const el = G.els.get(t.id); if (el) el.classList.add('pop'); haptic('tick'); }, fr * 16.7);
       G.tiles[i] = null;
       await wait(130);
@@ -2279,6 +2305,7 @@ async function winLevel() {
   const unlocked = n === S.level;
   const hp = stepProgress(); const tidied = !!hp && hp.tidy < hp.step.tidy;
   if (tidied) S.home.tidy = (S.home.tidy || 0) + 1;
+  if (S.pets) { const ps = petsState(); Object.values(ps.eggs).forEach((e) => { e.wins = (e.wins || 0) + 1; }); }
   S.stars[n] = Math.max(S.stars[n] || 0, stars);
   const streakUp = unlocked && S.failedAt !== n;
   if (unlocked) S.streak = streakUp ? Math.min(3, (S.streak || 0) + 1) : 0;
@@ -2333,7 +2360,7 @@ function starSvg(on) {
   return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z" fill="' + (on ? '#ffd23f' : '#3a2a1c') + '" stroke="' + (on ? '#8a4b12' : '#6b5844') + '" stroke-width="1.5" stroke-linejoin="round"/>' + (on ? '<path d="M9 7.5l1.6-3" stroke="#fff6c8" stroke-width="1.6" stroke-linecap="round"/>' : '') + '</svg>';
 }
 function loseLevel() {
-  clearHint();
+  clearHint(); sfx.fLose();
   const price = 3;
   modal({
     title: 'Out of Moves', sub: G.goals.map((g) => goalLabel(g) + ': ' + Math.max(0, g.need - g.have) + ' left').join(' · '), hero: TILE_IMG('leaf'),
@@ -2515,7 +2542,7 @@ async function animateUnlock(from, to) {
 const STAR_ICON = (on, size) => '<svg width="' + size + '" height="' + size + '" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z" fill="' + (on ? '#ffd23f' : '#e0c89a') + '" stroke="' + (on ? '#8a4b12' : '#a8742e') + '" stroke-width="1.5" stroke-linejoin="round"/></svg>';
 function fitBook() { const st = $('lbStage'); if (!st) return; const k = Math.min(innerWidth / 1280, innerHeight / 592) * 0.98; st.style.transform = 'scale(' + k + ')'; }
 addEventListener('resize', fitBook);
-function closeBook() { const b = $('lvbook'); if (b.hidden) return; b.hidden = true; }
+function closeBook() { const b = $('lvbook'); if (b.hidden) return; b.hidden = true; if (use3D && junkPending()) setTimeout(() => { if (homeOnScreen()) renderHome(); }, 150); }
 // The level-start spellbook: goals on the left page, starting charms and rewards on the right.
 function openPreview(n) {
   const def = levelDef(n); const st = S.stars[n] || 0;
@@ -2590,7 +2617,9 @@ function exitToMap(unlockFrom, next) {
   G.pendingUnlock = null; $('app').classList.remove(...LEVEL_THEMES.map((t) => 'lv-' + t));
   switchTab('home');
   if (unlockFrom) setTimeout(() => { const r = $('homePlay').getBoundingClientRect(); const [x, y] = rectCenter(r); FX.burst(x, y, ['#ffe08a', '#c39bff', '#ffffff', '#8ee07a'], 28, 1.2); FX.ring(x, y, '#ffe08a', 60, 6); const df = diffOf(S.level); floater(x - 40, y - 70, df === 'super' ? 'Super Hard level ahead!' : df === 'hard' ? 'Hard level ahead!' : 'Level ' + S.level + ' unlocked!', 18, df === 'super' ? '#d9b3ff' : df === 'hard' ? '#ff9a8a' : '#ffe08a'); sfx.coin(); }, 450);
-  if (next) setTimeout(() => openPreview(S.level), unlockFrom ? 1100 : 450);
+  // let the player watch any junk their win cleared before the next level's book opens
+  const wait = use3D && junkPending() ? 900 + ((S.home.tidy || 0) - (S.home.seenTidy || 0)) * JUNK_GAP + 900 : 0;
+  if (next) setTimeout(() => openPreview(S.level), Math.max(unlockFrom ? 1100 : 450, wait));
 }
 
 /* Spells and boosters */
@@ -2613,14 +2642,14 @@ function onBooster(k) {
   initAudio();
   if (G.busy) return;
   if ((S.boosters[k] || 0) <= 0) { openShop(k); return; }
-  if (k === 'glove') { S.boosters.glove--; save(); renderBoosters(); G.busy = true; clearHint(); shuffleBoard().then(() => { G.busy = false; armHint(); }); return; }
+  if (k === 'glove') { G.usedBooster = true; questEvent('booster'); S.boosters.glove--; save(); renderBoosters(); G.busy = true; clearHint(); shuffleBoard().then(() => { G.busy = false; armHint(); }); return; }
   if (k === 'chest') { useChest(); return; }
   G.armed = G.armed === k ? null : k; setSel(null); renderBoosters();
   if (G.armed) toast(BOOSTERS[k].desc);
 }
 function useChest() {
   if ((S.boosters.chest || 0) <= 0) return;
-  S.boosters.chest--; save(); renderBoosters();
+  S.boosters.chest--; save(); renderBoosters(); G.usedBooster = true; questEvent('booster');
   const r = $('boost_chest').getBoundingClientRect(); const mb = $('movesBox');
   for (let i = 0; i < 5; i++) fly(bsrc('chest'), r, mb, { size: 30, delay: i * 80, dur: 600, done: () => { G.moves++; renderMoves(); bump(mb); tone(800 + i * 80, 0.08, 'triangle', 0.08); } });
   const [x, y] = rectCenter(r); FX.burst(x, y, ['#ffe08a', '#ffd23f', '#ffffff'], 20, 1.2);
@@ -2630,7 +2659,7 @@ function useChest() {
 async function applyBooster(i) {
   const k = G.armed; G.armed = null; renderBoosters();
   if (!G.mask[i] || !G.tiles[i]) return;
-  S.boosters[k]--; save(); renderBoosters();
+  S.boosters[k]--; save(); renderBoosters(); G.usedBooster = true; questEvent('booster');
   G.busy = true; clearHint();
   const [x, y] = cellCenter(i); const set = new Set([i]);
   const r0 = rowOf(i), c0 = colOf(i);
@@ -2639,7 +2668,7 @@ async function applyBooster(i) {
     for (let r = 0; r < ROWS; r++) set.add(r * COLS + c0);
     const br = $('board').getBoundingClientRect();
     FX.beam(br.left, y, br.right, y, '#d9a4ff'); FX.beam(x, br.top, x, br.bottom, '#d9a4ff');
-    FX.flash(x, y, G.cell * 2.5, 'rgba(210,170,255,'); comboText('Potion Blast!', true); shake(2); sfx.special(); haptic('line');
+    FX.flash(x, y, G.cell * 2.5, 'rgba(210,170,255,'); comboText('Potion Blast!', true); shake(2); sfx.fLine(); haptic('line');
   } else if (k === 'fire') {
     const from = $('boost_fire').getBoundingClientRect();
     fly(FIRE_SRC, from, rectTarget(cellRect(i)), { size: G.cell * 1.3, dur: 420, arc: -110, endScale: 1.4 });
@@ -2647,7 +2676,7 @@ async function applyBooster(i) {
     for (let dr = -1; dr <= 1; dr++) for (let dc = -1; dc <= 1; dc++) { const rr = r0 + dr, cc = c0 + dc; if (rr >= 0 && rr < ROWS && cc >= 0 && cc < COLS) set.add(rr * COLS + cc); }
     FX.flash(x, y, G.cell * 3, 'rgba(255,170,60,'); FX.ring(x, y, '#ff9a2e', G.cell * 1.8, 10); FX.ring(x, y, '#ffe08a', G.cell * 2.6, 5);
     FX.burst(x, y, ['#ff7a1a', '#ffd23f', '#ff4d4d', '#fff3b0'], 50, 1.9);
-    comboText('Fireball!', true); shake(2); sfx.boom(); haptic('bomb');
+    comboText('Fireball!', true); shake(2); sfx.fBomb(); haptic('bomb');
   } else {
     FX.burst(x, y, ['#9fd4ff', '#3fa2ff', '#ffffff'], 24, 1.3); FX.ring(x, y, '#9fd4ff', G.cell, 6);
     for (let d = 0; d < 6; d++) FX.burst(x + (Math.random() - 0.5) * 10, y - G.cell, ['#9fd4ff', '#ffffff'], 3, 0.6);
@@ -2673,9 +2702,9 @@ function tapCell(i) {
     setSel(null); return;
   }
   if (G.sel === null && isPotion(G.tiles[i])) { G.busy = true; clearHint(); useMove(); activateAt(i).then(endTurn); return; }
-  if (G.sel === null) { setSel(i); sfx.tap(); return; }
+  if (G.sel === null) { setSel(i); sfx.fTap(); return; }
   if (adjacent(G.sel, i)) { doSwap(G.sel, i); return; }
-  setSel(i); sfx.tap();
+  setSel(i); sfx.fTap();
 }
 function bindBoard() {
   const b = $('board');
@@ -2914,7 +2943,7 @@ function doMerge(a, b) {
   FX.flash(x, y, M.cell * 1.6); FX.ring(x, y, '#ffe08a', M.cell * 0.9, 7); FX.ring(x, y, '#ff9fd0', M.cell * 1.4, 4);
   FX.burst(x, y, ['#ffe08a', '#ff9fd0', '#c6f5a8', '#ffffff'], 22 + t * 3, 1.2);
   floater(x, y - M.cell * 0.5, CHAIN[t].name + '!', 17 + t, '#ffe08a');
-  sfx.merge(t); buzz(25);
+  sfx.merge(t); buzz(25); questEvent('merge');
   unlocked.forEach((i) => { const [ux, uy] = rectCenter(mCellEl(i).getBoundingClientRect()); FX.burst(ux, uy, ['#7cc455', '#3f7a2c', '#c6f5a8'], 14, 1); });
   if (unlocked.length) setTimeout(() => toast('Vines cleared! More room to grow.'), 200);
   if (firstTime) { setTimeout(() => { comboText('New Plant!', true); FX.confetti(50); }, 250); }
@@ -3438,23 +3467,26 @@ function witchTap(el) {
 }
 
 /* ---------- 3D greenhouse bridge ---------- */
-let use3D = null, vanishN = 0;
+let use3D = null, vanishN = 0, hatching = false; const JUNK_GAP = 1900;
 const svgToX = (sx) => (sx - 800) / 100;
 function ensure3D() {
   if (use3D !== null) return use3D;
   use3D = false;
   try {
     const t = document.createElement('canvas'); if (!window.Home3D || !(t.getContext('webgl2') || t.getContext('webgl'))) throw new Error('no webgl');
-    Home3D.init($('scene3d'), { onWater: (c) => { if (!c || $('home').hidden) return; FX.burst(c.x, c.y - 20, ['#9fd4ff', '#ffffff', '#8ee07a', '#ffe08a'], 16, 0.9); FX.ring(c.x, c.y, '#9fd4ff', 40, 4); }, onTap: tap3D, canDrag: () => !placing && !restoring, onDragStart: (item) => { sfx.tap(); haptic('tick'); if (item) selectDecor(item.slice(6)); }, onDecorMove: (id, pos, c, fromOn) => { decorState().placed[id] = pos; save(); sfx.swap(); haptic('land'); if (c) FX.ring(c.x, c.y + 20, '#ffe08a', 40, 4); if (pos.on || fromOn || FURNITURE.some((f) => f.id === id && f.holds)) { set3D({}); selectDecor(id); } }, onFurnDragStart: () => { sfx.tap(); haptic('tick'); selectDecor(null); }, onFurnMove: (key, pos, c) => { const ds = decorState(); ds.furn = ds.furn || {}; ds.furn[key] = pos; save(); sfx.swap(); haptic('land'); if (c) FX.ring(c.x, c.y + 20, '#ffe08a', 50, 5); set3D({}); }, onVanish: (p) => { const i = vanishN++; FX.burst(p.x, p.y, ['#fff3c4', '#ffffff', '#c8b89a'], 18, 1); FX.ring(p.x, p.y, '#fff3c4', 40, 4); tone(1200 + i * 90, 0.12, 'triangle', 0.06); haptic('tick'); } });
+    Home3D.init($('scene3d'), { onVanish: (c) => { if (!c || $('home').hidden) return; FX.flash(c.x, c.y, 110, 'rgba(220,190,255,'); FX.burst(c.x, c.y, ['#e8d4ff', '#ffe08a', '#ffffff', '#c39bff'], 30, 1.3); FX.ring(c.x, c.y, '#d8b8ff', 70, 6); FX.ring(c.x, c.y, '#ffe08a', 45, 4); sfx.special(); haptic('special'); }, onWater: (c) => { if (!c || $('home').hidden) return; FX.burst(c.x, c.y - 20, ['#9fd4ff', '#ffffff', '#8ee07a', '#ffe08a'], 16, 0.9); FX.ring(c.x, c.y, '#9fd4ff', 40, 4); }, onTap: tap3D, canDrag: () => !placing && !restoring, onDragStart: (item) => { sfx.tap(); haptic('tick'); if (item) selectDecor(item.slice(6)); }, onDecorMove: (id, pos, c, fromOn) => { questEvent('decor'); decorState().placed[id] = pos; save(); sfx.swap(); haptic('land'); if (c) FX.ring(c.x, c.y + 20, '#ffe08a', 40, 4); if (pos.on || fromOn || FURNITURE.some((f) => f.id === id && f.holds)) { set3D({}); selectDecor(id); } }, onFurnDragStart: () => { sfx.tap(); haptic('tick'); selectDecor(null); }, onFurnMove: (key, pos, c) => { const ds = decorState(); ds.furn = ds.furn || {}; ds.furn[key] = pos; save(); sfx.swap(); haptic('land'); if (c) FX.ring(c.x, c.y + 20, '#ffe08a', 50, 5); set3D({}); }, onVanish: (p) => { const i = vanishN++; FX.burst(p.x, p.y, ['#fff3c4', '#ffffff', '#c8b89a'], 18, 1); FX.ring(p.x, p.y, '#fff3c4', 40, 4); tone(1200 + i * 90, 0.12, 'triangle', 0.06); haptic('tick'); } });
     use3D = true;
   } catch (e) { console.warn('3D greenhouse unavailable, using the drawn one', e); }
   $('home').classList.toggle('is3d', use3D);
   return use3D;
 }
-function set3D(opts) {
+// Junk cleared by wins is only taken away while the player is looking at the greenhouse, so they see it happen.
+function homeOnScreen() { return !$('home').hidden && $('lvbook').hidden && $('modal').hidden && (!$('winbook') || $('winbook').hidden) && !G.inLevel; }
+function junkPending() { return (S.home.tidy || 0) > Math.min(S.home.seenTidy || 0, S.home.tidy || 0); }
+function set3D(opts, defer) {
   const cur = homeStage(); const t = S.home.tidy || 0; const seen = Math.min(S.home.seenTidy || 0, t);
   vanishN = 0;
-  Home3D.set({ stage: cur, owned: Object.assign({}, S.home.owned || {}), junk: stageJunk(cur), tidy: t, vanishFrom: t > seen ? seen : undefined, reveal: opts.item, decor: Object.assign({}, decorState().placed), furn: Object.assign({}, decorState().furn || {}), spots: placing ? freeSpots(placing) : undefined });
+  Home3D.set({ stage: cur, owned: Object.assign({}, S.home.owned || {}), junk: stageJunk(cur), tidy: defer ? seen : t, vanishFrom: !defer && t > seen ? seen : undefined, reveal: opts.item, pets: Object.assign({}, petsState().owned, { eggs: Object.assign({}, petsState().eggs) }), decor: Object.assign({}, decorState().placed), furn: Object.assign({}, decorState().furn || {}), spots: placing ? freeSpots(placing) : undefined });
 }
 function tap3D(kind, info, item) {
   initAudio(); if (restoring) return;
@@ -3473,6 +3505,10 @@ function tap3D(kind, info, item) {
   FX.burst(cx, cy, f.c, 14, 0.9);
   if (kind === 'lantern' || kind === 'crystal' || kind === 'fountain') FX.flash(cx, cy, 160, kind === 'lantern' ? 'rgba(255,230,150,' : 'rgba(170,210,255,');
   if (kind === 'cat') { for (let i = 0; i < 4; i++) setTimeout(() => floater(cx + (Math.random() - 0.5) * 40, cy - 30, '♥', 16 + rand(8), '#ff8fd0'), i * 100); say(['Midnight says meow!', 'Midnight loves a good scratch behind the ears.', 'Purr purr purr...'][rand(3)], 3000); }
+  if (kind === 'egg') { const ps = petsState(); const pid = item ? item.slice(4) : 'dragon'; const eg = ps.eggs[pid]; const left = eg ? Math.max(0, eg.need - eg.wins) : 0; FX.burst(cx, cy, pid === 'frost' ? ['#bfefff', '#ffffff'] : pid === 'phoenix' ? ['#ff8a3a', '#ffd860', '#ffffff'] : ['#c89aff', '#ffe08a', '#ffffff'], 14, 0.9); say(left ? 'It wiggled! ' + left + ' more Garden win' + (left === 1 ? '' : 's') + ' and it will hatch.' : 'Something is moving inside!', 3500); sfx.tap(); haptic('tap'); return; }
+  const PET_LINES = { fox: ['Ember gives you a sly little grin.', 'Ember swishes that fluffy tail.', 'Foxes love a scratch under the chin!'], dragon: ['Sprout squeaks happily!', 'Sprout puffs a tiny sparkle!', 'Sprout flaps those little wings.'], bats: ['Squeak squeak!', 'The bats do a happy loop!', 'Upside down is the best way to nap.'], fireflies: ['The fireflies twinkle for you!', 'Look how they glow!', 'A little jar of starlight.'], frost: ['Flurry puffs a little snowflake!', 'Brrr! Flurry is chilly and happy.', 'Flurry wiggles those frosty wings.'], phoenix: ['Cinder chirps and glows!', 'Cinder fluffs up those fiery feathers.', 'Warm as a little campfire!'] };
+  if (PET_LINES[kind] || kind === 'cat') questEvent('pet');
+  if (PET_LINES[kind]) { const col = kind === 'fireflies' ? '#f0ff80' : '#ff8fd0'; for (let i = 0; i < 4; i++) setTimeout(() => floater(cx + (Math.random() - 0.5) * 40, cy - 30, kind === 'fireflies' ? '\u2726' : '\u2665', 16 + rand(8), col), i * 100); say(PET_LINES[kind][rand(3)], 3000); }
   if (kind === 'junk') say(['Ugh, more junk. Win a Garden level and I will clear it away!', 'That is going straight to the compost pile once you win another level.'][rand(2)], 4000);
   f.snd(); haptic('tap');
   const p = info.point;
@@ -3531,9 +3567,12 @@ function renderHome(opts) {
   const sc = $('scene'); sc.setAttribute('viewBox', '0 0 ' + SW + ' ' + SH);
   const t = S.home.tidy || 0; const seen = Math.min(S.home.seenTidy || 0, t);
   if (ensure3D()) {
-    set3D(opts);
+    const defer = t > seen && !homeOnScreen();
+    set3D(opts, defer);
     if (opts.center) Home3D.center();
-    if (t > seen) { S.home.seenTidy = t; save(); setTimeout(() => say(t - seen === 1 ? 'Your last win cleared away a piece of junk!' : 'Your wins cleared away ' + (t - seen) + ' pieces of junk!'), 400); }
+    { const ps = petsState(); const pid = Object.keys(ps.eggs).find((k) => !ps.owned[k] && ps.eggs[k].wins >= ps.eggs[k].need); const d = pid && PETS.find((x) => x.id === pid);
+      if (d && homeOnScreen() && !hatching) { hatching = true; setTimeout(() => { if (!homeOnScreen() || !Home3D.hatch(pid, (sc) => { FX.flash(sc.x, sc.y, 200, 'rgba(220,200,255,'); FX.burst(sc.x, sc.y, d.fx, 50, 1.6); FX.ring(sc.x, sc.y, d.fx[0], 90, 8); FX.ring(sc.x, sc.y, d.fx[1], 60, 5); sfx.win(); haptic('win'); floater(sc.x, sc.y - 40, d.after.name + ' hatched!', 24, '#ffe08a'); ps.owned[pid] = 1; delete ps.eggs[pid]; save(); hatching = false; say('It hatched! ' + d.hatchLine, 6000); if (Object.keys(ps.eggs).some((k) => ps.eggs[k].wins >= ps.eggs[k].need)) setTimeout(() => renderHome(), 3000); })) hatching = false; }, 900 + (t > seen && !defer ? (t - seen) * JUNK_GAP : 0)); } }
+    if (t > seen && !defer) { S.home.seenTidy = t; save(); setTimeout(() => say(t - seen === 1 ? 'Poof! Your last win cleared away a piece of junk!' : 'Poof! Your wins cleared away ' + (t - seen) + ' pieces of junk!'), 900 + (t - seen) * JUNK_GAP); }
   } else {
   sc.innerHTML = drawHomeScene(view, { live: true });
   if (opts.flash) sc.insertAdjacentHTML('beforeend', '<rect class="fadeout" width="' + SW + '" height="' + SH + '" fill="#fff8e0" pointer-events="none"/>');
@@ -3592,13 +3631,24 @@ function itemThumbSafe(it) {
 }
 /* ---------- decor plants (realistic 3D, bought with coins) ---------- */
 const PLANT_DECOR = [
-  { id: 'snake', name: 'Snake Plant', price: 80 }, { id: 'cactus', name: 'Moon Cactus', price: 90 }, { id: 'monstera', name: 'Monstera', price: 120 },
-  { id: 'teacup', name: 'Teacup Moss', price: 140 }, { id: 'pothos', name: 'Hanging Pothos', price: 150, hang: true }, { id: 'pixie', name: 'Pixie Cap Mushrooms', price: 160 },
-  { id: 'moonstone', name: 'Moonstone Succulents', price: 180 }, { id: 'glowcap', name: 'Glowcap Mushrooms', price: 200 }, { id: 'flytrap', name: 'Venus Flytrap', price: 220 },
-  { id: 'pumpkin', name: 'Pumpkin Planter', price: 250 }, { id: 'thimble', name: 'Witch\u2019s Thimble', price: 260 }, { id: 'bat', name: 'Bat Flower', price: 300 },
-  { id: 'lantern', name: 'Lantern Lily', price: 350 }, { id: 'pitcher', name: 'Pitcher Plant', price: 380 }, { id: 'crystal', name: 'Crystal Fern', price: 400 },
-  { id: 'ivytrellis', name: 'Spider Ivy Trellis', price: 450 }, { id: 'bonsai', name: 'Bonsai Tree', price: 500 }, { id: 'ghostorchid', name: 'Ghost Orchid', price: 550 },
-  { id: 'mandrake', name: 'Mandrake', price: 600 }, { id: 'dragon', name: 'Dragon\u2019s Blood Tree', price: 650 }, { id: 'midnightrose', name: 'Midnight Rose Bush', price: 700 },
+  { id: 'snake', name: 'Snake Plant', price: 80 }, { id: 'cactus', name: 'Moon Cactus', price: 90 }, { id: 'chamomile', name: 'Chamomile Teacup', price: 100 },
+  { id: 'moondaisy', name: 'Moonpetal Daisy', price: 110 }, { id: 'monstera', name: 'Monstera', price: 120 }, { id: 'lavender', name: 'Lavender Box', price: 120 },
+  { id: 'potionherbs', name: 'Potion Herb Cauldron', price: 130 }, { id: 'teacup', name: 'Teacup Moss', price: 140 }, { id: 'chili', name: 'Rainbow Chili', price: 140 },
+  { id: 'pothos', name: 'Hanging Pothos', price: 150, hang: true }, { id: 'cobweb', name: 'Cobweb Succulent', price: 150 }, { id: 'pixie', name: 'Pixie Cap Mushrooms', price: 160 },
+  { id: 'starmoss', name: 'Starlight Moss Jar', price: 160 }, { id: 'broomgrass', name: 'Witch\u2019s Broom Grass', price: 170 }, { id: 'moonstone', name: 'Moonstone Succulents', price: 180 },
+  { id: 'fairyring', name: 'Fairy Ring Mushrooms', price: 180 }, { id: 'wolfsbane', name: 'Wolfsbane', price: 190 }, { id: 'glowcap', name: 'Glowcap Mushrooms', price: 200 },
+  { id: 'pearls', name: 'String of Pearls', price: 200, hang: true }, { id: 'nightshade', name: 'Nightshade Vine', price: 210 }, { id: 'flytrap', name: 'Venus Flytrap', price: 220 },
+  { id: 'glowfern', name: 'Glow Worm Fern', price: 220 }, { id: 'skullsnap', name: 'Skull Cap Snapdragon', price: 230 }, { id: 'fireflylily', name: 'Firefly Lily', price: 240 },
+  { id: 'pumpkin', name: 'Pumpkin Planter', price: 250 }, { id: 'bleeding', name: 'Bleeding Hearts', price: 250, hang: true }, { id: 'thimble', name: 'Witch\u2019s Thimble', price: 260 },
+  { id: 'dandelion', name: 'Wishing Dandelion', price: 260 }, { id: 'eyeball', name: 'Eyeball Plant', price: 280 }, { id: 'moonfern', name: 'Hanging Moon Fern', price: 290, hang: true },
+  { id: 'bat', name: 'Bat Flower', price: 300 }, { id: 'blackbat', name: 'Black Bat Orchid', price: 300 }, { id: 'sunflowers', name: 'Sunflower Trio', price: 300 },
+  { id: 'amethystcactus', name: 'Amethyst Cactus', price: 330 }, { id: 'airplants', name: 'Air Plant Mobile', price: 340, hang: true }, { id: 'lantern', name: 'Lantern Lily', price: 350 },
+  { id: 'geode', name: 'Geode Succulents', price: 360 }, { id: 'pitcher', name: 'Pitcher Plant', price: 380 }, { id: 'crystal', name: 'Crystal Fern', price: 400 },
+  { id: 'ivytrellis', name: 'Spider Ivy Trellis', price: 450 }, { id: 'moonpumpkin', name: 'Giant Moon Pumpkin', price: 450 }, { id: 'bonsai', name: 'Bonsai Tree', price: 500 },
+  { id: 'aurora', name: 'Aurora Orchid', price: 520 }, { id: 'ghostorchid', name: 'Ghost Orchid', price: 550 }, { id: 'corpse', name: 'Corpse Flower', price: 560 },
+  { id: 'mandrake', name: 'Mandrake', price: 600 }, { id: 'eldertree', name: 'Elder Tree Barrel', price: 640 }, { id: 'dragon', name: 'Dragon\u2019s Blood Tree', price: 650 },
+  { id: 'crystaltree', name: 'Crystal Bloom Tree', price: 680 }, { id: 'midnightrose', name: 'Midnight Rose Bush', price: 700 }, { id: 'cloudfern', name: 'Cloud Fern', price: 700 },
+  { id: 'wisteria', name: 'Wisteria Arch', price: 720 }, { id: 'bellflower', name: 'Singing Bellflower', price: 750 }, { id: 'phoenix', name: 'Phoenix Flower', price: 780 },
   { id: 'moonarch', name: 'Moonflower Arch', price: 800 }
 ];
 const FURNITURE = [
@@ -3620,11 +3670,11 @@ function freeSpots(id) {
 function setStoreTab(t) {
   const done = !stepProgress(); $('tabRestore').hidden = done; if (done && t === 'restore') t = 'decor';
   storeTab = t; const dec = t !== 'restore';
-  $('tabRestore').setAttribute('aria-selected', String(t === 'restore')); $('tabDecor').setAttribute('aria-selected', String(t === 'decor')); $('tabFurn').setAttribute('aria-selected', String(t === 'furn'));
+  $('tabRestore').setAttribute('aria-selected', String(t === 'restore')); $('tabDecor').setAttribute('aria-selected', String(t === 'decor')); $('tabFurn').setAttribute('aria-selected', String(t === 'furn')); $('tabPets').setAttribute('aria-selected', String(t === 'pets'));
   ['storeNext', 'meters', 'storeItems'].forEach((id) => { $(id).hidden = dec; }); $('storeSheet').querySelector('.sh-tip:not(#decorTip)').hidden = dec;
-  $('decorTip').hidden = !dec; $('decorItems').hidden = !dec;
+  $('decorTip').hidden = !dec; $('decorItems').hidden = !dec; $('decorTip').textContent = t === 'pets' ? 'Adopt a friend for your greenhouse. Pets hop around, nap and give you coins when you tap them.' : 'Tap something to see it in your greenhouse first.';
   clearPreview(); renderDeal(); $('decorKey').hidden = true; $('storeCoins').textContent = fmt(S.coins);
-  if (dec) renderDecor(); else renderStore();
+  if (t === 'pets') renderPets(); else if (dec) renderDecor(); else renderStore();
 }
 // One item a day is 30% off.
 function dealToday() {
@@ -3636,7 +3686,7 @@ function dealToday() {
 const priceOf = (d) => { const dl = dealToday(); return dl && dl.item.id === d.id ? dl.price : d.price; };
 function dealLeft() { const n = new Date(), m = new Date(n.getFullYear(), n.getMonth(), n.getDate() + 1); const t = Math.max(0, m - n); return Math.floor(t / 3600000) + 'h ' + Math.floor(t / 60000) % 60 + 'm'; }
 function renderDeal() {
-  const el = $('storeDeal'); const dl = dealToday(); const dec = storeTab !== 'restore';
+  const el = $('storeDeal'); const dl = dealToday(); const dec = storeTab !== 'restore' && storeTab !== 'pets';
   if (!dl || !dec) { el.hidden = true; return; }
   el.hidden = false; el.innerHTML = '<img alt="" src="img/decor/p_' + dl.item.id + '.png"><div><b></b><span><s></s> \u2192 <span class="np"></span> coins</span></div><div class="dt">ends in<em></em></div>';
   el.querySelector('b').textContent = 'Today\u2019s deal: ' + dl.item.name; el.querySelector('s').textContent = fmt(dl.item.price); el.querySelector('.np').textContent = fmt(dl.price); el.querySelector('em').textContent = dealLeft();
@@ -3663,7 +3713,7 @@ function renderDecor() {
     const b = document.createElement('button'); b.type = 'button'; b.dataset.id = d.id; b.className = 'dcard' + (placed ? ' placed' : owned ? ' ready' : S.coins < price ? ' poor' : '') + (pvId === d.id ? ' sel' : '');
     let badges = '';
     if (d.hang) badges = '<i>Hangs</i>'; else if (d.holds) badges = '<i>Holds plants</i>';
-    else if (!d.furn && use3D) { const f = Home3D.fitsFor(d.id); badges = [['floor', 'F'], ['bench', 'B'], ['desk', 'D'], ['shelves', 'S']].filter(([k]) => f.includes(k) || (k === 'shelves' && f.includes('stand'))).map(([, l]) => '<i>' + l + '</i>').join(''); }
+    else if (!d.furn && use3D) { const f = Home3D.fitsFor(d.id); if (f.length === 1 && f[0] === 'floor') badges = '<i>F</i>'; }
     b.innerHTML = '<span class="badges" aria-hidden="true">' + badges + '</span>' + (pvId === d.id ? '<span class="chip">Previewing</span>' : isDeal && !owned ? '<span class="chip deal">Deal</span>' : owned ? '<span class="chip own">Yours</span>' : '') + '<img class="dthumb" alt="" src="img/decor/p_' + d.id + '.png"><span class="bar"><b></b><span class="price"></span></span>';
     b.querySelector('b').textContent = d.name; const pr = b.querySelector('.price');
     if (placed) pr.textContent = 'Placed ✓'; else if (owned) pr.textContent = 'Tap to place'; else { pr.innerHTML = (isDeal ? '<s></s>' : '') + '<img alt="" src="img/h_coin.png"><span></span>'; pr.querySelector('span').textContent = fmt(price); if (isDeal) pr.querySelector('s').textContent = fmt(d.price); }
@@ -3676,6 +3726,119 @@ function renderDecor() {
     });
     box.appendChild(b);
   });
+}
+/* ---------- Witch's Quests: 10 little tasks a day, each paying out something that helps in the Garden levels ---------- */
+const QUEST_POOL = [
+  { id: 'win1', t: 'Win a Garden level', ev: 'win', n: 1, r: { b: 'glove', n: 1 } },
+  { id: 'win3', t: 'Win 3 Garden levels', ev: 'win', n: 3, r: { b: 'fire', n: 1 } },
+  { id: 'win5', t: 'Win 5 Garden levels', ev: 'win', n: 5, r: { b: 'potion', n: 1 } },
+  { id: 'match30', t: 'Make 30 matches', ev: 'match', n: 30, r: { b: 'can', n: 1 } },
+  { id: 'match80', t: 'Make 80 matches', ev: 'match', n: 80, r: { b: 'pre_line', n: 1 } },
+  { id: 'clear150', t: 'Clear 150 flowers', ev: 'clear', n: 150, r: { b: 'pre_bomb', n: 1 } },
+  { id: 'clear400', t: 'Clear 400 flowers', ev: 'clear', n: 400, r: { b: 'chest', n: 1 } },
+  { id: 'make3', t: 'Make 3 special flowers', ev: 'special_make', n: 3, r: { b: 'pre_moth', n: 1 } },
+  { id: 'make8', t: 'Make 8 special flowers', ev: 'special_make', n: 8, r: { b: 'potion', n: 1 } },
+  { id: 'use5', t: 'Set off 5 special flowers', ev: 'special_use', n: 5, r: { b: 'fire', n: 1 } },
+  { id: 'combo1', t: 'Swap two specials together', ev: 'combo', n: 1, r: { b: 'potion', n: 1 } },
+  { id: 'collect60', t: 'Collect 60 goal flowers', ev: 'collect', n: 60, r: { e: 10 } },
+  { id: 'booster1', t: 'Use a booster in a level', ev: 'booster', n: 1, r: { b: 'can', n: 1 } },
+  { id: 'merge5', t: 'Merge 5 times in the Cauldron', ev: 'merge', n: 5, r: { b: 'glove', n: 1 } },
+  { id: 'merge15', t: 'Merge 15 times in the Cauldron', ev: 'merge', n: 15, r: { b: 'chest', n: 1 } },
+  { id: 'pet3', t: 'Give your pets 3 pats', ev: 'pet', n: 3, r: { e: 5 } },
+  { id: 'decor1', t: 'Place or move a plant or decoration', ev: 'decor', n: 1, r: { b: 'pre_line', n: 1 } },
+  { id: 'winmoves', t: 'Win a level with 5 or more moves left', ev: 'win_moves', n: 1, r: { b: 'pre_bomb', n: 1 } },
+  { id: 'winclean', t: 'Win a level without using a booster', ev: 'win_clean', n: 1, r: { b: 'pre_moth', n: 1 } },
+  { id: 'cascade', t: 'Set off a chain of 3 cascades', ev: 'cascade3', n: 1, r: { b: 'fire', n: 1 } }
+];
+const QUEST_BONUS = { b: [['fire', 1], ['potion', 1]], coins: 200 };
+function questsState() {
+  const day = today(); const q = S.quests;
+  if (q && q.day === day) return q;
+  // pick today's 10: always "win a level", then 9 more chosen by the date so everyone's day is steady
+  let seed = 0; for (const ch of day) seed = (seed * 31 + ch.charCodeAt(0)) >>> 0;
+  const rnd = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; };
+  const rest = QUEST_POOL.filter((x) => x.id !== 'win1').map((x) => ({ x, k: rnd() })).sort((a, b) => a.k - b.k);
+  const picked = [QUEST_POOL[0]]; const evs = new Set(['win']);
+  for (const { x } of rest) { if (picked.length >= 10) break; if (evs.has(x.ev) && picked.filter((y) => y.ev === x.ev).length >= 2) continue; picked.push(x); evs.add(x.ev); }
+  S.quests = { day, list: picked.map((x) => ({ id: x.id, p: 0, c: false })), bonus: false }; save(); return S.quests;
+}
+const questDef = (id) => QUEST_POOL.find((x) => x.id === id);
+function questEvent(ev, n) {
+  if (!S || !S.username) return; const q = questsState(); let done = false;
+  q.list.forEach((e) => { const d = questDef(e.id); if (!d || d.ev !== ev || e.p >= d.n) return; e.p = Math.min(d.n, e.p + (n || 1)); if (e.p >= d.n) done = true; });
+  if (done) { save(); renderQuestBadge(); toast('Quest complete! Claim your reward in Quests.'); }
+}
+function questReady() { const q = questsState(); return q.list.filter((e) => !e.c && e.p >= (questDef(e.id) || {}).n).length + (q.list.every((e) => e.c) && !q.bonus ? 1 : 0); }
+function renderQuestBadge() { const b = $('questBadge'); if (!b) return; const n = questReady(); b.hidden = !n; b.textContent = n; }
+function rewardLabel(r) { return r.e ? '+' + r.e + ' energy' : r.n + ' ' + BOOSTERS[r.b].name; }
+function rewardImg(r) { return r.e ? IMG('h_bolt') : bsrc(r.b); }
+function giveReward(r, el) { const rc = el ? el.getBoundingClientRect() : { left: innerWidth / 2, top: innerHeight / 2, width: 0, height: 0 }; if (r.e) gainEnergy(r.e, rc); else { S.boosters[r.b] = (S.boosters[r.b] || 0) + r.n; const [x, y] = rectCenter(rc); FX.burst(x, y, ['#ffe08a', '#8ee07a', '#ffffff'], 18, 1.1); } }
+function openQuests() {
+  initAudio(); const q = questsState(); const body = document.createElement('div'); body.className = 'quests';
+  const draw = () => {
+    body.innerHTML = ''; const doneN = q.list.filter((e) => e.c).length;
+    const top = document.createElement('div'); top.className = 'qtop'; top.innerHTML = '<span></span><div class="qbar"><i></i></div>'; top.querySelector('span').textContent = doneN + ' of 10 done today'; top.querySelector('i').style.width = doneN * 10 + '%'; body.appendChild(top);
+    q.list.forEach((e) => { const d = questDef(e.id); if (!d) return; const ready = !e.c && e.p >= d.n;
+      const row = document.createElement('div'); row.className = 'qrow' + (e.c ? ' done' : '') + (ready ? ' ready' : '');
+      row.innerHTML = '<div class="qt"><b></b><div class="qbar"><i></i></div><small></small></div><button type="button" class="qclaim"><img alt=""><span></span></button>';
+      row.querySelector('b').textContent = d.t; row.querySelector('.qbar i').style.width = (e.p / d.n * 100) + '%'; row.querySelector('small').textContent = e.p + ' / ' + d.n;
+      const btn = row.querySelector('button'); btn.querySelector('img').src = rewardImg(d.r); btn.querySelector('span').textContent = e.c ? 'Claimed' : ready ? 'Claim' : rewardLabel(d.r); btn.disabled = !ready;
+      btn.setAttribute('aria-label', e.c ? d.t + ', claimed' : ready ? 'Claim ' + rewardLabel(d.r) : d.t + ': ' + e.p + ' of ' + d.n + ', reward ' + rewardLabel(d.r));
+      btn.onclick = () => { if (e.c || e.p < d.n) return; e.c = true; giveReward(d.r, btn); sfx.coin(); haptic('reward'); save(); renderQuestBadge(); draw(); };
+      body.appendChild(row); });
+    const all = q.list.every((e) => e.c); const bon = document.createElement('div'); bon.className = 'qrow qbonus' + (q.bonus ? ' done' : all ? ' ready' : '');
+    bon.innerHTML = '<div class="qt"><b>Finish all 10: Witch’s Chest</b><small>1 Fireball, 1 Magic Potion and 200 coins</small></div><button type="button" class="qclaim"><img alt=""><span></span></button>';
+    const bb = bon.querySelector('button'); bb.querySelector('img').src = bsrc('chest'); bb.querySelector('span').textContent = q.bonus ? 'Claimed' : all ? 'Open' : 'Locked'; bb.disabled = !all || q.bonus;
+    bb.onclick = () => { if (q.bonus || !all) return; q.bonus = true; QUEST_BONUS.b.forEach(([k, n]) => { S.boosters[k] = (S.boosters[k] || 0) + n; }); S.coins += QUEST_BONUS.coins; renderHud(); const [x, y] = rectCenter(bb.getBoundingClientRect()); FX.confetti(60); FX.burst(x, y, ['#ffe08a', '#c39bff', '#ffffff'], 30, 1.4); sfx.win(); haptic('win'); save(); renderQuestBadge(); draw(); };
+    body.appendChild(bon);
+  };
+  draw();
+  modal({ title: 'Witch’s Quests', sub: 'New quests every day. Rewards help you in the Garden levels.', body, buttons: [{ label: 'Close', onClick: () => closeModal() }] });
+}
+/* ---------- pets you can adopt from the store ---------- */
+const PETS = [
+  { id: 'cat', name: 'Midnight', kind: 'Black cat', price: 500, blurb: 'Hops between her favourite spots, naps, sniffs your plants and purrs when you tap her.' },
+  { id: 'fireflies', name: 'Firefly Jar', kind: 'Fireflies', price: 250, blurb: 'A jar of twinkling fireflies. They drift and blink, and swirl about when you tap them.' },
+  { id: 'bats', name: 'Bat Buddies', kind: 'Bats', price: 350, blurb: 'Two little bats on a branch under the roof. One naps upside down; the other loops around the greenhouse.' },
+  { id: 'fox', name: 'Ember', kind: 'Fox', price: 450, blurb: 'A sly fox who trots about the greenhouse, watches the witch and curls up for naps.' },
+  { id: 'dragon', name: 'Amethyst Egg', kind: 'Dragon egg', price: 900, img: 'egg', blurb: 'A mysterious dragon egg. Win 3 Garden levels and it hatches into Sprout, a baby dragon who never grows up.', after: { name: 'Sprout', kind: 'Baby dragon', img: 'dragon' }, hatchLine: 'Meet Sprout, your baby dragon!', fx: ['#c89aff', '#ffe08a', '#ffffff', '#ff8fd0'] },
+  { id: 'frost', name: 'Moon Egg', kind: 'Frost egg', price: 1100, img: 'eggmoon', blurb: 'A pearly egg cold to the touch. Win 3 Garden levels and it hatches into Flurry, a baby frost dragon who puffs little snowflakes.', after: { name: 'Flurry', kind: 'Frost dragon', img: 'frost' }, hatchLine: 'Meet Flurry, your baby frost dragon!', fx: ['#bfefff', '#ffffff', '#9ad8ff', '#e8f8ff'] },
+  { id: 'phoenix', name: 'Ember Egg', kind: 'Fire egg', price: 1000, img: 'eggember', blurb: 'An egg warm as a hearth, with glowing cracks. Win 3 Garden levels and it hatches into Cinder, a baby phoenix with a flame tail.', after: { name: 'Cinder', kind: 'Baby phoenix', img: 'phoenix' }, hatchLine: 'Meet Cinder, your baby phoenix!', fx: ['#ff8a3a', '#ffd860', '#ffffff', '#ff5a2a'] }
+];
+// Players who already had the cat (she used to arrive with the second restoration stage) keep her.
+const petsState = () => { S.pets = S.pets || { owned: homeStage() >= 1 ? { cat: 1 } : {} }; if (S.pets.egg) { S.pets.eggs = Object.assign({ dragon: S.pets.egg }, S.pets.eggs || {}); delete S.pets.egg; } S.pets.eggs = S.pets.eggs || {}; return S.pets; };
+function renderPets() {
+  const box = $('decorItems'); box.innerHTML = ''; const ps = petsState(); $('decorKey').hidden = true; $('storeCoins').textContent = fmt(S.coins);
+  PETS.forEach((d) => {
+    const owned = !!ps.owned[d.id], eg = d.after && !owned ? ps.eggs[d.id] : null, egg = !!eg; const v = owned && d.after ? Object.assign({}, d, d.after) : d;
+    const b = document.createElement('button'); b.type = 'button'; b.dataset.id = d.id; b.className = 'dcard pet' + (owned || egg ? ' placed' : S.coins < d.price ? ' poor' : '');
+    b.innerHTML = (owned || egg ? '<span class="chip own">Yours</span>' : '') + '<span class="badges" aria-hidden="true"><i></i></span><img class="dthumb" alt="" src="img/pets/p_' + (v.img || d.id) + '.png"><span class="bar"><b></b><span class="price"></span></span>';
+    b.querySelector('.badges i').textContent = v.kind; b.querySelector('b').textContent = v.name; const pr = b.querySelector('.price');
+    if (egg) pr.textContent = 'Hatching ' + Math.min(eg.wins, eg.need) + '/' + eg.need; else if (owned) pr.textContent = 'Adopted \u2713'; else { pr.innerHTML = '<img alt="" src="img/h_coin.png"><span></span>'; pr.querySelector('span').textContent = fmt(d.price); }
+    b.setAttribute('aria-label', owned ? d.name + ' the ' + d.kind.toLowerCase() + ', adopted. Tap to visit' : d.name + ' the ' + d.kind.toLowerCase() + ', ' + d.price + ' coins. ' + d.blurb);
+    b.addEventListener('click', () => {
+      if (owned || egg) { sfx.tap(); closeStore(); const pp = use3D && Home3D.petPos && Home3D.petPos(egg ? 'egg:' + d.id : d.id); if (pp) Home3D.panTo(pp.x); if (egg) say('Win ' + (eg.need - eg.wins) + ' more Garden level' + (eg.need - eg.wins === 1 ? '' : 's') + ' and the egg will hatch!', 4000); return; }
+      sfx.tap(); document.querySelectorAll('.dcard.sel').forEach((c) => c.classList.remove('sel')); b.classList.add('sel');
+      const short = S.coins < d.price, btn = $('storeBuyBtn');
+      btn.classList.toggle('short', short); btn.innerHTML = (short ? 'Need ' : 'Adopt for ') + '<img alt="" src="img/h_coin.png"><span></span>'; btn.querySelector('span').textContent = fmt(short ? d.price - S.coins : d.price) + (short ? ' more' : '');
+      btn.setAttribute('aria-label', short ? 'You need ' + (d.price - S.coins) + ' more coins to adopt ' + d.name : 'Adopt ' + d.name + ' for ' + d.price + ' coins');
+      btn.onclick = () => adoptPet(d, b); $('storeBuy').hidden = false; say(d.name + ': ' + d.blurb, 5000);
+    });
+    box.appendChild(b);
+  });
+  const soon = document.createElement('div'); soon.className = 'dcard soon'; soon.setAttribute('aria-label', 'More pets coming soon');
+  soon.innerHTML = '<span class="q" aria-hidden="true">?</span><span class="bar"><b>More pets</b><span class="price">Coming soon</span></span>'; box.appendChild(soon);
+}
+function adoptPet(d, el) {
+  initAudio(); const ps = petsState(); if (ps.owned[d.id]) return;
+  if (S.coins < d.price) { sfx.bad(); haptic('bad'); el.animate([{ transform: 'translateX(-5px)' }, { transform: 'translateX(5px)' }, { transform: 'translateX(0)' }], { duration: 220 }); toast('You need ' + fmt(d.price - S.coins) + ' more coins. Win Garden levels to earn them!'); return; }
+  const isEgg = !!d.after;
+  S.coins -= d.price; if (isEgg) ps.eggs[d.id] = { wins: 0, need: 3 }; else ps.owned[d.id] = 1; renderHud(); save(); sfx.coin(); haptic('reward');
+  $('storeBuy').hidden = true; closeStore();
+  if (!use3D) { toast(d.name + ' has moved in!'); return; }
+  set3D({ item: 'pet:' + (isEgg ? 'egg:' : '') + d.id });
+  setTimeout(() => { const o = Home3D.petPos && Home3D.petPos((isEgg ? 'egg:' : '') + d.id); if (!o) return; Home3D.panTo(o.x); setTimeout(() => { const q = Home3D.project(o.x, o.y + 0.4, o.z); FX.flash(q.x, q.y, 120); FX.ring(q.x, q.y, '#ffe08a', 70, 7); FX.burst(q.x, q.y, ['#ffe08a', '#ff8fd0', '#ffffff', '#c39bff'], 36, 1.4); floater(q.x, q.y - 30, isEgg ? d.name + '!' : 'Welcome, ' + d.name + '!', 20, '#ffe08a'); for (let i = 0; i < 5; i++) setTimeout(() => floater(q.x + (Math.random() - 0.5) * 50, q.y - 20, '♥', 16 + rand(8), '#ff8fd0'), 300 + i * 120); }, 350); }, 120);
+  sfx.win(); haptic('reward'); say(isEgg ? 'A real ' + d.name + '! Win 3 Garden levels and it will hatch.' : 'Welcome home, ' + d.name + '! ' + (d.id === 'cat' ? 'Tap her for a purr.' : 'Give them a tap to say hello.'));
 }
 function buyDecor(d, el) {
   initAudio(); const ds = decorState();
@@ -3692,7 +3855,7 @@ function buyDecor(d, el) {
 function autoPlace(id) {
   const d = ALL_DECOR().find((x) => x.id === id); const ds = decorState();
   const c = findSpot(id); if (!c) return;
-  closeStore(); ds.placed[id] = { x: c.x, z: c.z, hang: c.hang || undefined }; save(); Home3D.center();
+  closeStore(); ds.placed[id] = { x: c.x, z: c.z, hang: c.hang || undefined }; save(); Home3D.center(); questEvent('decor');
   set3D({ item: 'decor:' + id }); Home3D.sayHop();
   setTimeout(() => { const sc = Home3D.itemScreen('decor:' + id); if (sc) { FX.flash(sc.x, sc.y, 120); FX.ring(sc.x, sc.y, '#ffe08a', 70, 7); FX.burst(sc.x, sc.y, ['#ffe08a', '#8ee07a', '#ffffff', '#c39bff'], 36, 1.4); floater(sc.x, sc.y - 30, d.name + '!', 20, '#ffe08a'); } selectDecor(id); }, 120);
   sfx.win(); haptic('reward');
@@ -3849,6 +4012,12 @@ const TAP_FX = {
   door: { a: 'door', c: ['#fff3c4', '#ffffff'], snd: () => { sweep(220, 140, 0.4, 0.04); } },
   glass: { a: 'none', c: ['#ffffff', '#cfefff'], snd: () => { tone(2637, 0.15, 'sine', 0.04); } },
   cat: { a: 'squish', c: ['#ff8fd0', '#ffffff'], snd: () => { sweep(900, 600, 0.25, 0.05); tone(700, 0.2, 'sine', 0.05, 0.2); } },
+  fox: { a: 'squish', c: ['#ff9a4a', '#ffffff'], snd: () => { sweep(700, 1100, 0.18, 0.04); } },
+  phoenix: { a: 'squish', c: ['#ff8a3a', '#ffd860', '#ffffff'], snd: () => { for (let i = 0; i < 3; i++) tone(1600 + i * 300, 0.07, 'sine', 0.04, i * 0.06); } },
+  frost: { a: 'squish', c: ['#bfefff', '#ffffff', '#9ad8ff'], snd: () => { for (let i = 0; i < 4; i++) tone(2200 + i * 260, 0.1, 'sine', 0.035, i * 0.05); } },
+  dragon: { a: 'squish', c: ['#c89aff', '#ffe08a', '#ffffff'], snd: () => { sweep(500, 1400, 0.2, 0.04); tone(1600, 0.12, 'triangle', 0.04, 0.15); } },
+  bats: { a: 'none', c: ['#c39bff', '#ffffff'], snd: () => { for (let i = 0; i < 3; i++) tone(2400 + i * 300, 0.05, 'sine', 0.04, i * 0.07); } },
+  fireflies: { a: 'none', c: ['#f0ff80', '#ffffff', '#ffe08a'], snd: () => { for (let i = 0; i < 5; i++) tone(1800 + Math.random() * 1200, 0.08, 'sine', 0.03, i * 0.06); } },
   butterfly: { a: 'none', c: ['#ff8fd0', '#ffd23f'], snd: () => { tone(1800, 0.06, 'sine', 0.03); } }
 };
 const ANIMS = {
@@ -3917,6 +4086,7 @@ function witchIdleLoop() {
 function bindHome() {
   $('scene').addEventListener('click', tapScene);
   $('storeBtn').addEventListener('click', openStore);
+  $('homeQuests').addEventListener('click', () => { sfx.tap(); openQuests(); });
   $('storeClose').addEventListener('click', () => { sfx.tap(); closeStore(); });
   $('storeBuyCancel').addEventListener('click', () => { sfx.tap(); clearPreview(); renderDecor(); });
   $('storeDeal').addEventListener('click', () => { const dl = dealToday(); if (!dl) return; const t = dl.item.furn ? 'furn' : 'decor'; if (storeTab !== t) setStoreTab(t); const card = document.querySelector('.dcard[data-id="' + dl.item.id + '"]'); if (card) { card.scrollIntoView({ block: 'nearest', behavior: REDUCED ? 'auto' : 'smooth' }); card.click(); } });
@@ -3924,6 +4094,7 @@ function bindHome() {
   $('tabDecor').addEventListener('click', () => { sfx.tap(); setStoreTab('decor'); });
   $('placeCancel').addEventListener('click', () => { sfx.tap(); stopPlacing(); });
   $('tabFurn').addEventListener('click', () => { sfx.tap(); setStoreTab('furn'); });
+  $('tabPets').addEventListener('click', () => { sfx.tap(); setStoreTab('pets'); });
   $('putAway').addEventListener('click', putAwayDecor);
   $('homeWorld').addEventListener('click', openWorld);
   $('gwClose').addEventListener('click', closeWorld);
@@ -3994,7 +4165,7 @@ function showSettings() {
   });
 }
 
-window.__wg = { G, makePotion, cellCenter, get COLS() { return COLS; }, planSpecials, win: () => winLevel(), levelDef: (n) => levelDef(n), get S() { return S; }, renderHome: (o) => renderHome(o), openStore: () => openStore(), save: () => save() };
+window.__wg = { G, makePotion, cellCenter, findMove: () => findMove(), quest: (e, n) => questEvent(e, n), openQuests: () => openQuests(), get COLS() { return COLS; }, planSpecials, win: () => winLevel(), levelDef: (n) => levelDef(n), get S() { return S; }, renderHome: (o) => renderHome(o), openStore: () => openStore(), save: () => save() };
 function start(data) {
   load(data && data.merge ? data : null);
   tickEnergy(); renderHud();
