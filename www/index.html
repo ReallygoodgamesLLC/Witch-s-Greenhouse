@@ -315,7 +315,7 @@ img{-webkit-user-drag:none;user-select:none}
 .ware{flex:none;width:96px;scroll-snap-align:start;padding:0 0 4px;border:3px solid var(--gold-deep);border-radius:14px;background:var(--wood-2);color:var(--cream);display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;overflow:hidden}
 .ware svg{width:100%;height:58px;display:block;background:#120c08}
 .ware b{font-size:11px;font-weight:900;line-height:1.15;padding:0 4px;min-height:2.3em;display:flex;align-items:center;text-align:center}
-.ware .price{display:flex;align-items:center;gap:3px;font-family:var(--display);font-size:14px;color:var(--gold-hi)}
+.ware .price{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:2px 3px;font-family:var(--display);font-size:14px;color:var(--gold-hi);max-width:100%;padding:0 3px}
 .ware .price img{width:16px;height:16px}
 .ware.afford{border-color:var(--gold);box-shadow:0 0 10px 2px rgba(255,214,90,.45)}
 .ware.owned{border-color:#5f9e4f;opacity:.75}
@@ -363,6 +363,42 @@ img{-webkit-user-drag:none;user-select:none}
 .hbtn .mini{position:absolute;left:10px;right:10px;bottom:6px;height:6px;border-radius:3px;background:rgba(0,0,0,.4);overflow:hidden}
 .hbtn .mini i{display:block;height:100%;width:0;background:#8ee07a}
 .hbtn .badge{position:absolute;top:-9px;right:-9px;min-width:24px;height:24px;border-radius:12px;background:#e2453b;border:2px solid var(--cream);color:#fff;font-family:var(--display);font-size:14px;display:flex;align-items:center;justify-content:center;animation:pulse 1.2s infinite}
+.stg{display:inline-flex;align-items:center;gap:1px;margin-left:2px;padding:0 5px 0 6px;border-radius:999px;background:linear-gradient(180deg,#8a3ae0,#4a1488);color:#fff;font-family:var(--display);font-size:.85em;border:1.5px solid #ffd36b;line-height:1.3;white-space:nowrap}
+.stg img{width:13px!important;height:13px!important;margin:0!important}
+.starpop{display:grid;justify-items:center;gap:10px;min-width:260px}
+.sp-big{position:relative;width:110px;height:110px;filter:drop-shadow(0 0 16px rgba(255,210,90,.7))}
+.sp-big img{width:100%;height:100%}
+.sp-big b{position:absolute;inset:0;display:grid;place-items:center;padding-top:8px;font-family:var(--display);font-weight:400;font-size:30px;color:#6a2a00;text-shadow:0 2px 0 #fff3c4}
+.starpop .sp-t{margin:0;font-weight:900;color:var(--gold-hi)}.starpop .sp-s{margin:0;font-weight:700;color:var(--muted);font-size:14px;max-width:34ch}
+.starpop .gp-bar{width:100%;max-width:300px}
+.login{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;width:100%}
+.ld{position:relative;display:grid;justify-items:center;gap:2px;padding:8px 4px;border-radius:14px;background:rgba(255,255,255,.07);border:2px solid rgba(255,255,255,.12);text-align:center;min-width:0}
+.ld .n{font-size:11px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.ld img{width:40px;height:40px;object-fit:contain}
+.ld .r{font-size:11px;font-weight:800;line-height:1.15}
+.ld.got{opacity:.55}.ld .ck{position:absolute;top:4px;right:6px;color:#8ee07a;font-weight:900}
+.ld.now{border-color:#ffe08a;background:rgba(255,224,138,.16);box-shadow:0 0 14px rgba(255,224,138,.5);animation:pulse 1.6s infinite}
+.ld.big{grid-column:span 1;background:linear-gradient(160deg,rgba(192,112,255,.35),rgba(255,224,138,.18));border-color:#c39bff}
+.ld.big img{width:48px;height:48px}
+.x2chip{position:absolute;left:50%;transform:translateX(-50%);top:calc(64px + env(safe-area-inset-top,0px));z-index:5;display:flex;align-items:center;gap:8px;padding:4px 14px 4px 5px;border-radius:999px;background:linear-gradient(180deg,#8a3ae0,#4a1488);border:3px solid var(--gold-hi);box-shadow:0 4px 12px rgba(0,0,0,.45),0 0 14px rgba(200,120,255,.5);font-family:var(--display);color:#fff;font-size:17px;white-space:nowrap;pointer-events:none}
+.x2chip[hidden]{display:none}
+.x2chip i{font-style:normal;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 40% 35%,#fff2b0,#f0a500);color:#5a2a00;font-size:15px}
+.x2chip small{font-weight:900;font-size:13px;color:var(--gold-hi);font-variant-numeric:tabular-nums}
+.hbplay .x2rib{display:none;position:absolute;left:50%;top:-18px;transform:translateX(-50%) rotate(-4deg);white-space:nowrap;font-style:normal;font-family:var(--display);font-size:16px;color:#fff;padding:2px 12px;border-radius:999px;background:linear-gradient(180deg,#c070ff,#7a2ad0);border:2px solid var(--gold-hi);box-shadow:0 3px 0 #4a1480,0 0 12px rgba(200,120,255,.8);animation:x2rib 1.4s ease-in-out infinite;pointer-events:none}
+.hbplay.x2 .x2rib{display:block}
+.hbplay.x2{animation:x2halo 1.4s ease-in-out infinite}
+@keyframes x2rib{50%{transform:translateX(-50%) rotate(-4deg) scale(1.08)}}
+@keyframes x2halo{0%,100%{box-shadow:0 0 16px 4px rgba(200,120,255,.85)}50%{box-shadow:0 0 26px 8px rgba(255,224,138,.9)}}
+.x2pop{position:relative;display:grid;justify-items:center;gap:10px;padding:6px 0}
+.x2coin{width:120px;height:120px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 40% 35%,#fff2b0,#f0a500 60%,#b06a00);border:5px solid #fff3c4;box-shadow:0 0 30px 10px rgba(255,210,90,.55);font-family:var(--display);font-size:54px;color:#6a2a00;text-shadow:0 3px 0 #ffe9a0;animation:x2coin 3s ease-in-out infinite}
+@keyframes x2coin{50%{transform:scale(1.06) rotate(4deg)}}
+.x2pop p{margin:0;font-weight:800;color:var(--muted);max-width:32ch}
+.x2spark{position:absolute;width:7px;height:7px;border-radius:50%;background:#fff3c4;box-shadow:0 0 10px 3px rgba(255,224,138,.8);animation:x2tw 2s ease-in-out infinite;pointer-events:none}
+@keyframes x2tw{50%{opacity:.2;transform:scale(.5)}}
+.lb-x2[hidden]{display:none}.lb-x2{display:inline-block;align-self:center;margin:2px auto 4px;padding:3px 12px;border-radius:999px;background:linear-gradient(180deg,#c070ff,#7a2ad0);color:#fff;font-family:var(--display);font-size:15px;border:2px solid var(--gold-hi)}
+.lb-bonus{margin:4px 0 0;text-align:center;font-family:var(--body);font-weight:800;font-size:12px;color:#8a5a2a}
+.lb-rewards .x2was{color:#b08a6a;font-size:.75em;margin-right:4px}.lb-rewards .x2now{font-weight:400;color:#7a2ad0}
+@media (prefers-reduced-motion: reduce){.hbplay .x2rib,.hbplay.x2,.x2coin,.x2spark{animation:none}}
 .hbplay{position:absolute;right:max(12px, env(safe-area-inset-right,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:4;width:112px;height:86px;padding:0;border:4px solid var(--gold-hi);border-radius:26px;background:var(--green);color:var(--cream);display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;box-shadow:inset 0 5px 0 rgba(255,255,255,.3), inset 0 -6px 0 rgba(0,0,0,.25), 0 6px 16px rgba(0,0,0,.55);animation:playpulse 1.6s ease-in-out infinite}
 .hbplay span{font-family:var(--display);font-size:30px;line-height:1;text-shadow:0 3px 0 var(--green-deep)}
 .hbplay small{font-size:12px;font-weight:900}
@@ -784,6 +820,9 @@ button.gw-card:focus-visible{outline:4px solid #fff;outline-offset:3px}
   #app[class*="lv-"]:has(#levelView:not([hidden])) .goals{padding:4px 10px;border-width:3px;border-radius:14px}
   #app[class*="lv-"]:has(#levelView:not([hidden])) .goal .gimg{width:34px;height:34px}
   #app[class*="lv-"]:has(#levelView:not([hidden])) .goal b{font-size:22px}
+  /* three or more goals: wrap onto two rows so they always fit inside the box */
+  #app[class*="lv-"]:has(#levelView:not([hidden])) .goals:has(> .goal:nth-child(3)){flex-wrap:wrap;justify-content:center;gap:2px 12px;padding:4px 8px}
+  #app[class*="lv-"]:has(#levelView:not([hidden])) .goals:has(> .goal:nth-child(3)) .goal{gap:6px}
   #app[class*="lv-"]:has(#levelView:not([hidden])) .movesbox{padding:2px 12px;border-width:3px;border-radius:14px}
   #app[class*="lv-"]:has(#levelView:not([hidden])) .movesbox b{font-size:30px}
   #app[class*="lv-"]:has(#levelView:not([hidden])) .movesbox small{font-size:11px}
@@ -894,6 +933,7 @@ html.native{--sat:0px}
 .lb-goal{display:flex;flex-direction:column;align-items:center;gap:2px;width:120px}
 .lb-goal i{width:86px;height:86px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#fffaf0,#ead2a0);border:3px solid #a8742e;display:flex;align-items:center;justify-content:center;box-shadow:inset 0 -4px 0 rgba(120,70,20,.2)}
 .lb-goal img{width:64px;height:64px;object-fit:contain}
+.lb-goal i.fill{overflow:hidden}.lb-goal i.fill img{width:100%;height:100%;object-fit:cover;transform:scale(1.55)}   /* vines fill the whole circle */
 .lb-goal b{font-family:var(--display);font-weight:400;font-size:26px;color:#6b2a10}
 .lb-goal span{font-family:var(--body);font-weight:900;font-size:13px;color:#7a5232}
 .lb-moves{font-size:20px}.lb-moves b{font-family:var(--display);font-weight:400;color:#6b2a10}
@@ -984,9 +1024,9 @@ html.native{--sat:0px}
 .dcard{position:relative;display:flex;flex-direction:column;align-items:center;height:clamp(150px, 26vh, 200px);padding:0;border-radius:16px;background:radial-gradient(circle at 50% 35%,#fff6e0,#e8d2a8);border:3px solid #c89a4a;overflow:hidden;cursor:pointer;font:inherit;color:inherit}
 .dcard.pet .badges i{font-style:normal}.dcard.soon{cursor:default;opacity:.75;filter:saturate(.6)}.dcard.soon .q{flex:1 1 0;display:flex;align-items:center;justify-content:center;font:900 64px/1 system-ui;color:#c89a4a}.sh-key .kn{font-weight:700;color:#d8cdee}
 .dcard img.dthumb{flex:1 1 0;height:auto;min-height:0;width:100%;object-fit:contain;padding:8px 8px 2px;background:none;filter:drop-shadow(0 6px 4px rgba(80,40,10,.3))}
-.dcard .bar{flex:none!important;height:auto!important;width:100%;box-sizing:border-box;border:0;border-radius:0;background:#4a2a14;color:#fff;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 20px}
-.dcard .bar b{font-size:13px;font-weight:900;text-align:left;line-height:1.15}
-.dcard .price{display:flex;align-items:center;gap:4px;font-family:var(--display);font-size:16px;color:#ffe27a;white-space:nowrap}
+.dcard .bar{flex:none!important;height:auto!important;width:100%;box-sizing:border-box;border:0;border-radius:0;background:#4a2a14;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:6px 8px}
+.dcard .bar b{font-size:13px;font-weight:900;text-align:center;line-height:1.15;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dcard .price{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:2px 4px;font-family:var(--display);font-size:16px;color:#ffe27a;white-space:nowrap;max-width:100%}
 .dcard .price img{width:17px;height:17px}
 .dcard .price s{color:#d8c8b0;font-size:12px;margin-right:2px}
 .dcard .badges{position:absolute;top:7px;left:7px;display:flex;gap:4px}
@@ -1017,14 +1057,63 @@ body.store-open #app.home-mode .hud{visibility:hidden}
   .sbuy-go,.sbuy-x{min-height:46px}
 }
 .pvlabel{position:fixed;z-index:6;transform:translate(-50%,-100%);background:rgba(30,15,40,.88);color:#ffe27a;border:2px solid #ffe27a;border-radius:999px;padding:5px 14px;font-weight:900;font-size:14px;white-space:nowrap;pointer-events:none}
+/* ===== Storybook Witch look: greenhouse buttons, top bar, and the level's side panels ===== */
+.hbleft{gap:14px}
+.hbleft .hbtn{width:64px;height:64px;border-radius:50%;background:radial-gradient(circle at 40% 30%,#fff8e8,#f0dcb0);border:3px solid #a8742e;outline:none;box-shadow:0 0 0 3px #fff4dc,0 0 0 6px #7a3ad0,0 6px 12px rgba(0,0,0,.45);color:#5a2a10}
+.hbleft .hbtn > img,.hbleft .hbtn > svg{position:relative;filter:drop-shadow(0 2px 2px rgba(0,0,0,.3))}
+.hbtn .cap{display:none}
+.hbleft .hbtn.store{width:96px;height:78px;border-radius:18px;background:linear-gradient(#fff8e8,#f0dcb0)}
+.hbtn.store .lbl{position:relative;color:#5a2a10;text-shadow:none;-webkit-text-stroke:0}
+.hbleft .hbtn.store > img{width:42px;height:36px;border-radius:0;margin-top:2px}
+.hbtn .badge{background:#e2305a;border:2px solid #fff4dc;box-shadow:0 2px 4px rgba(0,0,0,.4);z-index:2}
+.hbtn .badge.qdone{background:#3a9a3a;animation:none}
+.hbplay{background:linear-gradient(#a070ff,#6a2ad0);border:4px solid #ffd36b;box-shadow:0 6px 0 #3a0a6a,0 10px 16px rgba(0,0,0,.4)}
+.hbplay > span{color:#fff4dc;text-shadow:0 3px 0 #3a0a6a}
+.hbplay > small{color:#fff4dc}
+.hbplay .x2rib{background:linear-gradient(#ffe9a0,#f0b83a);color:#5a2a00;border-color:#fff4dc;box-shadow:0 3px 0 #8a5a0a,0 0 12px rgba(255,210,90,.9)}
+.x2chip{background:#fff4dc;border:3px dashed #a8742e;outline:3px solid #fff4dc;color:#5a2a10;box-shadow:0 4px 12px rgba(0,0,0,.35),0 0 14px rgba(200,140,255,.6)}
+.x2chip i{background:linear-gradient(#a070ff,#6a2ad0);color:#fff}
+.x2chip small{color:#7a3ad0}
+/* top bar: parchment pills with stitched edges, a glowing gold star */
+#app .hud .pill{border:3px dashed #a8742e;outline:3px solid #fff4dc;border-radius:999px;background:#fff4dc;color:#5a2a10;text-shadow:none;box-shadow:0 4px 10px rgba(0,0,0,.35);padding:0 10px 0 6px}
+#app .hud .star{filter:drop-shadow(0 0 6px rgba(255,220,120,.8))}
+#app .hud .star span{color:#6a2a00;text-shadow:0 1px 0 #fff3c4}
+#app.home-mode .hud .iconbtn img{filter:drop-shadow(0 3px 2px rgba(0,0,0,.45)) drop-shadow(0 0 6px rgba(110,240,230,.6))}
+/* the + buttons: a purple circle with a plus drawn exactly in the middle */
+#app .hud .plus{position:relative;color:transparent!important;font-size:0!important;background:#7a3ad0!important;border:2px solid #fff4dc!important;box-shadow:none!important;border-radius:50%;padding:0!important}
+#app .hud .star .plus{position:absolute}
+.x2chip{top:calc(98px + env(safe-area-inset-top,0px))}
+#app .hud .plus::before,#app .hud .plus::after{content:"";position:absolute;left:50%;top:50%;width:56%;height:2.5px;margin:0;transform:translate(-50%,-50%);background:#fff;border-radius:2px}
+#app .hud .plus::after{transform:translate(-50%,-50%) rotate(90deg)}
+/* levels: no stars or energy in the top bar, just coins */
+#app:has(#levelView:not([hidden])) #starBadge,#app:has(#levelView:not([hidden])) #energyPill{display:none}
+#app[class*="lv-"]:has(#levelView:not([hidden])) .goals,#app[class*="lv-"]:has(#levelView:not([hidden])) .movesbox{background:#fff4dc;border:3px dashed #a8742e;outline:3px solid #fff4dc;box-shadow:0 5px 12px rgba(0,0,0,.35);border-radius:14px}
+#app[class*="lv-"]:has(#levelView:not([hidden])) .goal b{color:#5a2a10;text-shadow:none}
+#app[class*="lv-"]:has(#levelView:not([hidden])) .movesbox b{color:#7a3ad0;text-shadow:none}
+#app[class*="lv-"]:has(#levelView:not([hidden])) .movesbox small{color:#5a2a10}
+#app[class*="lv-"]:has(#levelView:not([hidden])) .goal .gimg{border-radius:50%;object-fit:cover}
+#app[class*="lv-"]:has(#levelView:not([hidden])) .boosters{grid-template-columns:1fr;justify-items:center;gap:16px;max-width:none}
+#app[class*="lv-"]:has(#levelView:not([hidden])) .booster{width:62px;height:62px;min-height:0;flex:none;padding:0;gap:0;border-radius:50%;border:3px solid #a8742e;background:radial-gradient(circle at 40% 30%,#fff8e8,#f0dcb0);box-shadow:0 0 0 3px #fff4dc,0 0 0 6px #7a3ad0,0 5px 10px rgba(0,0,0,.45);justify-content:center}
+#app[class*="lv-"]:has(#levelView:not([hidden])) .booster img{width:100%;height:100%;max-height:none;min-height:0;object-fit:cover;border-radius:50%}
+#app[class*="lv-"]:has(#levelView:not([hidden])) .booster .bn{display:none}
+#app[class*="lv-"]:has(#levelView:not([hidden])) .booster .count{position:absolute;right:-5px;bottom:-5px;min-width:24px;height:24px;padding:0 4px;border-radius:12px;background:#7a3ad0;color:#fff;border:2px solid #fff4dc;font-size:13px}
+#app[class*="lv-"]:has(#levelView:not([hidden])) #boost_fire{background:radial-gradient(circle at 50% 60%,#ffe08a,#ff8a3a 55%,#c8401a)}
+#app[class*="lv-"]:has(#levelView:not([hidden])) #boost_fire img{object-fit:contain;padding:5px}
+#app[class*="lv-"]:has(#levelView:not([hidden])) #boost_chest{background:radial-gradient(circle at 50% 45%,#f6e8ff,#b48aff 60%,#5a2a9a)}
+#app[class*="lv-"]:has(#levelView:not([hidden])) #boost_chest img{object-fit:contain;transform:scale(1.12)}
+@media (orientation: landscape) and (max-height: 520px){
+  #app[class*="lv-"]:has(#levelView:not([hidden])) .boosters{gap:10px}
+  #app[class*="lv-"]:has(#levelView:not([hidden])) .booster{width:46px;height:46px}
+  #app[class*="lv-"]:has(#levelView:not([hidden])) .booster .count{min-width:20px;height:20px;font-size:12px;right:-6px;bottom:-6px}
+}
 </style>
 
 <div class="backdrop" style="background-image:url(img/title.png)"></div>
 
 <div id="app">
   <header class="hud">
-    <button type="button" class="star btn-star" id="starBadge" aria-label="Stars. Open the Witch Shop">
-      <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 3l6.2 13 14.2 1.8-10.4 9.8 2.7 14.1L24 34.8 11.3 41.7 14 27.6 3.6 17.8l14.2-1.8z" fill="#8f45d6" stroke="#f6d27a" stroke-width="2.4" stroke-linejoin="round"/><path d="M24 9l4.2 8.8" stroke="#d9b3ff" stroke-width="2" stroke-linecap="round" opacity=".7"/></svg>
+    <button type="button" class="star btn-star" id="starBadge" aria-label="Stars. See how close you are to the next greenhouse">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="hudStarG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff2b0"/><stop offset=".6" stop-color="#f0b83a"/><stop offset="1" stop-color="#b07a1a"/></linearGradient></defs><path d="M24 3l6.2 13 14.2 1.8-10.4 9.8 2.7 14.1L24 34.8 11.3 41.7 14 27.6 3.6 17.8l14.2-1.8z" fill="url(#hudStarG)" stroke="#fff4dc" stroke-width="2.6" stroke-linejoin="round"/></svg>
       <span id="hudStars">0</span><b class="plus" aria-hidden="true">+</b>
     </button>
     <button class="pill energy" id="energyPill" type="button" aria-label="Energy">
@@ -1046,12 +1135,13 @@ body.store-open #app.home-mode .hud{visibility:hidden}
     </div>
     <div class="hbspeech" id="hbSpeech"><button type="button" class="face" id="hbFace" aria-label="Talk to the witch"></button><p id="speech"></p></div>
     <div class="hbleft">
-      <button type="button" class="hbtn store" id="storeBtn"><span class="lbl">Store</span><img src="img/bb_chest.png" alt=""><span class="mini"><i id="storeMini"></i></span><span class="badge" id="storeBadge" hidden>!</span></button>
+      <button type="button" class="hbtn store" id="storeBtn"><span class="lbl">Store</span><img src="img/gift_chest.svg" alt=""><span class="mini" hidden><i id="storeMini"></i></span><span class="badge" id="storeBadge" hidden>!</span></button>
       <button type="button" class="hbtn" id="homeCauldron" aria-label="Cauldron"><svg class="cicon" viewBox="0 0 64 64" aria-hidden="true"><defs><radialGradient id="ciPot" cx=".4" cy=".3" r=".85"><stop offset="0" stop-color="#6a5a7a"/><stop offset=".6" stop-color="#2a1a3a"/><stop offset="1" stop-color="#0e0616"/></radialGradient><radialGradient id="ciBrew" cx=".5" cy=".5" r=".6"><stop offset="0" stop-color="#e8ffc0"/><stop offset=".5" stop-color="#7aec50"/><stop offset="1" stop-color="#2f9a1c"/></radialGradient></defs><ellipse class="ci-glow" cx="32" cy="24" rx="22" ry="10" fill="#9aff7a" opacity=".35"/><path d="M18 56l-4 5M46 56l4 5" stroke="#1a0e24" stroke-width="4" stroke-linecap="round"/><path d="M9 28 Q6 58 32 58 Q58 58 55 28Z" fill="url(#ciPot)" stroke="#0a0410" stroke-width="2"/><ellipse cx="32" cy="28" rx="24" ry="6.5" fill="#3a2a4a" stroke="#0a0410" stroke-width="2"/><ellipse class="ci-brew" cx="32" cy="28.6" rx="20.5" ry="4.6" fill="url(#ciBrew)"/><path d="M16 38 Q19 50 28 53" stroke="#9a8aaa" stroke-width="2" fill="none" opacity=".5" stroke-linecap="round"/><circle class="ci-b ci-b1" cx="26" cy="26" r="3" fill="#b8ff8a"/><circle class="ci-b ci-b2" cx="36" cy="26" r="2.4" fill="#d8ffb0"/><circle class="ci-b ci-b3" cx="31" cy="26" r="3.6" fill="#9aff7a"/><circle class="ci-b ci-b4" cx="40" cy="26" r="2" fill="#e8ffc0"/></svg><span class="cap">Cauldron</span><span class="badge" id="cBadge2" hidden>!</span></button>
       <button type="button" class="hbtn qbtn" id="homeQuests" aria-label="Witch’s Quests"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M9 6h20a4 4 0 0 1 4 4v22a3 3 0 0 1-3 3H11a4 4 0 0 1-4-4V8" fill="#f8e8c0" stroke="#7a4a1a" stroke-width="2.4" stroke-linejoin="round"/><path d="M7 8a3 3 0 0 1 6 0v3H7z" fill="#e8c890" stroke="#7a4a1a" stroke-width="2.4" stroke-linejoin="round"/><path d="M15 15h12M15 20h12M15 25h8" stroke="#7a4a1a" stroke-width="2.4" stroke-linecap="round"/><path d="M28 24l2 2 4-5" stroke="#3a9a3a" stroke-width="3" fill="none" stroke-linecap="round"/></svg><span class="cap">Quests</span><span class="badge" id="questBadge" hidden>0</span></button>
       <button type="button" class="hbtn ghworld" id="homeWorld" aria-label="Greenhouses of the World"><svg viewBox="0 0 46 40" aria-hidden="true"><path d="M4 18 L23 4 L42 18Z" fill="#dff8ff" fill-opacity=".85" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><rect x="7" y="18" width="32" height="18" fill="#dff8ff" fill-opacity=".7" stroke="#fff" stroke-width="2"/><path d="M18 18 V36 M28 18 V36 M23 4 V18" stroke="#fff" stroke-width="2"/><circle cx="12" cy="31" r="4" fill="#5ac05a"/><circle cx="34" cy="31" r="4" fill="#ff8ac0"/></svg><span class="cap">Greenhouses</span></button>
     </div>
-    <button type="button" class="hbplay" id="homePlay"><span>Play</span><small>Level 1</small></button>
+    <button type="button" class="hbplay" id="homePlay"><span>Play</span><small>Level 1</small><i class="x2rib" aria-hidden="true">×2 Rewards!</i></button>
+    <div class="x2chip" id="x2Chip" hidden role="status"><i>×2</i><span>Double Magic Hour</span><small id="x2Left">30:00</small></div>
     <div class="storesheet" id="storeSheet" hidden>
       <div class="sh-head"><h3>Store</h3><span class="shcoins"><img src="img/h_coin_c.png" alt=""><b id="storeCoins">0</b><span class="sr">coins</span></span><button type="button" class="iconx" id="storeClose" aria-label="Close the store">✕</button></div>
       <div class="shtabs" role="tablist" aria-label="Store sections"><button type="button" role="tab" id="tabRestore" aria-selected="true"><i aria-hidden="true">🔨</i>Restore</button><button type="button" role="tab" id="tabDecor" aria-selected="false"><i aria-hidden="true">🌿</i>Plants</button><button type="button" role="tab" id="tabFurn" aria-selected="false"><i aria-hidden="true">🛋️</i>Decor</button><button type="button" role="tab" id="tabPets" aria-selected="false"><i aria-hidden="true">🐾</i>Adopt</button></div>
@@ -1161,7 +1251,7 @@ body.store-open #app.home-mode .hud{visibility:hidden}
           <div class="lb-charms" id="lbCharms"></div>
           <div class="lb-streak" id="lbStreak"><span class="lb-lbl">Win streak</span><span class="lb-sk" id="lbSk"></span><span class="lb-skt" id="lbSkT"></span></div>
           <span class="lb-lbl">Rewards</span>
-          <div class="lb-rewards" id="lbRewards"></div>
+          <span class="lb-x2" id="lbX2" hidden>×2 Double Magic Hour</span><div class="lb-rewards" id="lbRewards"></div><p class="lb-bonus" id="lbBonus">+10 bonus coins for every move you have left</p>
           <div class="lb-btns"><button type="button" class="lb-close" id="lbClose">Close</button><button type="button" class="lb-play" id="lbPlay">Play</button></div>
         </div>
       </div>
@@ -1245,7 +1335,7 @@ const BOOSTERS = {
   fire: { src: FIRE_SRC, name: 'Fireball', desc: 'Tap anywhere to blast a 3×3 area.', price: 3 },
   potion: { img: 'bb_potion', name: 'Magic Potion', desc: 'Tap a flower to blast its whole row and column.', price: 4 },
   glove: { img: 'bb_glove', name: 'Garden Glove', desc: 'Shuffles every flower on the board.', price: 2 },
-  chest: { img: 'bb_chest', name: 'Treasure Chest', desc: 'Adds 5 extra moves.', price: 3 },
+  chest: { src: 'img/hourglass.svg', name: 'Enchanted Hourglass', desc: 'Adds 5 extra moves.', price: 3 },
   pre_bomb: { src: POTION_S_SRC, name: 'Fizzing Flask', desc: 'Start a level with a small Fizzing Flask potion on the board.', price: 3 },
   pre_line: { src: LINE_SRC, name: 'Sparkle Bloom', desc: 'Start a level with a Sparkle Bloom on the board.', price: 2 },
   pre_moth: { src: MOTH_SRC, name: 'Lucky Moth', desc: 'Start a level with a Lucky Moth on the board.', price: 2 }
@@ -1569,6 +1659,46 @@ function fly(src, fromRect, toEl, opts) {
 function fmt(n) { return Math.floor(n).toLocaleString('en-US'); }
 // Energy no longer refills over time: it only comes from playing (Garden wins, quests and other rewards).
 function tickEnergy() {}
+/* ---------- Daily login reward: a 7-day cycle, one gift each day you play ---------- */
+const LOGIN_DAYS = [
+  { coins: 100 }, { can: 1 }, { energy: 10 }, { coins: 200 }, { fire: 1, glove: 1 }, { energy: 20 }, { coins: 300, potion: 1, chest: 1 }
+];
+function loginState() { S.login = S.login || { last: '', n: 0 }; return S.login; }
+function loginDue() { return loginState().last !== today(); }
+function loginLabel(r) { return Object.entries(r).map(([k, v]) => k === 'coins' ? v + ' coins' : k === 'energy' ? v + ' energy' : v + ' ' + BOOSTERS[k].name).join(' + '); }
+function loginIcon(r) { const k = Object.keys(r).find((x) => x !== 'coins' && x !== 'energy') || Object.keys(r)[0]; return k === 'coins' ? IMG('h_coin_c') : k === 'energy' ? 'img/h_bolt.svg' : bsrc(k); }
+function openLogin() {
+  const L = loginState(); const day = L.n % 7; const body = document.createElement('div'); body.className = 'login';
+  LOGIN_DAYS.forEach((r, i) => { const d = document.createElement('div'); d.className = 'ld' + (i < day ? ' got' : i === day ? ' now' : '') + (i === 6 ? ' big' : '');
+    d.innerHTML = '<span class="n">Day ' + (i + 1) + '</span><img alt=""><span class="r"></span>' + (i < day ? '<span class="ck">\u2713</span>' : '');
+    d.querySelector('img').src = i === 6 ? 'img/gift_chest.svg' : loginIcon(r); d.querySelector('.r').textContent = i === 6 ? 'Big gift' : loginLabel(r); body.appendChild(d); });
+  modal({ title: 'Daily Reward', sub: 'Come back every day for a new gift. Day 7 is a big one!', body, buttons: [{ label: 'Claim ' + loginLabel(LOGIN_DAYS[day]), onClick: () => {
+    const cell = body.children[day]; const rc = cell.getBoundingClientRect(); L.last = today(); L.n = L.n + 1;
+    Object.entries(LOGIN_DAYS[day]).forEach(([k, v]) => { if (k === 'coins') gainCoins(v, rc); else if (k === 'energy') gainEnergy(v, rc); else S.boosters[k] = (S.boosters[k] || 0) + v; });
+    const [x, y] = rectCenter(rc); FX.burst(x, y, ['#ffe08a', '#ffffff', '#c39bff'], 30, 1.3); FX.ring(x, y, '#ffe08a', 50, 5); if (day === 6) FX.confetti(80); sfx.win(); haptic('reward');
+    save(); renderHud(); closeModal(); } }] });
+}
+/* ---------- Double Magic Hour: a few times a day, 30 minutes of double coins and energy from wins ---------- */
+const X2_MS = 30 * 60000;
+function x2State() { if (!S.x2) { S.x2 = { until: 0, next: Date.now() + (60 + Math.random() * 120) * 60000, seen: true }; save(); } return S.x2; }
+function x2Active() { return !!S && Date.now() < x2State().until; }
+function x2Tick() {
+  if (!S || !S.username) return; const x = x2State(), now = Date.now();
+  if (now >= x.next && now >= x.until) { x.until = now + X2_MS; x.next = x.until + (5 + Math.random() * 5) * 3600000; x.seen = false; save(); }
+  const on = x2Active(); const chip = $('x2Chip');
+  if (chip) { chip.hidden = !on; if (on) { const t = Math.ceil((x.until - now) / 1000); $('x2Left').textContent = Math.floor(t / 60) + ':' + String(t % 60).padStart(2, '0'); } }
+  $('homePlay').classList.toggle('x2', on);
+  const free = typeof homeOnScreen === 'function' && homeOnScreen() && $('storeSheet').hidden;
+  if (free && loginDue()) { openLogin(); return; }
+  if (on && !x.seen && free) { x.seen = true; save(); openX2Pop(); }
+}
+function openX2Pop() {
+  const body = document.createElement('div'); body.className = 'x2pop';
+  body.innerHTML = '<div class="x2coin" aria-hidden="true">\u00d72</div><p>For the next 30 minutes, every Garden level you win gives double coins and energy.</p>';
+  for (let i = 0; i < 10; i++) { const sp = document.createElement('i'); sp.className = 'x2spark'; sp.style.left = (6 + Math.random() * 88) + '%'; sp.style.top = (4 + Math.random() * 80) + '%'; sp.style.animationDelay = (Math.random() * 2) + 's'; body.appendChild(sp); }
+  sfx.win(); haptic('reward');
+  modal({ title: 'Double Magic Hour!', body, buttons: [{ label: 'Let\u2019s play!', onClick: () => { closeModal(); $('homePlay').click(); } }, { label: 'Later', alt: true, onClick: () => closeModal() }] });
+}
 function renderHud() {
   renderQuestBadge();
   $('hudStars').textContent = S.starBank;
@@ -1586,6 +1716,28 @@ function gainEnergy(n, fromRect) {
   S.energy += n; setTimeout(renderHud, flights * 70 + 700);
 }
 const STAR_SRC = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z" fill="#ffd23f" stroke="#8a4b12" stroke-width="1.5" stroke-linejoin="round"/><path d="M9 7.5l1.6-3" stroke="#fff6c8" stroke-width="1.6" stroke-linecap="round"/></svg>');
+// Stars are collected by buying repairs, furniture, plants and pets (not by winning levels).
+// They fill the bar that unlocks the next greenhouse. Boosters and extra moves now cost coins.
+const starsFor = (price) => Math.max(1, Math.round(price / 100));
+const COINS_PER_STAR = 60;
+const boostCost = (k) => (BOOSTERS[k] ? BOOSTERS[k].price : 2) * COINS_PER_STAR;
+const starTag = (n) => '<span class="stg">+' + n + '<img alt="" src="' + STAR_SRC + '"></span>';
+function ghStarNeed() { return GH.steps.reduce((a, st) => a + st.items.reduce((b, it) => b + starsFor(it.price), 0), 0); }
+function starsMigrate() {
+  if (S.starsV2) return; S.starsV2 = 1;
+  S.coins += (S.starBank || 0) * COINS_PER_STAR;   // old spendable stars become coins
+  let n = 0; GH.steps.forEach((st) => st.items.forEach((it) => { if (own(it.id)) n += starsFor(it.price); }));
+  const ds = decorState(); ALL_DECOR().forEach((d) => { if (ds.owned[d.id]) n += starsFor(d.price); });
+  const ps = petsState(); PETS.forEach((d) => { if (ps.owned[d.id] || ps.eggs[d.id]) n += starsFor(d.price); });
+  S.starBank = n; save();
+}
+function openStars() {
+  const g = ghProgress(); const nxt = (window.Art2D && Art2D.BIOMES[0]) ? Art2D.BIOMES[0].name : 'the next greenhouse';
+  const body = document.createElement('div'); body.className = 'starpop';
+  body.innerHTML = '<div class="sp-big"><img alt="" src="' + STAR_SRC + '"><b></b></div><p class="sp-t"></p><div class="gp-bar"><i></i></div><p class="sp-s">Buy repairs, furniture, plants and pets in the Store. Every purchase shows how many stars it gives.</p>';
+  body.querySelector('b').textContent = fmt(g.have); body.querySelector('.sp-t').textContent = g.pct >= 100 ? nxt + ' is ready to unlock!' : (g.need - g.have) + ' more stars to unlock ' + nxt; body.querySelector('i').style.width = g.pct + '%';
+  modal({ title: 'Your Stars', body, buttons: [{ label: 'Open the Store', onClick: () => { closeModal(); openStore(); } }, { label: 'Greenhouses', alt: true, onClick: () => { closeModal(); openWorld(); } }] });
+}
 function gainStars(n, fromRect) {
   const badge = $('starBadge');
   for (let i = 0; i < n; i++) fly(STAR_SRC, fromRect, badge, { size: 36, delay: 150 + i * 160, dur: 750, arc: -80, spin: true, done: () => { bump(badge); tone(1047 + i * 160, 0.2, 'triangle', 0.1); } });
@@ -1653,8 +1805,8 @@ let nextId = 1;
 const mk = (type, special) => ({ id: nextId++, type, special: special || null });
 const rowOf = (i) => Math.floor(i / COLS), colOf = (i) => i % COLS;
 const isColor = (t) => !!t && TILE_TYPES.indexOf(t.type) >= 0;
-const webbed = (i) => G.webs.has(i) || G.vines.has(i); // cobwebs and vines both trap the flower under them
-const matchable = (i) => (isColor(G.tiles[i]) && !webbed(i) ? G.tiles[i] : null);
+const webbed = (i) => G.webs.has(i) || G.vines.has(i); // cells that can't be swapped or fall: cobwebs hold a flower in place, vines fill the whole cell
+const matchable = (i) => (isColor(G.tiles[i]) && !G.vines.has(i) ? G.tiles[i] : null);   // a flower under a cobweb can still be matched, which breaks the web
 const WEB_SRC = 'img/cobweb.svg';
 const kindOf = (t) => (!t || !t.special ? null : t.special === 'rainbow' ? 'R' : t.special === 'bomb' ? 'B' : t.special === 'moth' ? 'M' : 'L');
 const SPECIAL_NAMES = { lineH: 'Sparkle Bloom!', lineV: 'Sparkle Bloom!', bomb: 'Fizzing Flask!', bombM: 'Boom Brew!', moth: 'Lucky Moth!', rainbow: 'Love Potion!' };
@@ -1681,7 +1833,7 @@ function levelDef(n) {
   const cells = []; mask.forEach((m, i) => { if (m) cells.push(i); });
   let numGoals = [r() < 0.5 ? 1 : 2, 2, r() < 0.5 ? 2 : 3, 3][di];
   const kinds = [];
-  const wantPot = n >= 8 && r() < 0.4;
+  const wantPot = (n >= 8 && r() < 0.4) && false;   // seedling pots are switched off (the roll stays so other levels keep their layouts)
   if (n >= 3) {
     const first = n === 3 ? 'vine' : n === 4 ? 'web' : wantPot ? 'vine' : (r() < 0.5 ? 'vine' : 'web');
     kinds.push(first);
@@ -1764,7 +1916,7 @@ function fillFresh() {
   for (let tries = 0; tries < 60; tries++) {
     G.tiles = new Array(N).fill(null);
     for (let i = 0; i < N; i++) {
-      if (!G.mask[i]) continue;
+      if (!G.mask[i] || G.vines.has(i)) continue;   // vines take up the whole cell: nothing underneath
       let t; let guard = 0;
       do {
         t = randType(); guard++;
@@ -1786,12 +1938,12 @@ function startLevel(n, pre) {
   G.goals = def.goals.map((g) => ({ ...g, have: 0 }));
   G.shown = G.goals.map(() => 0);
   G.moves = def.moves; G.score = 0; G.sel = null; G.armed = null; G.busy = false; G.usedBooster = !!(pre && pre.length);
-  fillFresh();
   G.vines = new Map(def.vineCells.map(([i, l]) => [i, l]));
   G.webs = new Map((def.webCells || []).map((i) => [i, 1]));
+  fillFresh();
   G.potsPending = 0;
   if (def.pots) {
-    const cols = []; for (let c = 0; c < COLS; c++) { for (let r = 0; r < ROWS; r++) { if (G.mask[r * COLS + c]) { cols.push(r * COLS + c); break; } } }
+    const cols = []; for (let c = 0; c < COLS; c++) { for (let r = 0; r < ROWS; r++) { if (G.mask[r * COLS + c] && !G.vines.has(r * COLS + c)) { cols.push(r * COLS + c); break; } } }
     for (let i = cols.length - 1; i > 0; i--) { const j = rand(i + 1); [cols[i], cols[j]] = [cols[j], cols[i]]; }
     cols.slice(0, def.pots.start).forEach((i) => { G.tiles[i] = mk('pot'); });
     G.potsPending = def.pots.need - def.pots.start;
@@ -1813,7 +1965,7 @@ function startLevel(n, pre) {
   setTimeout(() => {
     comboText(def.diff === 'super' ? 'Super Hard!' : def.diff === 'hard' ? 'Hard Level!' : 'Level ' + def.n, def.diff === 'super' || def.diff === 'hard');
     placed.forEach((i) => { const [x, y] = cellCenter(i); FX.ring(x, y, '#ffe08a', G.cell, 6); FX.burst(x, y, ['#ffe08a', '#ffffff'], 14, 1); });
-    const tips = { 1: 'Swipe or tap two flowers to swap them and make a row of 3.', 2: 'Match 4 flowers for a small potion, 5 for a medium potion, or 7 for a large one! Tap a potion to make it explode. A 2×2 square makes a Lucky Moth.', 3: 'Vines trap some flowers. Match next to a vine twice, or blast it, to clear it.', 4: 'Cobwebs trap flowers so they cannot move. Match next to a cobweb, or blast it with a potion, to break it.', 5: 'Swap two specials into each other for a huge combo. Tap a potion to explode it, or tap any other special twice.', 8: 'Seedling pots must reach the bottom row. Clear the flowers underneath them.' };
+    const tips = { 1: 'Swipe or tap two flowers to swap them and make a row of 3.', 2: 'Match 4 flowers for a small potion, 5 for a medium potion, or 7 for a large one! Tap a potion to make it explode. A 2×2 square makes a Lucky Moth.', 3: 'Vines block spaces on the board. Match next to a vine twice, or blast it, to clear it.', 4: 'Cobwebs hold flowers in place so you can\u2019t move them. Match the flower under the web, or blast it with a potion, to break it.', 5: 'Swap two specials into each other for a huge combo. Tap a potion to explode it, or tap any other special twice.' };
     if (tips[def.n] && !(S.tipsSeen || {})[def.n]) { S.tipsSeen = S.tipsSeen || {}; S.tipsSeen[def.n] = 1; save(); setTimeout(() => toast(tips[def.n]), 900); }
   }, 300);
   armHint();
@@ -1925,7 +2077,7 @@ function cellRect(i) { const [x, y] = cellCenter(i); return { left: x - G.cell /
 const rectTarget = (rect) => ({ getBoundingClientRect: () => rect });
 function shake(level) { if (REDUCED) return; const b = $('board'); b.classList.remove('shake1', 'shake2'); void b.offsetWidth; b.classList.add(level >= 2 ? 'shake2' : 'shake1'); }
 function setSel(i) {
-  if (G.sel !== null && G.tiles[G.sel]) { const e = G.els.get(G.tiles[G.sel].id); if (e) e.classList.remove('sel'); }
+  G.els.forEach((e) => e.classList.remove('sel'));   // clear the highlight from every flower, even one that has since moved
   G.sel = i;
   if (i !== null && G.tiles[i]) { const e = G.els.get(G.tiles[i].id); if (e) e.classList.add('sel'); }
 }
@@ -2009,12 +2161,12 @@ function breakWeb(i) {
   const el = G.webEls.get(i); G.webEls.delete(i); if (el) { el.classList.add('gone'); setTimeout(() => el.remove(), 320); }
   return true;
 }
-// Matching right next to a vine or cobweb also breaks it.
+// Matching right next to a vine damages it. Cobwebs only break when the flower under them is matched or blasted.
 function hitNeighbours(cleared, skip) {
   const near = new Set();
   cleared.forEach((i) => { const r = rowOf(i), c = colOf(i); [[r - 1, c], [r + 1, c], [r, c - 1], [r, c + 1]].forEach(([rr, cc]) => { if (rr >= 0 && rr < ROWS && cc >= 0 && cc < COLS) near.add(rr * COLS + cc); }); });
   cleared.forEach((i) => near.delete(i)); if (skip) skip.forEach((i) => near.delete(i));
-  near.forEach((j) => { if (!breakWeb(j)) damageVine(j); });
+  near.forEach((j) => damageVine(j));
 }
 function damageVine(i) {
   if (!G.vines.has(i)) return;
@@ -2089,7 +2241,7 @@ async function blast(set, combo, creates) {
   set.forEach((i) => {
     const t = G.tiles[i]; const d = delay.get(i) || 0; lastPop = Math.max(lastPop, d);
     const later = (fn) => (d ? setTimeout(fn, d) : fn());
-    if (G.webs.has(i)) { later(() => breakWeb(i)); return; }
+    if (G.webs.has(i)) later(() => breakWeb(i));
     if (G.vines.has(i)) { later(() => damageVine(i)); return; }
     if (!t || t.type === 'pot') return;
     const [x, y] = cellCenter(i); sx += x; sy += y; nPop++;
@@ -2101,7 +2253,7 @@ async function blast(set, combo, creates) {
     });
     G.tiles[i] = null;
   });
-  creates.forEach((s) => { const t = G.tiles[s.idx]; if (isColor(t)) goalHit('tile', t.type, s.idx, TILE_IMG(t.type)); damageVine(s.idx); });
+  creates.forEach((s) => { const t = G.tiles[s.idx]; if (isColor(t)) goalHit('tile', t.type, s.idx, TILE_IMG(t.type)); breakWeb(s.idx); damageVine(s.idx); });
   if (nPop) {
     const cx = sx / nPop, cy = sy / nPop;
     if (nPop >= 6) FX.flash(cx, cy, G.cell * 2.2);
@@ -2112,6 +2264,7 @@ async function blast(set, combo, creates) {
   renderMoves();
   await wait(290 + lastPop);
   [...G.els.entries()].forEach(([id, el]) => { if (el.classList.contains('pop') || popEls.includes(el)) { el.remove(); G.els.delete(id); } });
+  G.els.forEach((el) => el.classList.remove('zapped'));   // flowers the lightning touched but didn't clear stop flickering
 }
 function applySpecials(creates) {
   creates.forEach((s) => {
@@ -2236,7 +2389,7 @@ async function rainbowColor(rIdx, color) {
 function useMove() { G.moves--; renderMoves(); }
 async function doSwap(a, b) {
   if (G.busy) return;
-  const ta = G.tiles[a], tb = G.tiles[b]; if (!ta || !tb || !G.mask[a] || !G.mask[b]) return;
+  const ta = G.tiles[a], tb = G.tiles[b]; if ((!ta && !G.vines.has(a)) || (!tb && !G.vines.has(b)) || !G.mask[a] || !G.mask[b]) return;
   if (webbed(a) || webbed(b)) { setSel(null); sfx.fBad(); haptic('bad'); [a, b].filter(webbed).forEach((i) => { const e = G.webEls.get(i) || G.vineEls.get(i); if (e) e.animate([{ transform: 'translateX(0)' }, { transform: 'translateX(-4px)' }, { transform: 'translateX(4px)' }, { transform: 'translateX(0)' }], { duration: 240 }); }); return; }
   G.busy = true; clearHint(); setSel(null);
   swapModel(a, b); renderTiles(true); sfx.fSwap(); haptic('swap'); await wait(200);
@@ -2303,8 +2456,9 @@ async function winLevel() {
   const n = G.def.n;
   const firstClear = !S.stars[n];
   const starGain = Math.max(0, stars - (S.stars[n] || 0));
-  const energy = firstClear ? G.def.energy : Math.ceil(G.def.energy / 2);
-  const coins = (firstClear ? G.def.coins : Math.ceil(G.def.coins / 2)) + bonus;
+  const dbl = x2Active() ? 2 : 1;   // Double Magic Hour doubles coins and energy
+  const energy = (firstClear ? G.def.energy : Math.ceil(G.def.energy / 2)) * dbl;
+  const coins = ((firstClear ? G.def.coins : Math.ceil(G.def.coins / 2)) + bonus) * dbl;
   const gift = firstClear && n % 10 === 0 ? { fire: 1, potion: 1, chest: 1 } : null;
   const unlocked = n === S.level;
   const hp = stepProgress(); const tidied = !!hp && hp.tidy < hp.step.tidy;
@@ -2325,10 +2479,9 @@ async function winLevel() {
   const wr = $('wbRewards'); wr.innerHTML = '';
   const addR = (img, val, lbl, i) => { const d = document.createElement('div'); d.className = 'wb-rw'; d.style.animationDelay = (0.5 + i * 0.12) + 's'; d.innerHTML = '<i>' + (img.startsWith('<svg') ? img : '<img alt="" src="' + img + '">') + '</i><b></b><span></span>'; d.querySelector('b').textContent = val; d.querySelector('span').textContent = lbl; wr.appendChild(d); };
   let ri = 0;
-  addR(IMG('h_coin_c'), '+' + coins, 'Coins', ri++);
-  addR('img/h_bolt.svg', '+' + energy, 'Energy', ri++);
-  if (starGain) addR(BIGSTAR(true, 34), '+' + starGain, starGain === 1 ? 'Star' : 'Stars', ri++);
-  if (gift) addR(bsrc('chest'), 'Gift', 'Fireball, Potion and Chest', ri++);
+  addR(IMG('h_coin_c'), '+' + coins, dbl > 1 ? 'Coins \u00d72' : 'Coins', ri++);
+  addR('img/h_bolt.svg', '+' + energy, dbl > 1 ? 'Energy \u00d72' : 'Energy', ri++);
+  if (gift) addR('img/gift_chest.svg', 'Gift', 'Fireball, Potion and Hourglass', ri++);
   const hp2 = stepProgress();
   if (hp2) {
     $('wbProg').hidden = false;
@@ -2354,7 +2507,6 @@ async function winLevel() {
     if (claimed) return; claimed = true;
     const r = $('wbRewards').getBoundingClientRect();
     gainEnergy(energy, r); gainCoins(coins, r);
-    if (starGain) gainStars(starGain, r);
     if (gift) Object.entries(gift).forEach(([k, v]) => { S.boosters[k] = (S.boosters[k] || 0) + v; });
     renderBoosters(); save();
   }
@@ -2365,12 +2517,12 @@ function starSvg(on) {
 }
 function loseLevel() {
   clearHint(); sfx.fLose();
-  const price = 3;
+  const price = 3 * COINS_PER_STAR;
   modal({
     title: 'Out of Moves', sub: G.goals.map((g) => goalLabel(g) + ': ' + Math.max(0, g.need - g.have) + ' left').join(' · '), hero: TILE_IMG('leaf'),
     buttons: [
-      ...(S.boosters.chest > 0 ? [{ label: 'Open a Treasure Chest (+5)', onClick: () => { closeModal(); useChest(); } }] : []),
-      { label: '+5 Moves for ' + price + ' Stars', disabled: S.starBank < price, onClick: () => { closeModal(); S.starBank -= price; renderHud(); G.moves += 5; renderMoves(); bump($('movesBox')); save(); armHint(); } },
+      ...(S.boosters.chest > 0 ? [{ label: 'Turn the Enchanted Hourglass (+5)', onClick: () => { closeModal(); useChest(); } }] : []),
+      { label: '+5 Moves for ' + price + ' coins', disabled: S.coins < price, onClick: () => { closeModal(); S.coins -= price; renderHud(); G.moves += 5; renderMoves(); bump($('movesBox')); save(); armHint(); } },
       { label: 'Try Again', alt: true, onClick: () => { closeModal(); breakStreak(); startLevel(G.def.n); } },
       { label: 'Back to the Greenhouse', alt: true, onClick: () => { closeModal(); breakStreak(); exitToMap(null); } }
     ]
@@ -2558,7 +2710,7 @@ function openPreview(n) {
   const goals = $('lbGoals'); goals.innerHTML = '';
   def.goals.forEach((g) => {
     const el = document.createElement('div'); el.className = 'lb-goal';
-    el.innerHTML = '<i><img alt=""></i><b></b><span></span>';
+    el.innerHTML = '<i' + (g.kind === 'vine' ? ' class="fill"' : '') + '><img alt=""></i><b></b><span></span>';
     el.querySelector('img').src = goalIcon(g); el.querySelector('b').textContent = '×' + g.need; el.querySelector('span').textContent = goalLabel(g);
     goals.appendChild(el);
   });
@@ -2570,12 +2722,12 @@ function openPreview(n) {
     b.innerHTML = '<img alt=""><span class="nm"></span><span class="tag"></span>';
     b.querySelector('img').src = bsrc(k); b.querySelector('.nm').textContent = BOOSTERS[k].name;
     const tag = b.querySelector('.tag'); const own = S.boosters[k] || 0;
-    if (own > 0) tag.textContent = '×' + own; else { tag.classList.add('buy'); tag.innerHTML = '<span></span><img alt="">'; tag.querySelector('span').textContent = BOOSTERS[k].price; tag.querySelector('img').src = STAR_SRC; }
-    b.setAttribute('aria-label', BOOSTERS[k].name + (own > 0 ? ', ' + own + ' owned' : ', costs ' + BOOSTERS[k].price + ' stars'));
+    if (own > 0) tag.textContent = '×' + own; else { tag.classList.add('buy'); tag.innerHTML = '<span></span><img alt="">'; tag.querySelector('span').textContent = boostCost(k); tag.querySelector('img').src = IMG('h_coin_c'); }
+    b.setAttribute('aria-label', BOOSTERS[k].name + (own > 0 ? ', ' + own + ' owned' : ', costs ' + boostCost(k) + ' coins'));
     b.addEventListener('click', () => {
       initAudio(); sfx.tap();
       if (G.preSel.has(k)) { G.preSel.delete(k); b.setAttribute('aria-pressed', 'false'); return; }
-      if (own <= 0 && S.starBank < BOOSTERS[k].price) { toast('Not enough stars for a ' + BOOSTERS[k].name + '.'); sfx.bad(); return; }
+      if (own <= 0 && S.coins < boostCost(k)) { toast('Not enough coins for a ' + BOOSTERS[k].name + '.'); sfx.bad(); return; }
       G.preSel.add(k); b.setAttribute('aria-pressed', 'true');
       const [x, y] = rectCenter(b.getBoundingClientRect()); FX.burst(x, y, ['#8ee07a', '#ffe08a'], 10, 0.8);
     });
@@ -2587,17 +2739,19 @@ function openPreview(n) {
   $('lbSkT').textContent = sk ? 'You start with ' + ['', 'a small potion', 'small and medium potions', 'all three potions'][sk] + '!' : 'Beat levels on your first try to start with potions.';
   const rw = $('lbRewards'); rw.innerHTML = '';
   const add = (html) => { const sp = document.createElement('span'); sp.innerHTML = html; rw.appendChild(sp); };
-  if (!st) add(STAR_ICON(true, 30) + ' up to 3');
-  add('<img alt="" src="' + IMG('h_coin_c') + '" style="width:auto;height:30px">' + (st ? Math.ceil(def.coins / 2) : def.coins));
-  add('<img alt="" src="' + 'img/h_bolt.svg' + '" style="width:auto;height:34px">+' + (st ? Math.ceil(def.energy / 2) : def.energy));
-  if (n % 10 === 0 && !st) add('<img alt="" src="' + IMG('bb_chest') + '" style="width:30px;height:30px">Gift');
+  const c0 = st ? Math.ceil(def.coins / 2) : def.coins, e0 = st ? Math.ceil(def.energy / 2) : def.energy, x2 = x2Active();
+  add('<img alt="" src="' + IMG('h_coin_c') + '" style="width:auto;height:30px">' + (x2 ? '<s class="x2was">' + c0 + '</s><b class="x2now">' + c0 * 2 + '</b>' : c0));
+  add('<img alt="" src="' + 'img/h_bolt.svg' + '" style="width:auto;height:34px">' + (x2 ? '<s class="x2was">+' + e0 + '</s><b class="x2now">+' + e0 * 2 + '</b>' : '+' + e0));
+  $('lbX2').hidden = !x2;
+  $('lbBonus').textContent = '+' + (10 * (x2 ? 2 : 1)) + ' bonus coins for every move you have left';
+  if (n % 10 === 0 && !st) add('<img alt="" src="img/gift_chest.svg" style="width:auto;height:30px">Gift');
   fitBook(); $('lvbook').hidden = false; setTimeout(() => $('lbPlay').focus({ preventScroll: true }), 50);
   $('lbPlay').onclick = () => {
     initAudio(); sfx.tap();
     const chosen = [];
     G.preSel.forEach((k) => {
       if ((S.boosters[k] || 0) > 0) { S.boosters[k]--; chosen.push(k); }
-      else if (S.starBank >= BOOSTERS[k].price) { S.starBank -= BOOSTERS[k].price; chosen.push(k); }
+      else if (S.coins >= boostCost(k)) { S.coins -= boostCost(k); chosen.push(k); }
     });
     save(); renderHud(); closeBook(); enterLevel(n, chosen);
   };
@@ -2737,33 +2891,33 @@ function bindBoard() {
 /* Shop */
 function openShop(focusKey) {
   const body = document.createElement('div'); body.className = 'shop';
-  const keys = ['can', 'fire', 'potion', 'glove', 'chest', 'pre_bomb', 'pre_line', 'pre_moth', 'energy'];
+  const keys = ['can', 'fire', 'potion', 'glove', 'chest', 'pre_bomb', 'pre_line', 'pre_moth'];
   const rows = [];
   keys.forEach((k) => {
     const isE = k === 'energy';
-    const info = isE ? { name: 'Energy Pack', desc: '+10 energy for the Seed Chest in the Cauldron.', price: 2 } : BOOSTERS[k];
+    const info = Object.assign({}, BOOSTERS[k], { price: boostCost(k) });
     const row = document.createElement('div'); row.className = 'item' + (k === focusKey ? ' focus' : '');
     row.innerHTML = '<img class="ic" alt=""><div class="t"><b></b><small></small><span class="own"></span></div><button type="button" class="buy"><img alt="" class="si"><span></span></button>';
     row.querySelector('.ic').src = isE ? 'img/h_bolt.svg' : bsrc(k);
     row.querySelector('b').textContent = info.name; row.querySelector('small').textContent = info.desc;
     const own = row.querySelector('.own'); const setOwn = () => { own.textContent = isE ? 'You have ' + S.energy + ' energy' : 'You have ' + (S.boosters[k] || 0); };
     setOwn();
-    const btn = row.querySelector('.buy'); btn.querySelector('.si').src = STAR_SRC; btn.querySelector('span').textContent = info.price; btn.setAttribute('aria-label', 'Buy ' + info.name + ' for ' + info.price + ' stars');
+    const btn = row.querySelector('.buy'); btn.querySelector('.si').src = IMG('h_coin_c'); btn.querySelector('span').textContent = info.price; btn.setAttribute('aria-label', 'Buy ' + info.name + ' for ' + info.price + ' coins');
     btn.addEventListener('click', () => {
       initAudio();
-      if (S.starBank < info.price) { toast('Not enough stars. Earn up to 3 per Garden level.'); sfx.bad(); return; }
-      S.starBank -= info.price; if (isE) S.energy += 10; else S.boosters[k] = (S.boosters[k] || 0) + 1;
+      if (S.coins < info.price) { toast('Not enough coins. Win Garden levels to earn more.'); sfx.bad(); return; }
+      S.coins -= info.price; if (isE) S.energy += 10; else S.boosters[k] = (S.boosters[k] || 0) + 1;
       save(); renderHud(); renderBoosters(); setOwn();
       const [x, y] = rectCenter(row.querySelector('.ic').getBoundingClientRect()); FX.burst(x, y, ['#ffe08a', '#ffd23f', '#ffffff'], 18, 1.1); FX.ring(x, y, '#ffe08a', 30, 4);
-      sfx.coin(); bump($('starBadge'));
-      const sub = $('sheet').querySelector('.sub'); if (sub) sub.textContent = 'You have ' + S.starBank + ' stars.';
+      sfx.coin(); bump($('coinPill'));
+      const sub = $('sheet').querySelector('.sub'); if (sub) sub.textContent = 'You have ' + fmt(S.coins) + ' coins.';
       rows.forEach((f) => f());
     });
-    rows.push(() => { btn.disabled = S.starBank < info.price; });
+    rows.push(() => { btn.disabled = S.coins < info.price; });
     body.appendChild(row);
   });
   rows.forEach((f) => f());
-  modal({ title: 'Witch Shop', sub: 'You have ' + S.starBank + ' stars.', body, buttons: [{ label: 'Close', alt: true, onClick: closeModal }] });
+  modal({ title: 'Witch Shop', sub: 'You have ' + fmt(S.coins) + ' coins.', body, buttons: [{ label: 'Close', alt: true, onClick: closeModal }] });
   const f = body.querySelector('.focus'); if (f) f.scrollIntoView({ block: 'center' });
 }
 
@@ -3478,7 +3632,7 @@ function ensure3D() {
   use3D = false;
   try {
     const t = document.createElement('canvas'); if (!window.Home3D || !(t.getContext('webgl2') || t.getContext('webgl'))) throw new Error('no webgl');
-    Home3D.init($('scene3d'), { onVanish: (c) => { if (!c || $('home').hidden) return; FX.flash(c.x, c.y, 110, 'rgba(220,190,255,'); FX.burst(c.x, c.y, ['#e8d4ff', '#ffe08a', '#ffffff', '#c39bff'], 30, 1.3); FX.ring(c.x, c.y, '#d8b8ff', 70, 6); FX.ring(c.x, c.y, '#ffe08a', 45, 4); sfx.special(); haptic('special'); }, onWater: (c) => { if (!c || $('home').hidden) return; FX.burst(c.x, c.y - 20, ['#9fd4ff', '#ffffff', '#8ee07a', '#ffe08a'], 16, 0.9); FX.ring(c.x, c.y, '#9fd4ff', 40, 4); }, onTap: tap3D, canDrag: () => !placing && !restoring, onDragStart: (item) => { sfx.tap(); haptic('tick'); if (item) selectDecor(item.slice(6)); }, onDecorMove: (id, pos, c, fromOn) => { questEvent('decor'); decorState().placed[id] = pos; save(); sfx.swap(); haptic('land'); if (c) FX.ring(c.x, c.y + 20, '#ffe08a', 40, 4); if (pos.on || fromOn || FURNITURE.some((f) => f.id === id && f.holds)) { set3D({}); selectDecor(id); } }, onFurnDragStart: () => { sfx.tap(); haptic('tick'); selectDecor(null); }, onFurnMove: (key, pos, c) => { const ds = decorState(); ds.furn = ds.furn || {}; ds.furn[key] = pos; save(); sfx.swap(); haptic('land'); if (c) FX.ring(c.x, c.y + 20, '#ffe08a', 50, 5); set3D({}); }, onVanish: (p) => { const i = vanishN++; FX.burst(p.x, p.y, ['#fff3c4', '#ffffff', '#c8b89a'], 18, 1); FX.ring(p.x, p.y, '#fff3c4', 40, 4); tone(1200 + i * 90, 0.12, 'triangle', 0.06); haptic('tick'); } });
+    Home3D.init($('scene3d'), { onVanish: (c) => { if (!c || $('home').hidden) return; FX.flash(c.x, c.y, 110, 'rgba(220,190,255,'); FX.burst(c.x, c.y, ['#e8d4ff', '#ffe08a', '#ffffff', '#c39bff'], 30, 1.3); FX.ring(c.x, c.y, '#d8b8ff', 70, 6); FX.ring(c.x, c.y, '#ffe08a', 45, 4); sfx.special(); haptic('special'); }, onWater: (c) => { if (!c || $('home').hidden) return; FX.burst(c.x, c.y - 20, ['#9fd4ff', '#ffffff', '#8ee07a', '#ffe08a'], 16, 0.9); FX.ring(c.x, c.y, '#9fd4ff', 40, 4); }, onTap: tap3D, canDrag: () => !placing && !restoring, onDragStart: (item) => { sfx.tap(); haptic('tick'); if (item) selectDecor(item.slice(6)); }, onDecorMove: (id, pos, c, fromOn) => { questEvent('decor'); decorState().placed[id] = pos; save(); sfx.swap(); haptic('land'); if (c) FX.ring(c.x, c.y + 20, '#ffe08a', 40, 4); if (pos.on || fromOn || FURNITURE.some((f) => f.id === id && f.holds)) { set3D({}); selectDecor(id); } }, onPetMove: (id, pos, c) => { const ps = petsState(); ps.pos = ps.pos || {}; ps.pos[id] = pos; save(); sfx.swap(); haptic('land'); if (c) FX.ring(c.x, c.y + 20, '#ffe08a', 40, 4); if (pos.on) set3D({}); }, onFurnDragStart: () => { sfx.tap(); haptic('tick'); selectDecor(null); }, onFurnMove: (key, pos, c) => { const ds = decorState(); ds.furn = ds.furn || {}; ds.furn[key] = pos; save(); sfx.swap(); haptic('land'); if (c) FX.ring(c.x, c.y + 20, '#ffe08a', 50, 5); set3D({}); }, onVanish: (p) => { const i = vanishN++; FX.burst(p.x, p.y, ['#fff3c4', '#ffffff', '#c8b89a'], 18, 1); FX.ring(p.x, p.y, '#fff3c4', 40, 4); tone(1200 + i * 90, 0.12, 'triangle', 0.06); haptic('tick'); } });
     use3D = true;
   } catch (e) { console.warn('3D greenhouse unavailable, using the drawn one', e); }
   $('home').classList.toggle('is3d', use3D);
@@ -3490,7 +3644,7 @@ function junkPending() { return (S.home.tidy || 0) > Math.min(S.home.seenTidy ||
 function set3D(opts, defer) {
   const cur = homeStage(); const t = S.home.tidy || 0; const seen = Math.min(S.home.seenTidy || 0, t);
   vanishN = 0;
-  Home3D.set({ stage: cur, owned: Object.assign({}, S.home.owned || {}), junk: stageJunk(cur), tidy: defer ? seen : t, vanishFrom: !defer && t > seen ? seen : undefined, reveal: opts.item, pets: Object.assign({}, petsState().owned, { eggs: Object.assign({}, petsState().eggs) }), decor: Object.assign({}, decorState().placed), furn: Object.assign({}, decorState().furn || {}), spots: placing ? freeSpots(placing) : undefined });
+  Home3D.set({ stage: cur, owned: Object.assign({}, S.home.owned || {}), junk: stageJunk(cur), tidy: defer ? seen : t, vanishFrom: !defer && t > seen ? seen : undefined, reveal: opts.item, pets: Object.assign({}, petsState().owned, { eggs: Object.assign({}, petsState().eggs), pos: Object.assign({}, petsState().pos || {}) }), decor: Object.assign({}, decorState().placed), furn: Object.assign({}, decorState().furn || {}), spots: placing ? freeSpots(placing) : undefined });
 }
 function tap3D(kind, info, item) {
   initAudio(); if (restoring) return;
@@ -3619,8 +3773,8 @@ function renderStore() {
     b.innerHTML = (use3D ? itemThumb3D(it) : itemThumbSafe(it)) + '<b></b><span class="price"></span>';
     b.querySelector('b').textContent = it.name;
     const pr = b.querySelector('.price');
-    if (owned) pr.textContent = 'Placed ✓'; else { pr.innerHTML = '<img alt="" src="img/h_coin_c.png"><span></span>'; pr.querySelector('span').textContent = fmt(it.price); }
-    b.setAttribute('aria-label', owned ? it.name + ', placed' : 'Buy ' + it.name + ' for ' + it.price + ' coins');
+    if (owned) pr.textContent = 'Placed ✓'; else { pr.innerHTML = '<img alt="" src="img/h_coin_c.png"><span></span>' + starTag(starsFor(it.price)); pr.querySelector('span').textContent = fmt(it.price); }
+    b.setAttribute('aria-label', owned ? it.name + ', placed' : 'Buy ' + it.name + ' for ' + it.price + ' coins. You get ' + starsFor(it.price) + ' stars');
     b.addEventListener('click', () => buyItem(it, b));
     box.appendChild(b);
   });
@@ -3681,30 +3835,37 @@ function setStoreTab(t) {
   if (t === 'pets') renderPets(); else if (dec) renderDecor(); else renderStore();
 }
 // One item a day is 30% off.
+// The deal is picked once per day and saved, so buying it doesn't move the discount to another item.
 function dealToday() {
-  const d = new Date(); const key = d.getFullYear() * 400 + d.getMonth() * 32 + d.getDate(); const ds = decorState();
-  const all = ALL_DECOR(); const start = (key * 2654435761 % 4294967296) % all.length; let item = null;
-  for (let k = 0; k < all.length && !item; k++) { const c = all[(start + k) % all.length]; if (!ds.owned[c.id]) item = c; } if (!item) return null;
-  return { item, price: Math.max(10, Math.round(item.price * 0.7 / 10) * 10) };
+  const day = today(); const ds = decorState(); const all = ALL_DECOR();
+  if (!S.deal || S.deal.day !== day || (S.deal.id && !all.some((c) => c.id === S.deal.id))) {
+    const d = new Date(); const key = d.getFullYear() * 400 + d.getMonth() * 32 + d.getDate();
+    const start = (key * 2654435761 % 4294967296) % all.length; let item = null;
+    for (let k = 0; k < all.length && !item; k++) { const c = all[(start + k) % all.length]; if (!ds.owned[c.id]) item = c; }
+    S.deal = { day, id: item ? item.id : null }; save();
+  }
+  const item = all.find((c) => c.id === S.deal.id); if (!item) return null;
+  return { item, price: Math.max(10, Math.round(item.price * 0.7 / 10) * 10), sold: !!ds.owned[item.id] };
 }
-const priceOf = (d) => { const dl = dealToday(); return dl && dl.item.id === d.id ? dl.price : d.price; };
+const priceOf = (d) => { const dl = dealToday(); return dl && !dl.sold && dl.item.id === d.id ? dl.price : d.price; };
 function dealLeft() { const n = new Date(), m = new Date(n.getFullYear(), n.getMonth(), n.getDate() + 1); const t = Math.max(0, m - n); return Math.floor(t / 3600000) + 'h ' + Math.floor(t / 60000) % 60 + 'm'; }
 function renderDeal() {
   const el = $('storeDeal'); const dl = dealToday(); const dec = storeTab !== 'restore' && storeTab !== 'pets';
   if (!dl || !dec) { el.hidden = true; return; }
-  el.hidden = false; el.innerHTML = '<img alt="" src="img/decor/p_' + dl.item.id + '.png"><div><b></b><span><s></s> \u2192 <span class="np"></span> coins</span></div><div class="dt">ends in<em></em></div>';
+  el.hidden = false;
+  if (dl.sold) { el.innerHTML = '<img alt="" src="img/decor/p_' + dl.item.id + '.png"><div><b>Today\u2019s deal: bought!</b><span>A new deal arrives tomorrow.</span></div><div class="dt">new deal in<em></em></div>'; el.querySelector('em').textContent = dealLeft(); el.setAttribute('aria-label', 'You bought today\u2019s deal. A new deal arrives in ' + dealLeft() + '.'); return; } el.innerHTML = '<img alt="" src="img/decor/p_' + dl.item.id + '.png"><div><b></b><span><s></s> \u2192 <span class="np"></span> coins</span></div><div class="dt">ends in<em></em></div>';
   el.querySelector('b').textContent = 'Today\u2019s deal: ' + dl.item.name; el.querySelector('s').textContent = fmt(dl.item.price); el.querySelector('.np').textContent = fmt(dl.price); el.querySelector('em').textContent = dealLeft();
   el.setAttribute('aria-label', 'Today\u2019s deal: ' + dl.item.name + ' for ' + dl.price + ' coins instead of ' + dl.item.price + '. Tap to see it.');
 }
 let pvId = null, pvRaf = 0;
-function clearPreview() { pvId = null; cancelAnimationFrame(pvRaf); $('pvLabel').hidden = true; $('storeBuy').hidden = true; if (use3D) Home3D.preview(null); document.querySelectorAll('.dcard.sel').forEach((c) => c.classList.remove('sel')); }
+function clearPreview() { pvId = null; cancelAnimationFrame(pvRaf); $('pvLabel').hidden = true; $('storeBuy').hidden = true; if (use3D) Home3D.preview(null); document.querySelectorAll('.dcard.sel').forEach((c) => c.classList.remove('sel')); document.querySelectorAll('.dcard .chip.pv').forEach((c) => c.remove()); }
 function showPreview(d) {
   if (!use3D) return; clearPreview(); pvId = d.id; const sp = findSpot(d.id, true); if (!sp) return;
   Home3D.preview(d.id, sp); const lab = $('pvLabel'); lab.textContent = 'Previewing: ' + d.name; lab.hidden = false;
   const follow = () => { if (pvId !== d.id || $('storeSheet').hidden) { lab.hidden = true; return; } const c = Home3D.itemScreen('preview'); if (c) { const r = Home3D.decorScreen ? null : null; lab.style.left = c.x + 'px'; lab.style.top = (c.y - 70) + 'px'; } pvRaf = requestAnimationFrame(follow); };
   follow();
   const price = priceOf(d), b = $('storeBuyBtn'); const short = S.coins < price;
-  b.classList.toggle('short', short); b.innerHTML = (short ? 'Need ' : 'Buy for ') + '<img alt="" src="img/h_coin_c.png"><span></span>'; b.querySelector('span').textContent = fmt(short ? price - S.coins : price) + (short ? ' more' : '');
+  b.classList.toggle('short', short); b.innerHTML = (short ? 'Need ' : 'Buy for ') + '<img alt="" src="img/h_coin_c.png"><span></span>' + (short ? '' : ' ' + starTag(starsFor(d.price))); b.querySelector('span').textContent = fmt(short ? price - S.coins : price) + (short ? ' more' : '');
   b.setAttribute('aria-label', short ? 'You need ' + (price - S.coins) + ' more coins for the ' + d.name : 'Buy the ' + d.name + ' for ' + price + ' coins');
   b.onclick = () => { const card = document.querySelector('.dcard[data-id="' + d.id + '"]'); buyDecor(d, card || b); };
   $('storeBuy').hidden = false;
@@ -3713,20 +3874,19 @@ function renderDecor() {
   const box = $('decorItems'); box.innerHTML = ''; const ds = decorState(); const plants = storeTab !== 'furn'; const dl = dealToday();
   $('decorKey').hidden = !plants; renderDeal(); $('storeCoins').textContent = fmt(S.coins);
   (plants ? PLANT_DECOR : FURNITURE).forEach((d) => {
-    const owned = !!ds.owned[d.id], placed = ds.placed[d.id] !== undefined, price = priceOf(d), isDeal = dl && dl.item.id === d.id;
+    const owned = !!ds.owned[d.id], placed = ds.placed[d.id] !== undefined, price = priceOf(d), isDeal = dl && !dl.sold && dl.item.id === d.id;
     const b = document.createElement('button'); b.type = 'button'; b.dataset.id = d.id; b.className = 'dcard' + (placed ? ' placed' : owned ? ' ready' : S.coins < price ? ' poor' : '') + (pvId === d.id ? ' sel' : '');
     let badges = '';
     if (d.hang) badges = '<i>Hangs</i>'; else if (d.holds) badges = '<i>Holds plants</i>';
     else if (!d.furn && use3D) { const f = Home3D.fitsFor(d.id); if (f.length === 1 && f[0] === 'floor') badges = '<i>F</i>'; }
-    b.innerHTML = '<span class="badges" aria-hidden="true">' + badges + '</span>' + (pvId === d.id ? '<span class="chip">Previewing</span>' : isDeal && !owned ? '<span class="chip deal">Deal</span>' : owned ? '<span class="chip own">Yours</span>' : '') + '<img class="dthumb" alt="" src="img/decor/p_' + d.id + '.png"><span class="bar"><b></b><span class="price"></span></span>';
+    b.innerHTML = '<span class="badges" aria-hidden="true">' + badges + '</span>' + (pvId === d.id ? '<span class="chip pv">Previewing</span>' : isDeal && !owned ? '<span class="chip deal">Deal</span>' : owned ? '<span class="chip own">Yours</span>' : '') + '<img class="dthumb" alt="" src="img/decor/p_' + d.id + '.png"><span class="bar"><b></b><span class="price"></span></span>';
     b.querySelector('b').textContent = d.name; const pr = b.querySelector('.price');
-    if (placed) pr.textContent = 'Placed ✓'; else if (owned) pr.textContent = 'Tap to place'; else { pr.innerHTML = (isDeal ? '<s></s>' : '') + '<img alt="" src="img/h_coin_c.png"><span></span>'; pr.querySelector('span').textContent = fmt(price); if (isDeal) pr.querySelector('s').textContent = fmt(d.price); }
+    if (placed) pr.textContent = 'Placed ✓'; else if (owned) pr.textContent = 'Tap to place'; else { pr.innerHTML = (isDeal ? '<s></s>' : '') + '<img alt="" src="img/h_coin_c.png"><span></span>' + starTag(starsFor(d.price)); pr.querySelector('span').textContent = fmt(price); if (isDeal) pr.querySelector('s').textContent = fmt(d.price); }
     b.setAttribute('aria-label', placed ? d.name + ', placed. Tap to move it' : owned ? d.name + ', yours. Tap to place it' : d.name + ', ' + price + ' coins. Tap to preview it');
     b.addEventListener('click', () => {
       if (owned) { clearPreview(); buyDecor(d, b); return; }
-      sfx.tap(); document.querySelectorAll('.dcard.sel').forEach((c) => { c.classList.remove('sel'); const ch = c.querySelector('.chip:not(.own):not(.deal)'); if (ch) ch.remove(); });
-      b.classList.add('sel'); if (!b.querySelector('.chip')) b.insertAdjacentHTML('afterbegin', '<span class="chip">Previewing</span>');
-      showPreview(d);
+      sfx.tap(); showPreview(d);
+      b.classList.add('sel'); if (!b.querySelector('.chip')) b.insertAdjacentHTML('afterbegin', '<span class="chip pv">Previewing</span>');
     });
     box.appendChild(b);
   });
@@ -3823,7 +3983,7 @@ function openQuests() {
     if (all && q.bonus) { const fin = document.createElement('div'); fin.className = 'qfin'; fin.innerHTML = '<b>All done for today!</b><span></span>'; let first = true; const tick = () => { if (!first && !fin.isConnected) return; first = false; const t = new Date(); t.setHours(24, 0, 0, 0); const m = Math.max(1, Math.ceil((t - Date.now()) / 60000)); fin.querySelector('span').textContent = 'New quests in ' + Math.floor(m / 60) + 'h ' + (m % 60) + 'm'; setTimeout(tick, 30000); }; body.appendChild(fin); tick(); return; }
     const bon = document.createElement('div'); bon.className = 'qrow qbonus' + (all ? ' ready' : '');
     bon.innerHTML = '<div class="qt"><b>Finish all 10: Witch’s Chest</b><small>1 Fireball, 1 Magic Potion and 200 coins</small></div><button type="button" class="qclaim"><img alt=""><span></span></button>';
-    const bb = bon.querySelector('button'); bb.querySelector('img').src = bsrc('chest'); bb.querySelector('span').textContent = all ? 'Open' : 'Locked'; bb.disabled = !all;
+    const bb = bon.querySelector('button'); bb.querySelector('img').src = 'img/gift_chest.svg'; bb.querySelector('span').textContent = all ? 'Open' : 'Locked'; bb.disabled = !all;
     bb.onclick = () => { if (q.bonus || !all || busy) return; q.bonus = true; QUEST_BONUS.b.forEach(([k, n]) => { S.boosters[k] = (S.boosters[k] || 0) + n; }); S.coins += QUEST_BONUS.coins; renderHud(); const [x, y] = rectCenter(bb.getBoundingClientRect()); FX.confetti(60); FX.burst(x, y, ['#ffe08a', '#c39bff', '#ffffff'], 30, 1.4); sfx.win(); haptic('win'); save(); renderQuestBadge(); draw(); };
     body.appendChild(bon);
   };
@@ -3849,13 +4009,13 @@ function renderPets() {
     const b = document.createElement('button'); b.type = 'button'; b.dataset.id = d.id; b.className = 'dcard pet' + (owned || egg ? ' placed' : S.coins < d.price ? ' poor' : '');
     b.innerHTML = (owned || egg ? '<span class="chip own">Yours</span>' : '') + '<span class="badges" aria-hidden="true"><i></i></span><img class="dthumb" alt="" src="img/pets/p_' + (v.img || d.id) + '.png"><span class="bar"><b></b><span class="price"></span></span>';
     b.querySelector('.badges i').textContent = v.kind; b.querySelector('b').textContent = v.name; const pr = b.querySelector('.price');
-    if (egg) pr.textContent = 'Hatching ' + Math.min(eg.wins, eg.need) + '/' + eg.need; else if (owned) pr.textContent = 'Adopted \u2713'; else { pr.innerHTML = '<img alt="" src="img/h_coin_c.png"><span></span>'; pr.querySelector('span').textContent = fmt(d.price); }
+    if (egg) pr.textContent = 'Hatching ' + Math.min(eg.wins, eg.need) + '/' + eg.need; else if (owned) pr.textContent = 'Adopted \u2713'; else { pr.innerHTML = '<img alt="" src="img/h_coin_c.png"><span></span>' + starTag(starsFor(d.price)); pr.querySelector('span').textContent = fmt(d.price); }
     b.setAttribute('aria-label', owned ? d.name + ' the ' + d.kind.toLowerCase() + ', adopted. Tap to visit' : d.name + ' the ' + d.kind.toLowerCase() + ', ' + d.price + ' coins. ' + d.blurb);
     b.addEventListener('click', () => {
       if (owned || egg) { sfx.tap(); closeStore(); const pp = use3D && Home3D.petPos && Home3D.petPos(egg ? 'egg:' + d.id : d.id); if (pp) Home3D.panTo(pp.x); if (egg) say('Win ' + (eg.need - eg.wins) + ' more Garden level' + (eg.need - eg.wins === 1 ? '' : 's') + ' and the egg will hatch!', 4000); return; }
       sfx.tap(); document.querySelectorAll('.dcard.sel').forEach((c) => c.classList.remove('sel')); b.classList.add('sel');
       const short = S.coins < d.price, btn = $('storeBuyBtn');
-      btn.classList.toggle('short', short); btn.innerHTML = (short ? 'Need ' : 'Adopt for ') + '<img alt="" src="img/h_coin_c.png"><span></span>'; btn.querySelector('span').textContent = fmt(short ? d.price - S.coins : d.price) + (short ? ' more' : '');
+      btn.classList.toggle('short', short); btn.innerHTML = (short ? 'Need ' : 'Adopt for ') + '<img alt="" src="img/h_coin_c.png"><span></span>' + (short ? '' : ' ' + starTag(starsFor(d.price))); btn.querySelector('span').textContent = fmt(short ? d.price - S.coins : d.price) + (short ? ' more' : '');
       btn.setAttribute('aria-label', short ? 'You need ' + (d.price - S.coins) + ' more coins to adopt ' + d.name : 'Adopt ' + d.name + ' for ' + d.price + ' coins');
       btn.onclick = () => adoptPet(d, b); $('storeBuy').hidden = false; say(d.name + ': ' + d.blurb, 5000);
     });
@@ -3869,6 +4029,7 @@ function adoptPet(d, el) {
   if (S.coins < d.price) { sfx.bad(); haptic('bad'); el.animate([{ transform: 'translateX(-5px)' }, { transform: 'translateX(5px)' }, { transform: 'translateX(0)' }], { duration: 220 }); toast('You need ' + fmt(d.price - S.coins) + ' more coins. Win Garden levels to earn them!'); return; }
   const isEgg = !!d.after;
   S.coins -= d.price; if (isEgg) ps.eggs[d.id] = { wins: 0, need: 3 }; else ps.owned[d.id] = 1; renderHud(); save(); sfx.coin(); haptic('reward');
+  gainStars(starsFor(d.price), el.getBoundingClientRect());
   $('storeBuy').hidden = true; closeStore();
   if (!use3D) { toast(d.name + ' has moved in!'); return; }
   set3D({ item: 'pet:' + (isEgg ? 'egg:' : '') + d.id });
@@ -3882,7 +4043,7 @@ function buyDecor(d, el) {
     const price = priceOf(d);
     if (S.coins < price) { sfx.bad(); haptic('bad'); el.animate([{ transform: 'translateX(-5px)' }, { transform: 'translateX(5px)' }, { transform: 'translateX(0)' }], { duration: 220 }); toast('You need ' + fmt(price - S.coins) + ' more coins. Win Garden levels to earn them!'); return; }
     S.coins -= price; ds.owned[d.id] = 1; renderHud(); save(); sfx.coin(); haptic('reward');
-    const r = el.getBoundingClientRect(); const [x, y] = rectCenter(r); FX.burst(x, y, ['#ffe08a', '#8ee07a', '#ffffff'], 20, 1.1);
+    const r = el.getBoundingClientRect(); gainStars(starsFor(d.price), r); const [x, y] = rectCenter(r); FX.burst(x, y, ['#ffe08a', '#8ee07a', '#ffffff'], 20, 1.1);
   } else sfx.tap();
   clearPreview(); autoPlace(d.id);
 }
@@ -3957,7 +4118,7 @@ function openWorld() {
     gwBuilt = true;
     const LOCK = '<svg viewBox="0 0 24 28" aria-hidden="true"><rect x="3" y="12" width="18" height="14" rx="3" fill="#ffe08a" stroke="#8a5a00" stroke-width="1.6"/><path d="M7 12 V8 a5 5 0 0 1 10 0 V12" fill="none" stroke="#ffe08a" stroke-width="3"/><circle cx="12" cy="18" r="2" fill="#8a5a00"/><rect x="11" y="18" width="2" height="5" fill="#8a5a00"/></svg>';
     const GN = Art2D.BIOMES.length + 1;
-    track.innerHTML = '<button type="button" class="gw-card gw-home" id="gwHome" aria-label="Grandmother\u2019s Greenhouse, open. Go inside"><img class="scene" src="img/gh_grandmother.jpg" alt=""><div class="veil"></div><span class="num">1 / ' + GN + '</span><div class="meta"><div><b>Grandmother\u2019s Greenhouse</b><span>Where your journey begins</span></div><span class="chip open">Go inside</span></div></button>' + Art2D.BIOMES.map((b, i) => '<div class="gw-card" role="group" aria-label="' + b.name + ', locked">' + '<img class="scene" src="img/gh_' + b.id + '.jpg" alt="" loading="lazy">' + '<div class="veil"></div><span class="num">' + (i + 2) + ' / ' + GN + '</span>' + (i === 0 ? '' : '<div class="lock">' + LOCK + '</div>') + '<div class="meta"><div><b>' + b.name + '</b><span>' + b.where + '</span></div><span class="chip">Locked</span></div>' + (i === 0 ? '<div class="gw-prog" id="gwProg"><div class="gp-head"><i class="gp-lock">' + LOCK + '</i><span>Restore Grandmother\u2019s Greenhouse to unlock</span><b id="gwPct">0%</b></div><div class="gp-bar"><i id="gwBar"></i></div><div class="gp-rows"><span id="gwJunk"></span><span id="gwItems"></span></div></div>' : '') + '</div>').join('');
+    track.innerHTML = '<button type="button" class="gw-card gw-home" id="gwHome" aria-label="Grandmother\u2019s Greenhouse, open. Go inside"><img class="scene" src="img/gh_grandmother.jpg" alt=""><div class="veil"></div><span class="num">1 / ' + GN + '</span><div class="meta"><div><b>Grandmother\u2019s Greenhouse</b><span>Where your journey begins</span></div><span class="chip open">Go inside</span></div></button>' + Art2D.BIOMES.map((b, i) => '<div class="gw-card" role="group" aria-label="' + b.name + ', locked">' + '<img class="scene" src="img/gh_' + b.id + '.jpg" alt="" loading="lazy">' + '<div class="veil"></div><span class="num">' + (i + 2) + ' / ' + GN + '</span>' + (i === 0 ? '' : '<div class="lock">' + LOCK + '</div>') + '<div class="meta"><div><b>' + b.name + '</b><span>' + b.where + '</span></div><span class="chip">Locked</span></div>' + (i === 0 ? '<div class="gw-prog" id="gwProg"><div class="gp-head"><i class="gp-lock">' + LOCK + '</i><span>Collect stars to unlock</span><b id="gwPct">0%</b></div><div class="gp-bar"><i id="gwBar"></i></div><div class="gp-rows"><span id="gwJunk"></span><span id="gwItems"></span></div></div>' : '') + '</div>').join('');
     dots.innerHTML = '<i></i>' + Art2D.BIOMES.map(() => '<i></i>').join('');
     $('gwHome').onclick = closeWorld;   // it's the greenhouse you're already in
     track.addEventListener('scroll', () => requestAnimationFrame(gwMark), { passive: true });
@@ -3967,16 +4128,12 @@ function openWorld() {
   requestAnimationFrame(() => { gwMark(); $('gwClose').focus({ preventScroll: true }); });
 }
 // how far Grandmother's Greenhouse is restored = progress toward unlocking the next greenhouse
-function ghProgress() {
-  const st = homeStage(); let tT = 0, dT = 0, tI = 0, dI = 0;
-  GH.steps.forEach((step, i) => { tT += step.tidy; tI += step.items.length; dI += step.items.filter((it) => own(it.id)).length; dT += i < st ? step.tidy : i === st ? Math.min(S.home.tidy || 0, step.tidy) : 0; });
-  return { tT, dT, tI, dI, pct: Math.floor(100 * (dT + dI) / (tT + tI)) };
-}
+function ghProgress() { const need = ghStarNeed(), have = S.starBank || 0; return { need, have, pct: Math.min(100, Math.floor(100 * have / need)) }; }
 function gwProgress() {
   if (!$('gwProg')) return; const g = ghProgress();
   $('gwPct').textContent = g.pct + '%'; $('gwBar').style.width = g.pct + '%';
-  $('gwJunk').textContent = 'Junk cleared ' + g.dT + '/' + g.tT; $('gwItems').textContent = 'Items bought ' + g.dI + '/' + g.tI;
-  const home = $('gwHome'); if (home) { let r = home.querySelector('.gw-rest'); if (!r) { r = document.createElement('span'); r.className = 'gw-rest'; home.querySelector('.meta > div').appendChild(r); } r.textContent = g.pct >= 100 ? 'Fully restored!' : g.pct + '% restored'; }
+  $('gwJunk').innerHTML = 'Stars collected ' + Math.min(g.have, g.need) + ' / ' + g.need + ' <img alt="" src="' + STAR_SRC + '" style="width:14px;height:14px;vertical-align:-2px">'; $('gwItems').textContent = 'Buy repairs, furniture, plants and pets to earn stars';
+  const home = $('gwHome'); if (home) { let r = home.querySelector('.gw-rest'); if (!r) { r = document.createElement('span'); r.className = 'gw-rest'; home.querySelector('.meta > div').appendChild(r); } r.textContent = g.pct >= 100 ? 'Next greenhouse ready!' : g.pct + '% to the next greenhouse'; }
   $('gwProg').closest('.gw-card').setAttribute('aria-label', Art2D.BIOMES[0].name + ', locked. ' + g.pct + ' percent of the way to unlocking it.');
 }
 function gwStep() { const c = $('gwTrack').children; return c.length > 1 ? c[1].offsetLeft - c[0].offsetLeft : 1; }
@@ -3988,6 +4145,12 @@ function gwMark() {
 function gwGo(d) { const n = $('gwTrack').children.length; gwCur = Math.max(0, Math.min(n - 1, gwCur + d)); sfx.tap(); $('gwTrack').scrollTo({ left: gwCur * gwStep(), behavior: REDUCED ? 'auto' : 'smooth' }); }
 function closeWorld() { sfx.tap(); $('ghWorld').hidden = true; $('homeWorld').focus({ preventScroll: true }); }
 function openStore() { initAudio(); sfx.tap(); if (placing) stopPlacing(); selectDecor(null); $('storeSheet').hidden = false; document.body.classList.add('store-open'); setStoreTab(storeTab); }
+// Tapping anywhere outside the store (not dragging to look around) closes it.
+(() => { let st = null;
+  document.addEventListener('pointerdown', (e) => { st = $('storeSheet').hidden ? null : { x: e.clientX, y: e.clientY, t: e.target }; }, true);
+  document.addEventListener('pointerup', (e) => { const s0 = st; st = null; if (!s0 || $('storeSheet').hidden || !$('modal').hidden) return; if (Math.hypot(e.clientX - s0.x, e.clientY - s0.y) > 10) return;
+    const t = s0.t; if (!(t instanceof Element) || t.closest('#storeSheet, #storeBtn, #modal, #pvLabel, .toast, #placeBar, #putAway')) return; sfx.tap(); closeStore(); }, true);
+})();
 function closeStore() { $('storeSheet').hidden = true; document.body.classList.remove('store-open'); clearPreview(); }
 function goPlay() { initAudio(); sfx.tap(); if (G.inLevel) switchTab('garden'); else openPreview(S.level); }
 function boxRect(b) {
@@ -4005,6 +4168,7 @@ async function buyItem(it, el) {
   }
   restoring = true;
   S.coins -= it.price; renderHud(); save();
+  gainStars(starsFor(it.price), el.getBoundingClientRect());
   closeStore();
   const bx = it.box[0] + it.box[2] / 2;
   let rr;
@@ -4036,7 +4200,7 @@ function advanceStage() {
   FX.confetti(170); sfx.win(); haptic('win');
   for (let i = 0; i < 8; i++) setTimeout(() => FX.burst(Math.random() * innerWidth, Math.random() * innerHeight * 0.7, ['#ffe08a', '#ffffff', '#c39bff', '#8ee07a'], 18, 1.2), 200 + i * 120);
   comboText(st.name + '!', true);
-  const reward = { stars: 5, fire: 1, potion: 1, chest: 1 };
+  const reward = { coins: 300, fire: 1, potion: 1, chest: 1 };
   setTimeout(() => modal({
     title: (S.home.stage + 1) + '. ' + st.name, sub: st.line, hero: IMG('avatar'), rewards: rewardChips(reward),
     buttons: [{ label: S.home.stage >= GH.steps.length ? 'Wonderful!' : 'Keep Restoring', onClick: () => { claimReward(reward); renderHome(); } }]
@@ -4138,7 +4302,7 @@ function bindHome() {
   $('homeQuests').addEventListener('click', () => { sfx.tap(); openQuests(); });
   $('storeClose').addEventListener('click', () => { sfx.tap(); closeStore(); });
   $('storeBuyCancel').addEventListener('click', () => { sfx.tap(); clearPreview(); renderDecor(); });
-  $('storeDeal').addEventListener('click', () => { const dl = dealToday(); if (!dl) return; const t = dl.item.furn ? 'furn' : 'decor'; if (storeTab !== t) setStoreTab(t); const card = document.querySelector('.dcard[data-id="' + dl.item.id + '"]'); if (card) { card.scrollIntoView({ block: 'nearest', behavior: REDUCED ? 'auto' : 'smooth' }); card.click(); } });
+  $('storeDeal').addEventListener('click', () => { const dl = dealToday(); if (!dl || dl.sold) return; const t = dl.item.furn ? 'furn' : 'decor'; if (storeTab !== t) setStoreTab(t); const card = document.querySelector('.dcard[data-id="' + dl.item.id + '"]'); if (card) { card.scrollIntoView({ block: 'nearest', behavior: REDUCED ? 'auto' : 'smooth' }); card.click(); } });
   $('tabRestore').addEventListener('click', () => { sfx.tap(); setStoreTab('restore'); });
   $('tabDecor').addEventListener('click', () => { sfx.tap(); setStoreTab('decor'); });
   $('placeCancel').addEventListener('click', () => { sfx.tap(); stopPlacing(); });
@@ -4177,7 +4341,7 @@ function switchTab(which, quiet) {
 function showHelp(after) {
   const body = document.createElement('div'); body.className = 'help';
   [[IMG('avatar'), 'Restore the greenhouse', 'Every level you win tidies it up a little. Spend coins on plants and decorations, and tap things in the greenhouse to play with them.'],
-   [TILE_IMG('sunflower'), 'Match in the Garden', 'Swap flowers to line up 3 or more. Winning gives coins, energy and up to 3 stars. Spend stars on extra moves and spells.'],
+   [TILE_IMG('sunflower'), 'Match in the Garden', 'Swap flowers to line up 3 or more. Winning gives coins and energy. Buying repairs, furniture, plants and pets earns stars, which unlock new greenhouses.'],
    [POTION_S_SRC, 'Brew fizzing potions', 'Match 4 flowers at once to brew a small Fizzing Flask, 5 for a Boom Brew, and 7 for a Love Potion. Tap a potion to explode it, or swipe a Love Potion onto a flower. A 2×2 square makes a Lucky Moth.'],
    [IMG('m_chest'), 'Brew in the Cauldron', 'Spend energy at the Seed Chest, then drag matching plants together to grow them.'],
    [IMG('m_bluebloom'), 'Help the spirits', 'Deliver the plants they ask for to earn boosters for the Garden.']].forEach(([src, h, t]) => {
@@ -4214,7 +4378,7 @@ function showSettings() {
   });
 }
 
-window.__wg = { G, makePotion, cellCenter, findMove: () => findMove(), quest: (e, n) => questEvent(e, n), openQuests: () => openQuests(), get COLS() { return COLS; }, planSpecials, win: () => winLevel(), levelDef: (n) => levelDef(n), get S() { return S; }, renderHome: (o) => renderHome(o), openStore: () => openStore(), save: () => save() };
+window.__wg = { swap: (a, b) => doSwap(a, b), G, makePotion, cellCenter, findMove: () => findMove(), quest: (e, n) => questEvent(e, n), openQuests: () => openQuests(), get COLS() { return COLS; }, planSpecials, win: () => winLevel(), levelDef: (n) => levelDef(n), get S() { return S; }, renderHome: (o) => renderHome(o), openStore: () => openStore(), save: () => save() };
 function start(data) {
   load(data && data.merge ? data : null);
   tickEnergy(); renderHud();
@@ -4225,7 +4389,7 @@ function start(data) {
   $('tabCauldron').addEventListener('click', () => { initAudio(); sfx.tap(); switchTab('cauldron'); });
   $('gearBtn').addEventListener('click', () => { initAudio(); showSettings(); });
   $('coinPill').addEventListener('click', () => { initAudio(); sfx.tap(); if ($('home').hidden) switchTab('home'); setTimeout(openStore, 150); });
-  $('starBadge').addEventListener('click', () => { initAudio(); sfx.tap(); openShop(); });
+  $('starBadge').addEventListener('click', () => { initAudio(); sfx.tap(); openStars(); });
   $('energyPill').addEventListener('click', () => toast('Energy: win Garden levels and finish quests to earn it, then spend it at the Seed Chest.'));
   $('modal').addEventListener('click', (e) => { if (e.target.id === 'modal' && !$('sheet').querySelector('.btn:not(.alt)')) closeModal(); });
   $('playBtnWide').addEventListener('click', () => $('playBtn').click());
@@ -4254,7 +4418,7 @@ function start(data) {
     else { const w = $('mapInner').clientWidth; if (w && w !== lastMapW) { lastMapW = w; renderMap(); scrollMapTo(S.level, false); } }
   });
   ro.observe($('boardWrap')); ro.observe($('mboardWrap')); ro.observe($('mapScroll'));
-  setInterval(tickEnergy, 1000);
+  setInterval(tickEnergy, 1000); starsMigrate(); renderHud(); setInterval(x2Tick, 1000); x2Tick();
   setInterval(() => {
     if ($('home').hidden || restoring || !$('picker').hidden) return;
     const k = petReadyAny() ? '1' : '0';
