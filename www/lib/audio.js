@@ -65,6 +65,9 @@
     match(c) { if (!ok()) return; const b = up(N(9), Math.min((c || 1) - 1, 8) * 2); [0, 3, 7, 12].forEach((s, i) => pluck(SFX, T(i * 0.045), up(b, s), 0.11, 0.45)); },
     special() { if (!ok()) return; noise(SFX, T(), 0.6, 0.08, 'bandpass', 300, 4000, 0.5); [0, 3, 7, 10, 15, 19].forEach((s, i) => bell(SFX, T(0.1 + i * 0.05), N(s + 21), 0.8, 0.04, 0.7, 1.41, 1.5)); },
     boom() { if (!ok()) return; boom(SFX, T(), 0.34); noise(SFX, T(0.05), 0.9, 0.1, 'bandpass', 3000, 200, 0.5); pluck(SFX, T(0.05), N(-3), 0.2, 0.5, 1); },
+    // quest claim: two bright chimes on the tap, then a single ding when the reward pops out
+    questClaim() { if (!ok()) return; osc(SFX, T(), 880, 0.4, 'triangle', 0.12, 0.3); osc(SFX, T(0.09), 1320, 0.4, 'triangle', 0.12, 0.3); },
+    questPop() { if (!ok()) return; osc(SFX, T(), 1320, 0.45, 'triangle', 0.12, 0.35); },
     coin() { if (!ok()) return; bell(SFX, T(), N(36), 0.5, 0.05, 0.5, 2, 1); bell(SFX, T(0.08), N(39), 0.6, 0.05, 0.5, 2, 1); },
     win() { if (!ok()) return; [0, 3, 7, 10, 12, 15, 19, 24].forEach((s, i) => pluck(SFX, T(i * 0.08), N(s + 9), 0.12, 0.5)); [12, 16, 19, 24].forEach((s, i) => bell(SFX, T(0.7 + i * 0.08), N(s + 21), 1.5, 0.05, 0.8)); },
     bad() { if (!ok()) return; for (let i = 0; i < 4; i++) osc(SFX, T(i * 0.06), N(-10 + i), 0.18, 'sine', 0.08, 0.2, N(-14 + i)); },
