@@ -679,13 +679,13 @@ button.gw-card:focus-visible{outline:4px solid #fff;outline-offset:3px}
   .movesbox{width:auto;padding:8px 0}
   .board-wrap{grid-column:2;grid-row:1;height:100%;width:100%;margin:0}
   /* In a level the board takes the full height; the top bar tucks into the side columns */
-  #app:has(#levelView:not([hidden])) .hud{position:absolute;top:8px;left:110px;right:16px;z-index:5;pointer-events:none}
-  #app:has(#levelView:not([hidden])) .hud > *{pointer-events:auto}
-  #app:has(#levelView:not([hidden])) #energyPill{margin-right:auto}
-  #app:has(#levelView:not([hidden])) #garden{grid-row:1 / -1}
-  #app:has(#levelView:not([hidden])) .tabs{grid-row:1 / -1}
-  #app:has(#levelView:not([hidden])) .levelview{grid-template-columns:minmax(150px,1fr) minmax(0,calc(100dvh * .88)) minmax(150px,1fr)}
-  #app:has(#levelView:not([hidden])) .goalbar,#app:has(#levelView:not([hidden])) .boosters{padding-top:56px}
+  #app:not(.home-mode):has(#levelView:not([hidden])) .hud{position:absolute;top:8px;left:110px;right:16px;z-index:5;pointer-events:none}
+  #app:not(.home-mode):has(#levelView:not([hidden])) .hud > *{pointer-events:auto}
+  #app:not(.home-mode):has(#levelView:not([hidden])) #energyPill{margin-right:auto}
+  #app:not(.home-mode):has(#levelView:not([hidden])) #garden{grid-row:1 / -1}
+  #app:not(.home-mode):has(#levelView:not([hidden])) .tabs{grid-row:1 / -1}
+  #app:not(.home-mode):has(#levelView:not([hidden])) .levelview{grid-template-columns:minmax(150px,1fr) minmax(0,calc(100dvh * .88)) minmax(150px,1fr)}
+  #app:not(.home-mode):has(#levelView:not([hidden])) .goalbar,#app:not(.home-mode):has(#levelView:not([hidden])) .boosters{padding-top:56px}
   .boosters{grid-column:3;grid-row:1;grid-template-columns:repeat(2,64px);justify-content:start;align-content:center;gap:12px 10px}
   .booster{height:60px}
   /* Cauldron: Bubbling Cauldron look. Witch and cauldron on the left, potting table board, recipe tags and a scroll on the right */
@@ -810,8 +810,6 @@ button.gw-card:focus-visible{outline:4px solid #fff;outline-offset:3px}
   #app[class*="lv-"]:has(#levelView:not([hidden])) #coinPill{margin-right:0;margin-left:auto}
   #app[class*="lv-"]:has(#levelView:not([hidden])) .hud .star{width:36px;height:36px}
   #app[class*="lv-"]:has(#levelView:not([hidden])) .hud .star span{font-size:13px}
-  #app[class*="lv-"]:has(#levelView:not([hidden])) .hud .pill{height:32px;font-size:14px;padding:0 6px 0 3px;border-radius:12px}
-  #app[class*="lv-"]:has(#levelView:not([hidden])) .hud .pill img{transform:scale(.75)}
   #app[class*="lv-"]:has(#levelView:not([hidden])) .hud .iconbtn{width:34px;height:34px}
   #app[class*="lv-"]:has(#levelView:not([hidden])) .hud .iconbtn img{width:30px;height:30px}
   #app[class*="lv-"]:has(#levelView:not([hidden])) .backbtn{width:42px;height:42px}
@@ -893,6 +891,9 @@ html.native{--sat:0px}
   html.native #app.home-mode .hud{top:14px!important}
   .hbleft,.hbplay{zoom:1.35}
   .storesheet{zoom:1.25}
+  /* the coin counter in levels is the same size as on the greenhouse screen */
+  #app[class*="lv-"]:has(#levelView:not([hidden])) #coinPill{zoom:1.35}
+  #app[class*="lv-"]:has(#levelView:not([hidden])) .hud{right:-12px!important}
 }
 @media (orientation: portrait) and (max-width: 1100px) {
   .rotate{display:flex;position:fixed;inset:0;z-index:200;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;padding:24px;
@@ -1002,6 +1003,8 @@ html.native{--sat:0px}
 .storesheet{left:auto;right:0;top:0;bottom:0;transform:none;width:min(560px, 48vw);max-height:none;border-radius:0;border:none;border-left:5px solid var(--gold);background:linear-gradient(#3a1e4a,#24122e);box-shadow:-20px 0 40px rgba(0,0,0,.5);padding:calc(12px + var(--sat)) max(16px, env(safe-area-inset-right,0px)) calc(12px + var(--sab)) 16px;animation:drawerIn .3s cubic-bezier(.2,1,.4,1);zoom:1!important;z-index:7;gap:10px}
 @keyframes drawerIn{from{transform:translateX(100%)}to{transform:none}}
 @media (prefers-reduced-motion: reduce){.storesheet{animation:none}}
+/* header and tabs stay put while the items scroll */
+.storesheet .shtop{position:sticky;top:calc(-12px - var(--sat));z-index:3;margin:calc(-12px - var(--sat)) calc(-1 * max(16px, env(safe-area-inset-right,0px))) 0 -16px;padding:calc(12px + var(--sat)) max(16px, env(safe-area-inset-right,0px)) 10px 16px;background:#3a1e4a;box-shadow:0 6px 10px -4px rgba(0,0,0,.5);display:flex;flex-direction:column;gap:10px}
 .storesheet .sh-head{gap:10px}
 .storesheet .sh-head h3{font-size:28px;flex:1}
 .shcoins{display:flex;align-items:center;gap:6px;background:rgba(0,0,0,.35);border:3px solid var(--gold-2);border-radius:999px;padding:3px 12px;color:#fff;font-family:var(--display);font-size:18px}
@@ -1051,7 +1054,8 @@ body.store-open #app.home-mode .hud{visibility:hidden}
   .storesheet{gap:7px}
   .storesheet .sh-head h3{font-size:22px}
   .storesheet .iconx{width:38px;height:38px}
-  .storesheet .shtabs button{min-height:40px;font-size:15px}
+  .storesheet .shtabs button{min-height:40px;font-size:15px;min-width:0;padding:0 4px;gap:4px}
+  .storesheet .shtabs{gap:6px}
   .sdeal{padding:3px 10px;gap:8px}.sdeal img{height:40px;width:38px}.sdeal b{font-size:15px}.sdeal .dt em{font-size:15px}
   .storesheet #decorTip{display:none}
   .sbuy-go,.sbuy-x{min-height:46px}
@@ -1086,9 +1090,10 @@ body.store-open #app.home-mode .hud{visibility:hidden}
 #app .hud .plus::before,#app .hud .plus::after{content:"";position:absolute;left:50%;top:50%;width:56%;height:2.5px;margin:0;transform:translate(-50%,-50%);background:#fff;border-radius:2px}
 #app .hud .plus::after{transform:translate(-50%,-50%) rotate(90deg)}
 /* levels: no stars or energy in the top bar, just coins */
-#app:has(#levelView:not([hidden])) #starBadge,#app:has(#levelView:not([hidden])) #energyPill{display:none}
+#app:not(.home-mode):has(#levelView:not([hidden])) #starBadge,#app:not(.home-mode):has(#levelView:not([hidden])) #energyPill{display:none}
 #app[class*="lv-"]:has(#levelView:not([hidden])) .goals,#app[class*="lv-"]:has(#levelView:not([hidden])) .movesbox{background:#fff4dc;border:3px dashed #a8742e;outline:3px solid #fff4dc;box-shadow:0 5px 12px rgba(0,0,0,.35);border-radius:14px}
 #app[class*="lv-"]:has(#levelView:not([hidden])) .goal b{color:#5a2a10;text-shadow:none}
+#app[class*="lv-"]:has(#levelView:not([hidden])) .hud .pill{border:3px dashed #a8742e;outline:3px solid #fff4dc;background:#fff4dc;color:#5a2a10;text-shadow:none;box-shadow:0 4px 10px rgba(0,0,0,.35)}
 #app[class*="lv-"]:has(#levelView:not([hidden])) .movesbox b{color:#7a3ad0;text-shadow:none}
 #app[class*="lv-"]:has(#levelView:not([hidden])) .movesbox small{color:#5a2a10}
 #app[class*="lv-"]:has(#levelView:not([hidden])) .goal .gimg{border-radius:50%;object-fit:cover}
@@ -1143,8 +1148,8 @@ body.store-open #app.home-mode .hud{visibility:hidden}
     <button type="button" class="hbplay" id="homePlay"><span>Play</span><small>Level 1</small><i class="x2rib" aria-hidden="true">×2 Rewards!</i></button>
     <div class="x2chip" id="x2Chip" hidden role="status"><i>×2</i><span>Double Magic Hour</span><small id="x2Left">30:00</small></div>
     <div class="storesheet" id="storeSheet" hidden>
-      <div class="sh-head"><h3>Store</h3><span class="shcoins"><img src="img/h_coin_c.png" alt=""><b id="storeCoins">0</b><span class="sr">coins</span></span><button type="button" class="iconx" id="storeClose" aria-label="Close the store">✕</button></div>
-      <div class="shtabs" role="tablist" aria-label="Store sections"><button type="button" role="tab" id="tabRestore" aria-selected="true"><i aria-hidden="true">🔨</i>Restore</button><button type="button" role="tab" id="tabDecor" aria-selected="false"><i aria-hidden="true">🌿</i>Plants</button><button type="button" role="tab" id="tabFurn" aria-selected="false"><i aria-hidden="true">🛋️</i>Decor</button><button type="button" role="tab" id="tabPets" aria-selected="false"><i aria-hidden="true">🐾</i>Adopt</button></div>
+      <div class="shtop"><div class="sh-head"><h3>Store</h3><span class="shcoins"><img src="img/h_coin_c.png" alt=""><b id="storeCoins">0</b><span class="sr">coins</span></span><button type="button" class="iconx" id="storeClose" aria-label="Close the store">✕</button></div>
+      <div class="shtabs" role="tablist" aria-label="Store sections"><button type="button" role="tab" id="tabRestore" aria-selected="true"><i aria-hidden="true">🔨</i>Restore</button><button type="button" role="tab" id="tabDecor" aria-selected="false"><i aria-hidden="true">🌿</i>Plants</button><button type="button" role="tab" id="tabFurn" aria-selected="false"><i aria-hidden="true">🛋️</i>Decor</button><button type="button" role="tab" id="tabPets" aria-selected="false"><i aria-hidden="true">🐾</i>Adopt</button></div></div>
       <button type="button" class="sdeal" id="storeDeal" hidden></button>
       <div class="sh-next" id="storeNext"></div>
       <div class="meters" id="meters">
@@ -1488,8 +1493,19 @@ function sweep(f0, f1, dur, vol) {
 const sfx = new Proxy({}, { get: (_, k) => (...a) => { if (!window.GHAudio) return; GHAudio.muted = !!S.muted; const f = GHAudio.sfx[k]; if (f) f(...a); } });
 const HAPTIC = { tick: [6], tap: [10], swap: [9], land: [5], match: [14], match2: [16, 28, 22], special: [22, 40, 34], line: [34, 24, 44], bomb: [70, 40, 120], bolt: [18, 14, 18, 14, 18, 14, 70], combo: [90, 40, 140, 40, 220], bad: [10, 50, 10], reward: [20, 40, 34], win: [40, 60, 40, 60, 180] };
 function vib(p) { if (S.noVibe) return; try { if (navigator.vibrate) navigator.vibrate(p); } catch (e) {} }
-function buzz(ms) { vib(ms); }
-function haptic(k) { vib(HAPTIC[k] || [10]); }
+// On iPhone the web vibrate call does nothing, so the app uses the Taptic Engine through Capacitor's Haptics plugin.
+// Each step is [delay ms, kind]: L/M/H are light, medium and heavy taps; S and W are the success and warning feels.
+const TAPTIC = { tick: [[0, 'L']], tap: [[0, 'L']], swap: [[0, 'L']], land: [[0, 'L']], match: [[0, 'M']], match2: [[0, 'M'], [90, 'L']], special: [[0, 'H']], line: [[0, 'H'], [80, 'M']],
+  bomb: [[0, 'H'], [110, 'H']], bolt: [[0, 'L'], [60, 'L'], [120, 'L'], [200, 'H']], combo: [[0, 'H'], [120, 'M'], [240, 'H']], bad: [[0, 'W']], reward: [[0, 'S']], win: [[0, 'S'], [260, 'H']] };
+let HAP = null, hapLast = 0;
+function hapPlugin() { if (HAP !== null) return HAP; HAP = false; try { if (isNativeApp()) HAP = window.Capacitor.registerPlugin ? window.Capacitor.registerPlugin('Haptics') : window.Capacitor.Plugins.Haptics; } catch (e) { HAP = false; } return HAP; }
+function taptic(k) {
+  const h = hapPlugin(); if (!h) return false; const now = performance.now(); if (now - hapLast < 35 && (k === 'tick' || k === 'land' || k === 'tap')) return true; hapLast = now;
+  (TAPTIC[k] || [[0, 'L']]).forEach(([d, t]) => setTimeout(() => { try { const r = t === 'S' ? h.notification({ type: 'SUCCESS' }) : t === 'W' ? h.notification({ type: 'WARNING' }) : h.impact({ style: t === 'H' ? 'HEAVY' : t === 'M' ? 'MEDIUM' : 'LIGHT' }); if (r && r.catch) r.catch(() => {}); } catch (e) {} }, d));
+  return true;
+}
+function buzz(ms) { if (S.noVibe) return; if (taptic(ms >= 40 ? 'special' : 'match')) return; vib(ms); }
+function haptic(k) { if (S.noVibe) return; if (taptic(k)) return; vib(HAPTIC[k] || [10]); }
 
 /* ---------- FX canvas ---------- */
 const FX = (() => {
@@ -2472,10 +2488,10 @@ async function winLevel() {
   // Spellbook Victory page
   const BIGSTAR = (on, size) => '<svg width="' + size + '" height="' + size + '" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z" fill="' + (on ? '#ffd23f' : '#e0c89a') + '" stroke="' + (on ? '#8a4b12' : '#a8742e') + '" stroke-width="1.4" stroke-linejoin="round"/></svg>';
   $('wbTitle').textContent = 'Level ' + n;
-  const ws = $('wbStars'); ws.innerHTML = BIGSTAR(stars >= 1, 78) + BIGSTAR(stars >= 2, 100) + BIGSTAR(stars >= 3, 78);
-  [...ws.children].forEach((el, i) => { el.style.animationDelay = (0.35 + i * 0.28) + 's'; });
+  // stars now come only from the store, so the victory page no longer shows a star rating
+  const ws = $('wbStars'); ws.innerHTML = ''; ws.hidden = true;
   $('wbScore').textContent = fmt(G.score || 0); $('wbLeft').textContent = left;
-  $('wbTip').textContent = streakUp ? 'Win streak ' + S.streak + '! Start the next level with ' + ['', 'a small potion.', 'a small and a medium potion.', 'a small, a medium and a large potion.'][S.streak] : stars >= 3 ? 'A perfect spell. Three stars!' : 'Finish with more moves left to earn ' + (stars === 2 ? 'the third star.' : 'more stars.');
+  $('wbTip').textContent = streakUp ? 'Win streak ' + S.streak + '! Start the next level with ' + ['', 'a small potion.', 'a small and a medium potion.', 'a small, a medium and a large potion.'][S.streak] : left > 0 ? 'Every move you had left turned into bonus coins!' : 'Finish with moves to spare for bonus coins.';
   const wr = $('wbRewards'); wr.innerHTML = '';
   const addR = (img, val, lbl, i) => { const d = document.createElement('div'); d.className = 'wb-rw'; d.style.animationDelay = (0.5 + i * 0.12) + 's'; d.innerHTML = '<i>' + (img.startsWith('<svg') ? img : '<img alt="" src="' + img + '">') + '</i><b></b><span></span>'; d.querySelector('b').textContent = val; d.querySelector('span').textContent = lbl; wr.appendChild(d); };
   let ri = 0;
@@ -2495,7 +2511,7 @@ async function winLevel() {
   setTimeout(() => $('wbNext').focus({ preventScroll: true }), 60);
   for (let i = 0; i < 3; i++) {
     setTimeout(() => {
-      const st = ws.children[i]; if (!st || i >= stars) return;
+      const st = ws.children[i]; if (!st || i >= stars) return; // (no stars shown any more)
       const [x, y] = rectCenter(st.getBoundingClientRect()); FX.burst(x, y, ['#ffd23f', '#fff3b0', '#ff9f1c'], 16, 1); FX.ring(x, y, '#ffe08a', 34, 5); tone(880 + i * 220, 0.3, 'triangle', 0.12);
     }, 600 + i * 280);
   }
@@ -3632,7 +3648,7 @@ function ensure3D() {
   use3D = false;
   try {
     const t = document.createElement('canvas'); if (!window.Home3D || !(t.getContext('webgl2') || t.getContext('webgl'))) throw new Error('no webgl');
-    Home3D.init($('scene3d'), { onVanish: (c) => { if (!c || $('home').hidden) return; FX.flash(c.x, c.y, 110, 'rgba(220,190,255,'); FX.burst(c.x, c.y, ['#e8d4ff', '#ffe08a', '#ffffff', '#c39bff'], 30, 1.3); FX.ring(c.x, c.y, '#d8b8ff', 70, 6); FX.ring(c.x, c.y, '#ffe08a', 45, 4); sfx.special(); haptic('special'); }, onWater: (c) => { if (!c || $('home').hidden) return; FX.burst(c.x, c.y - 20, ['#9fd4ff', '#ffffff', '#8ee07a', '#ffe08a'], 16, 0.9); FX.ring(c.x, c.y, '#9fd4ff', 40, 4); }, onTap: tap3D, canDrag: () => !placing && !restoring, onDragStart: (item) => { sfx.tap(); haptic('tick'); if (item) selectDecor(item.slice(6)); }, onDecorMove: (id, pos, c, fromOn) => { questEvent('decor'); decorState().placed[id] = pos; save(); sfx.swap(); haptic('land'); if (c) FX.ring(c.x, c.y + 20, '#ffe08a', 40, 4); if (pos.on || fromOn || FURNITURE.some((f) => f.id === id && f.holds)) { set3D({}); selectDecor(id); } }, onPetMove: (id, pos, c) => { const ps = petsState(); ps.pos = ps.pos || {}; ps.pos[id] = pos; save(); sfx.swap(); haptic('land'); if (c) FX.ring(c.x, c.y + 20, '#ffe08a', 40, 4); if (pos.on) set3D({}); }, onFurnDragStart: () => { sfx.tap(); haptic('tick'); selectDecor(null); }, onFurnMove: (key, pos, c) => { const ds = decorState(); ds.furn = ds.furn || {}; ds.furn[key] = pos; save(); sfx.swap(); haptic('land'); if (c) FX.ring(c.x, c.y + 20, '#ffe08a', 50, 5); set3D({}); }, onVanish: (p) => { const i = vanishN++; FX.burst(p.x, p.y, ['#fff3c4', '#ffffff', '#c8b89a'], 18, 1); FX.ring(p.x, p.y, '#fff3c4', 40, 4); tone(1200 + i * 90, 0.12, 'triangle', 0.06); haptic('tick'); } });
+    Home3D.init($('scene3d'), { onVanish: (c) => { if (!c || $('home').hidden) return; FX.flash(c.x, c.y, 110, 'rgba(220,190,255,'); FX.burst(c.x, c.y, ['#e8d4ff', '#ffe08a', '#ffffff', '#c39bff'], 30, 1.3); FX.ring(c.x, c.y, '#d8b8ff', 70, 6); FX.ring(c.x, c.y, '#ffe08a', 45, 4); sfx.special(); haptic('special'); }, onWater: (c) => { if (!c || $('home').hidden) return; FX.burst(c.x, c.y - 20, ['#9fd4ff', '#ffffff', '#8ee07a', '#ffe08a'], 16, 0.9); FX.ring(c.x, c.y, '#9fd4ff', 40, 4); }, onTap: tap3D, canDrag: () => !placing && !restoring, onDragStart: (item) => { sfx.tap(); haptic('tick'); if (item) selectDecor(item.slice(6)); }, onDecorMove: (id, pos, c, fromOn) => { questEvent('decor'); decorState().placed[id] = pos; save(); sfx.swap(); haptic('land'); if (c) FX.ring(c.x, c.y + 20, '#ffe08a', 40, 4); if (pos.on || fromOn || FURNITURE.some((f) => f.id === id && f.holds)) { set3D({}); selectDecor(id); } }, onPetMove: (id, pos, c) => { const ps = petsState(); ps.pos = ps.pos || {}; ps.pos[id] = pos; save(); sfx.swap(); haptic('land'); if (c) FX.ring(c.x, c.y + 20, '#ffe08a', 40, 4); if (pos.on) set3D({}); }, onPetPlace: (id, pos) => { const ps = petsState(); ps.pos = ps.pos || {}; ps.pos[id] = pos; delete ps.pos['egg:' + id]; save(); }, onFurnDragStart: () => { sfx.tap(); haptic('tick'); selectDecor(null); }, onFurnMove: (key, pos, c) => { const ds = decorState(); ds.furn = ds.furn || {}; ds.furn[key] = pos; save(); sfx.swap(); haptic('land'); if (c) FX.ring(c.x, c.y + 20, '#ffe08a', 50, 5); set3D({}); }, onVanish: (p) => { const i = vanishN++; FX.burst(p.x, p.y, ['#fff3c4', '#ffffff', '#c8b89a'], 18, 1); FX.ring(p.x, p.y, '#fff3c4', 40, 4); tone(1200 + i * 90, 0.12, 'triangle', 0.06); haptic('tick'); } });
     use3D = true;
   } catch (e) { console.warn('3D greenhouse unavailable, using the drawn one', e); }
   $('home').classList.toggle('is3d', use3D);
@@ -3994,7 +4010,7 @@ function openQuests() {
 const PETS = [
   { id: 'cat', name: 'Midnight', kind: 'Black cat', price: 500, blurb: 'Hops between her favourite spots, naps, sniffs your plants and purrs when you tap her.' },
   { id: 'fireflies', name: 'Firefly Jar', kind: 'Fireflies', price: 250, blurb: 'A jar of twinkling fireflies. They drift and blink, and swirl about when you tap them.' },
-  { id: 'bats', name: 'Bat Buddies', kind: 'Bats', price: 350, blurb: 'Two little bats on a branch under the roof. One naps upside down; the other loops around the greenhouse.' },
+  { id: 'bats', name: 'Bat Buddies', kind: 'Bats', price: 350, blurb: 'Two little bats napping upside down on a branch under the roof. Every so often one drops off and swoops around the greenhouse.' },
   { id: 'fox', name: 'Ember', kind: 'Fox', price: 450, blurb: 'A sly fox who trots about the greenhouse, watches the witch and curls up for naps.' },
   { id: 'dragon', name: 'Amethyst Egg', kind: 'Dragon egg', price: 900, img: 'egg', blurb: 'A mysterious dragon egg. Win 3 Garden levels and it hatches into Sprout, a baby dragon who never grows up.', after: { name: 'Sprout', kind: 'Baby dragon', img: 'dragon' }, hatchLine: 'Meet Sprout, your baby dragon!', fx: ['#c89aff', '#ffe08a', '#ffffff', '#ff8fd0'] },
   { id: 'frost', name: 'Moon Egg', kind: 'Frost egg', price: 1100, img: 'eggmoon', blurb: 'A pearly egg cold to the touch. Win 3 Garden levels and it hatches into Flurry, a baby frost dragon who puffs little snowflakes.', after: { name: 'Flurry', kind: 'Frost dragon', img: 'frost' }, hatchLine: 'Meet Flurry, your baby frost dragon!', fx: ['#bfefff', '#ffffff', '#9ad8ff', '#e8f8ff'] },
