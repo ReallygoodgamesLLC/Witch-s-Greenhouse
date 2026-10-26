@@ -1506,15 +1506,34 @@ function gcPlugin() {
   try { GC.plugin = window.Capacitor.registerPlugin ? window.Capacitor.registerPlugin('GameCenter') : window.Capacitor.Plugins.GameCenter; } catch (e) { GC.plugin = null; }
   return GC.plugin;
 }
-const cleanName = (n) => String(n || '').replace(/[^A-Za-z0-9 _]/g, '').replace(/\s+/g, ' ').trim().slice(0, 16);
+const NAME_MAX = 10;   // the name is packed into the leaderboard score's context number, which fits 10 characters
+const cleanName = (n) => String(n || '').replace(/[^A-Za-z0-9 _]/g, '').replace(/\s+/g, ' ').trim().slice(0, NAME_MAX).trim();
+// Name filter: other players see these names on the leaderboard, so offensive ones are refused.
+// Long roots are blocked anywhere in the name; short ones only as a whole word, so names like Glass, Peacock or Grapevine still work.
+const BAD_ANY = ['fuck', 'fuk', 'fck', 'shit', 'cunt', 'bitch', 'biatch', 'bastard', 'whore', 'slut', 'piss', 'twat', 'wank', 'bollock', 'nigg', 'nigga', 'niga', 'faggot', 'fagot', 'retard', 'tranny', 'porn', 'penis', 'vagina', 'dildo', 'boob', 'hitler', 'molest', 'pedophil', 'paedo', 'rapist', 'wetback', 'beaner', 'kike', 'asshole', 'arsehole', 'motherf', 'jizz', 'blowjob', 'handjob', 'masturb', 'orgasm', 'erection', 'horny', 'nazi', 'kkk', 'killyou', 'suicide'];
+const BAD_WORD = ['ass', 'arse', 'cum', 'fag', 'fags', 'tit', 'tits', 'titty', 'sex', 'sexy', 'dick', 'dicks', 'cock', 'cocks', 'pussy', 'anal', 'anus', 'rape', 'raped', 'homo', 'dyke', 'spic', 'chink', 'gook', 'coon', 'jap', 'pedo', 'nude', 'nudes', 'naked', 'semen', 'crap', 'damn', 'butt', 'poop', 'fap', 'milf', 'thot', 'hoe', 'hoes', 'kys', 'nig'];
+const leet = (t) => t.toLowerCase().replace(/[0@4]/g, (c) => (c === '0' ? 'o' : 'a')).replace(/[1!]/g, 'i').replace(/3/g, 'e').replace(/5/g, 's').replace(/7/g, 't').replace(/8/g, 'b').replace(/9/g, 'g');
+const squeeze = (t) => t.replace(/(.)\1+/g, '$1');
+function nameBlocked(n) {
+  const raw = String(n || ''); const flat = leet(raw.replace(/[ _]/g, ''));
+  if (BAD_ANY.some((w) => flat.includes(w) || (squeeze(w).length >= 4 && squeeze(flat).includes(squeeze(w))))) return true;
+  const words = (raw.match(/[A-Z]?[a-z0-9]+|[A-Z0-9]+(?![a-z])/g) || []).map(leet).concat([flat]);
+  return words.some((w) => BAD_WORD.includes(w) || BAD_WORD.includes(squeeze(w)));
+}
+// Pack a name (up to 10 of A-Z a-z 0-9 space _) into one whole number and back. Game Center keeps that number with each score.
+const NAME_CH = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789 _';
+function nameToCode(n) { const t = cleanName(n); let v = 0n; for (let i = t.length - 1; i >= 0; i--) v = v * 65n + BigInt(NAME_CH.indexOf(t[i]) + 1); return v.toString(); }
+function codeToName(c) { try { let v = BigInt(c || 0), out = ''; while (v > 0n && out.length < NAME_MAX) { const d = Number(v % 65n); if (!d) break; out += NAME_CH[d - 1]; v /= 65n; } return out.trim(); } catch (e) { return ''; } }
 function askName(after, changing) {
   const body = document.createElement('div'); body.className = 'namebox';
-  body.innerHTML = '<label for="nameIn">Your name</label><input id="nameIn" type="text" maxlength="16" autocomplete="nickname" autocapitalize="words" spellcheck="false"><small id="nameHint">3 to 16 letters or numbers.</small>';
+  body.innerHTML = '<label for="nameIn">Your name</label><input id="nameIn" type="text" maxlength="10" autocomplete="nickname" autocapitalize="words" spellcheck="false"><small id="nameHint">3 to 10 letters or numbers.</small>';
   const inp = body.querySelector('input');
-  inp.value = S.username || cleanName(GC.player && (GC.player.alias || GC.player.displayName)) || ('Witch' + (1000 + rand(9000)));
+  const gcName = cleanName(GC.player && (GC.player.alias || GC.player.displayName));
+  inp.value = S.username || (gcName.length >= 3 && !nameBlocked(gcName) ? gcName : '') || ('Witch' + (1000 + rand(9000)));
   const done = () => {
     const n = cleanName(inp.value);
     if (n.length < 3) { $('nameHint').textContent = 'Please use at least 3 letters or numbers.'; $('nameHint').style.color = '#ff9a8a'; sfx.bad(); return; }
+    if (nameBlocked(n)) { $('nameHint').textContent = 'That name isn\u2019t allowed. Please pick another.'; $('nameHint').style.color = '#ff9a8a'; sfx.bad(); return; }
     S.username = n; save(); closeModal(); renderHud(); toast(changing ? 'Name changed to ' + n + '.' : 'Welcome to the greenhouse, ' + n + '!'); if (after) after();
   };
   modal({ title: changing ? 'Change your name' : 'What should we call you?', sub: changing ? '' : 'Pick a name for your witch.', body, buttons: [{ label: 'Save', onClick: done }].concat(changing ? [{ label: 'Cancel', alt: true, onClick: closeModal }] : []) });
@@ -1553,11 +1572,12 @@ function useCloud(cloud) { try { localStorage.setItem(SAVE_KEY, JSON.stringify(c
 async function gcScores() {
   const p = gcPlugin(); if (!p || !GC.player) return;
   const best = { level: Math.max(0, (S.level || 1) - 1), stars: S.starBank || 0 }; S.gcSent = S.gcSent || {};
-  for (const k of ['level', 'stars']) { if (best[k] > 0 && best[k] > (S.gcSent[k] || 0)) { try { await p.submitScore({ leaderboardId: LB[k], score: best[k] }); S.gcSent[k] = best[k]; } catch (e) {} } }
+  for (const k of ['level', 'stars']) { if (best[k] > 0 && best[k] > (S.gcSent[k] || 0)) { try { await p.submitScore({ leaderboardId: LB[k], score: best[k], context: nameToCode(S.username) }); S.gcSent[k] = best[k]; } catch (e) {} } }
 }
 // The leaderboard screen is the game's own: it reads the scores from Game Center and draws them here.
-const LB_SAMPLE = [['Moonpetal', 212, 1840], ['HazelBrew', 187, 1612], ['Thornwick', 160, 1420], ['Willow', 141, 1205], ['SageAndSpell', 122, 990], ['Fernsby', 98, 812], ['Mossy', 77, 640], ['Bramble', 54, 431]];
 const lbView = { board: 'level', who: 'all' };
+// Show the name picked in the game (stored with the score); fall back to the Game Center nickname.
+function lbName(e) { if (e.me && S.username) return S.username; const n = codeToName(e.context); return n.length >= 3 && !nameBlocked(n) ? n : (e.name || 'Player'); }
 async function openLeaderboards() {
   initAudio(); sfx.tap();
   const native = isNativeApp() && gcPlugin();
@@ -1572,18 +1592,13 @@ async function openLeaderboards() {
     body.querySelectorAll('[data-b]').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.b === lbView.board)));
     body.querySelectorAll('[data-w]').forEach((b) => b.classList.toggle('on', b.dataset.w === lbView.who));
     list.innerHTML = '<li class="msg">Loading scores\u2026</li>'; me.textContent = '';
-    if (!native) {   // web preview: example scores so the screen can be seen
-      const rows = LB_SAMPLE.map(([n, l, st]) => [n, lbView.board === 'level' ? l : st]).concat([[S.username || 'You', mineScore(), 1]]).sort((a, b) => b[1] - a[1]);
-      const shown = lbView.who === 'friends' ? rows.filter((r, k) => r[2] || k % 3 === 0) : rows;
-      list.innerHTML = ''; shown.forEach(([n, sc, mine], k) => list.appendChild(row(k + 1, n, sc, !!mine)));
-      me.textContent = 'Example scores. Real scores come from Game Center in the iPhone and iPad app.'; return;
-    }
+    if (!native) { list.innerHTML = '<li class="msg">Leaderboards are in the iPhone and iPad app.</li>'; return; }
     try {
       await gcScores();
       const r = await gcPlugin().loadScores({ leaderboardId: LB[lbView.board], friends: lbView.who === 'friends', count: 50 });
       list.innerHTML = '';
       if (!r.entries || !r.entries.length) list.innerHTML = '<li class="msg">' + (lbView.who === 'friends' ? 'None of your Game Center friends have a score yet.' : 'No scores yet. Yours will be the first!') + '</li>';
-      else r.entries.forEach((e) => list.appendChild(row(e.rank, e.name, e.score, e.me)));
+      else r.entries.forEach((e) => list.appendChild(row(e.rank, lbName(e), e.score, e.me)));
       if (r.mine && !(r.entries || []).some((e) => e.me)) me.textContent = 'You: #' + fmt(r.mine.rank) + ' with ' + fmt(r.mine.score);
       else if (!r.mine) me.textContent = 'Your score appears here after it reaches Game Center.';
     } catch (e) { list.innerHTML = '<li class="msg">Scores couldn\u2019t load. Check your internet connection and try again.</li>'; }
@@ -1638,7 +1653,6 @@ const IS_IOS = (() => { try { return (window.Capacitor && window.Capacitor.getPl
 // Backup when the Haptics plugin isn't in the app: on iOS 18+ flipping a hidden switch gives the system's own light tap.
 let swTap = null, swLast = 0;
 function iosSwitchTap() { const now = performance.now(); if (now - swLast < 60) return; swLast = now; try { if (!swTap) { const l = document.createElement('label'); l.setAttribute('aria-hidden', 'true'); l.style.cssText = 'position:fixed;left:-200px;top:0;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none'; const i = document.createElement('input'); i.type = 'checkbox'; i.tabIndex = -1; i.setAttribute('switch', ''); l.appendChild(i); document.body.appendChild(l); swTap = l; } swTap.click(); } catch (e) {} }
-function hapStatus() { if (!isNativeApp()) return ''; return hapPlugin() ? 'Haptics: ready' : 'Haptics: basic (the app needs a rebuild with the Haptics add-on)'; }
 function taptic(k) {
   const h = hapPlugin(); if (!h) { if (!IS_IOS) return false; (TAPTIC[k] || [[0, 'L']]).forEach(([d]) => setTimeout(iosSwitchTap, d)); return true; } const now = performance.now(); if (now - hapLast < 35 && (k === 'tick' || k === 'land' || k === 'tap')) return true; hapLast = now;
   (TAPTIC[k] || [[0, 'L']]).forEach(([d, t]) => setTimeout(() => { try { const r = t === 'S' ? h.notification({ type: 'SUCCESS' }) : t === 'W' ? h.notification({ type: 'WARNING' }) : h.impact({ style: t === 'H' ? 'HEAVY' : t === 'M' ? 'MEDIUM' : 'LIGHT' }); if (r && r.catch) r.catch(() => {}); } catch (e) {} }, d));
@@ -2796,7 +2810,6 @@ function openGemShop(back) {
   $('sheet').classList.add('gemsheet');
 }
 async function buyGems(p, el) {
-  if (S.testBuy && testTools()) { grantPack(p, el); toast('Test purchase: ' + p.g + ' gems and ' + p.f + ' Fizzing Flasks added. No money was charged.'); return; }
   if (!isNativeApp() || !RC_API_KEY) { toast('Gem purchases aren\u2019t switched on yet. They\u2019ll work once the game is set up in the App Store.'); return; }
   if (IAP.busy) return;
   if (!IAP.ready) await iapInit();
@@ -4499,10 +4512,7 @@ function ghNeed(k) { return k === 0 ? ghStarNeed() : Math.min(260, ghStarNeed() 
 function ghWalk() { const L = ghList(); let have = S.starBank || 0, k = 0; while (k < L.length - 1 && have >= ghNeed(k)) { have -= ghNeed(k); k++; } return { k, have, L }; }
 // which building each greenhouse has (the rest keep the classic gable)
 const GH_SHAPE = { tundra: 'dome', glacier: 'dome', aurora: 'dome', reef: 'dome', lavender: 'victorian', cloud: 'victorian', desert: 'pavilion', canyon: 'pavilion', savanna: 'pavilion', rain: 'treehouse', mush: 'treehouse', swamp: 'treehouse', bamboo: 'pagoda', cherry: 'pagoda', peaks: 'aframe', autumn: 'aframe', moor: 'aframe' };
-// testing: Settings can open every greenhouse at once
-// Testing switches only exist in the web preview; the App Store app never shows them or honours them.
-function testTools() { return !isNativeApp(); }
-function ghUnlockedN() { return S.ghTestAll && testTools() ? ghList().length - 1 : ghWalk().k; }
+function ghUnlockedN() { return ghWalk().k; }
 function ghProgress() { const w = ghWalk(); if (w.k >= w.L.length - 1) return { need: 1, have: 1, pct: 100, name: null, done: true }; const need = ghNeed(w.k); return { need, have: w.have, pct: Math.min(100, Math.floor(100 * w.have / need)), name: w.L[w.k + 1].name }; }
 const ghCur = () => S.ghCur || 'grand';
 function ghCurDef() { return ghList().find((g) => g.id === ghCur()) || ghList()[0]; }
@@ -4803,15 +4813,13 @@ function showSettings() {
   const gcRow = GC_ENABLED && isNativeApp() ? [{ label: GC.player ? 'Game Center: ' + (GC.player.alias || 'Signed in') : 'Sign in to Game Center', alt: !!GC.player, onClick: () => { if (!GC.player) { closeModal(); gcSignIn(true).then((i) => { if (i) toast('Signed in to Game Center. Your progress is saved to iCloud.'); }); } } }] : [];
   modal({
     title: 'Settings',
-    sub: [S.username ? 'Playing as ' + S.username : '', hapStatus()].filter(Boolean).join(' \u00b7 '),
+    sub: S.username ? 'Playing as ' + S.username : '',
     buttons: [
       { label: 'Change Name', alt: true, onClick: () => askName(null, true) },
       ...gcRow,
       { label: S.muted ? 'Sound: Off' : 'Sound: On', onClick: (btn) => { S.muted = !S.muted; if (S.muted && AC) { try { AC.close(); } catch (e) {} AC = null; } else initAudio(); if (S.muted) stopMusic(); else startMusic(0.2); btn.textContent = S.muted ? 'Sound: Off' : 'Sound: On'; save(); } },
       { label: S.noMusic ? 'Music: Off' : 'Music: On', onClick: (btn) => { S.noMusic = !S.noMusic; if (S.noMusic) stopMusic(); else startMusic(0.2); btn.textContent = S.noMusic ? 'Music: Off' : 'Music: On'; save(); } },
       { label: S.noVibe ? 'Vibration: Off' : 'Vibration: On', onClick: (btn) => { S.noVibe = !S.noVibe; save(); btn.textContent = S.noVibe ? 'Vibration: Off' : 'Vibration: On'; if (!S.noVibe) haptic('bomb'); } },
-      ...(testTools() ? [{ label: S.ghTestAll ? 'Testing: All Greenhouses Open' : 'Testing: Open All Greenhouses', alt: !S.ghTestAll, onClick: (btn) => { S.ghTestAll = !S.ghTestAll; if (S.ghTestAll) { S.ghSeenReal = S.ghSeen || 0; S.ghSeen = ghList().length - 1; } else { S.ghSeen = Math.min(S.ghSeenReal || 0, ghUnlockedN()); delete S.ghSeenReal; } save(); btn.textContent = S.ghTestAll ? 'Testing: All Greenhouses Open' : 'Testing: Open All Greenhouses'; btn.classList.toggle('alt', !S.ghTestAll); toast(S.ghTestAll ? 'Every greenhouse is open for testing. Tap the Greenhouses button to visit them.' : 'Greenhouses are back to unlocking with stars.'); } }] : []),
-      ...(testTools() ? [{ label: S.testBuy ? 'Testing: Gem Purchases Are Free' : 'Testing: Free Gem Purchases', alt: !S.testBuy, onClick: (btn) => { S.testBuy = !S.testBuy; save(); btn.textContent = S.testBuy ? 'Testing: Gem Purchases Are Free' : 'Testing: Free Gem Purchases'; btn.classList.toggle('alt', !S.testBuy); toast(S.testBuy ? 'Gem packs are free for testing. No money is charged.' : 'Gem packs are back to needing the App Store.'); } }] : []),
       { label: 'How to Play', alt: true, onClick: () => showHelp() },
       { label: 'Reset Progress', alt: true, onClick: (btn) => {
         if (btn.dataset.armed) { try { localStorage.removeItem(SAVE_KEY); } catch (e) {} S = freshState(); closeModal(); renderHud(); exitToMap(null); renderMerge(); toast('Progress reset. Fresh garden!'); return; }
@@ -4822,9 +4830,11 @@ function showSettings() {
   });
 }
 
-window.__wg = { swap: (a, b) => doSwap(a, b), G, lose: () => loseLevel(), start: (n, p) => enterLevel(n, p), gemShop: () => openGemShop(), makePotion, cellCenter, findMove: () => findMove(), quest: (e, n) => questEvent(e, n), openQuests: () => openQuests(), get COLS() { return COLS; }, planSpecials, win: () => winLevel(), levelDef: (n) => levelDef(n), get S() { return S; }, renderHome: (o) => renderHome(o), openStore: () => openStore(), save: () => save() };
 function start(data) {
   load(data && data.merge ? data : null);
+  if (S.username) { const n = cleanName(S.username); S.username = n.length >= 3 && !nameBlocked(n) ? n : ''; }   // names are now 10 characters at most and filtered
+  if (S.ghTestAll) S.ghSeen = Math.min(S.ghSeenReal || 0, ghUnlockedN());   // clear old testing switches
+  delete S.ghTestAll; delete S.ghSeenReal; delete S.testBuy;
   tickEnergy(); renderHud();
   if (isNativeApp()) setTimeout(() => gcSignIn(false), 600);
   if (isNativeApp()) setTimeout(iapInit, 1500);
