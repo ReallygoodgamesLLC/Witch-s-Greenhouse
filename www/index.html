@@ -76,7 +76,7 @@ img{-webkit-user-drag:none;user-select:none}
 .tile.sel img{transform:scale(1.1);filter:brightness(1.25) drop-shadow(0 0 6px var(--gold-hi))}
 .tile.sel::after{content:"";position:absolute;inset:0;border-radius:10px;box-shadow:0 0 0 3px var(--gold-hi), 0 0 14px 4px rgba(255,214,90,.8);pointer-events:none}
 .tile.hint img{animation:wiggle .9s ease-in-out infinite}
-.tile.pop img{animation:pop .3s ease-in forwards}
+.tile.pop img{animation:pop .2s ease-in forwards}
 .tile.morph img{animation:morph .45s ease-out}
 .tile.sparkle::before{content:"";position:absolute;inset:-1px;border-radius:11px;background:conic-gradient(from 0deg,#fff6 0 10%,transparent 10% 25%,#ffe08acc 25% 35%,transparent 35% 50%,#fff6 50% 60%,transparent 60% 75%,#ffe08acc 75% 85%,transparent 85%);animation:spin 2.2s linear infinite;z-index:-1}
 .tile.sparkle img{filter:brightness(1.15) drop-shadow(0 0 5px #ffe08a);animation:glow 1.2s ease-in-out infinite alternate}
@@ -427,10 +427,12 @@ img{-webkit-user-drag:none;user-select:none}
 .ld.now{border-color:#ffe08a;background:rgba(255,224,138,.16);box-shadow:0 0 14px rgba(255,224,138,.5);animation:pulse 1.6s infinite}
 .ld.big{grid-column:span 1;background:linear-gradient(160deg,rgba(192,112,255,.35),rgba(255,224,138,.18));border-color:#c39bff}
 .ld.big img{width:48px;height:48px}
-.x2chip{position:absolute;left:50%;transform:translateX(-50%);top:calc(64px + env(safe-area-inset-top,0px));z-index:5;display:flex;align-items:center;gap:8px;padding:4px 14px 4px 5px;border-radius:999px;background:linear-gradient(180deg,#8a3ae0,#4a1488);border:3px solid var(--gold-hi);box-shadow:0 4px 12px rgba(0,0,0,.45),0 0 14px rgba(200,120,255,.5);font-family:var(--display);color:#fff;font-size:17px;white-space:nowrap;pointer-events:none}
+/* Double Magic Hour: a small round badge under the Settings gear, with the time left underneath; tap it to see what it does */
+.x2chip{position:absolute;right:-1px;top:calc(100% + 6px);z-index:5;display:flex;flex-direction:column;align-items:center;gap:2px;background:none;border:0;padding:0;margin:0;cursor:pointer;color:#fff}
 .x2chip[hidden]{display:none}
-.x2chip i{font-style:normal;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 40% 35%,#fff2b0,#f0a500);color:#5a2a00;font-size:15px}
-.x2chip small{font-weight:900;font-size:13px;color:var(--gold-hi);font-variant-numeric:tabular-nums}
+.x2chip i{font-style:normal;width:38px;height:38px;box-sizing:border-box;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 40% 35%,#c8a0ff,#6a2ad0);border:3px solid var(--gold-hi);font:400 15px var(--display);box-shadow:0 2px 8px rgba(0,0,0,.45),0 0 10px rgba(200,140,255,.55)}
+.x2chip small{font:900 10.5px var(--body);background:rgba(29,16,39,.85);border-radius:999px;padding:1px 6px;font-variant-numeric:tabular-nums}
+#app.in-level #x2Chip,body.store-open #x2Chip{display:none}
 .hbplay .x2rib{display:none;position:absolute;left:50%;top:-18px;transform:translateX(-50%) rotate(-4deg);white-space:nowrap;font-style:normal;font-family:var(--display);font-size:16px;color:#fff;padding:2px 12px;border-radius:999px;background:linear-gradient(180deg,#c070ff,#7a2ad0);border:2px solid var(--gold-hi);box-shadow:0 3px 0 #4a1480,0 0 12px rgba(200,120,255,.8);animation:x2rib 1.4s ease-in-out infinite;pointer-events:none}
 .hbplay.x2 .x2rib{display:block}
 .hbplay.x2{animation:x2halo 1.4s ease-in-out infinite}
@@ -463,9 +465,16 @@ img{-webkit-user-drag:none;user-select:none}
 .wares.plantwares .ware.placed{border-color:#5f9e4f}
 .wares.plantwares .ware.placed .price{color:#8ee07a;font-size:13px}
 .wares.plantwares .ware.ready .price{color:#bfe9ff;font-size:13px}
-.putaway{position:fixed;z-index:8;width:52px;height:52px;padding:0;border:0;background:none;cursor:pointer;transform:translate(-30%,-60%);filter:drop-shadow(0 4px 4px rgba(0,0,0,.45));animation:popin .35s cubic-bezier(.3,1.6,.5,1)}
-.putaway svg{width:100%;height:100%;display:block}
-.putaway:focus-visible{outline:3px solid #fff;outline-offset:2px;border-radius:50%}
+/* item bar: tapping a plant or piece of furniture shows its name with Put Away and Done at the bottom, away from where you drag */
+.itembar{position:absolute;z-index:8;bottom:calc(14px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:10px;padding:6px 8px 6px 6px;border-radius:18px;border:3px solid var(--gold);background:var(--wood);box-shadow:0 6px 18px rgba(0,0,0,.5);color:var(--cream);white-space:nowrap;animation:popin .3s cubic-bezier(.3,1.6,.5,1)}
+.itembar img{width:34px;height:42px;object-fit:contain}
+.itembar b{font:400 16px var(--display);max-width:170px;overflow:hidden;text-overflow:ellipsis}
+.itembar button{min-height:38px;border-radius:999px;font:400 15px var(--display);padding:0 14px;cursor:pointer;display:flex;align-items:center;gap:5px}
+.itembar .ib-put{border:2px solid var(--gold-2);background:var(--wood-2);color:var(--gold)}
+.itembar .ib-put .cupic{width:22px;height:22px}
+.itembar .ib-done{border:2px solid var(--gold);background:var(--green);color:var(--cream);box-shadow:0 3px 0 var(--green-deep)}
+@media (max-height:520px){.itembar{gap:6px;padding:4px 6px 4px 4px;border-radius:16px}.itembar img{width:26px;height:32px}.itembar b{font-size:14px;max-width:110px}.itembar button{min-height:34px;font-size:14px;padding:0 10px}.itembar .ib-put .cupic{width:18px;height:18px}}
+.itembar button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .placebar{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:7;display:flex;align-items:center;gap:12px;padding:8px 10px 8px 16px;border-radius:18px;border:3px solid var(--gold);background:rgba(20,8,30,.9);color:var(--cream);font-weight:900;font-size:15px;box-shadow:0 6px 18px rgba(0,0,0,.5);max-width:calc(100% - 32px)}
 .placebar button{min-height:40px;border-radius:999px;border:2px solid var(--gold-deep);background:var(--wood-2);color:var(--cream);font-family:var(--display);font-size:15px;padding:0 14px;cursor:pointer}
 .sheet.wide > .quests{grid-column:1 / -1;grid-row:auto}.sheet.wide:has(> .quests) > .btns{grid-column:1 / -1}
@@ -641,6 +650,8 @@ button.gw-card:focus-visible{outline:4px solid #fff;outline-offset:3px}
 .title-art img{width:100%;height:100%;display:block;object-fit:cover}
 .title-art .play{position:absolute;left:24.9%;top:77.9%;width:49.9%;height:11.2%;border:0;border-radius:999px;background:transparent;cursor:pointer;animation:playpulse 1.6s ease-in-out infinite}
 #modal{background:rgba(12,6,18,.72);backdrop-filter:blur(3px)}
+.sheet.wide:has(> .sheetx) > .btns{margin-top:30px}
+.sheetx{position:absolute!important;top:10px;right:10px;z-index:2;margin:0!important;grid-column:auto!important;grid-row:auto!important}
 .sheet{position:relative;width:min(380px,100%);max-height:100%;overflow:auto;box-sizing:border-box;border:3px solid var(--gold);border-radius:24px;background:var(--wood);box-shadow:inset 0 0 0 2px #6b4421, 0 0 40px rgba(255,214,90,.25);padding:20px 18px;display:flex;flex-direction:column;gap:14px;align-items:center;text-align:center;animation:sheetIn .45s cubic-bezier(.2,1.4,.4,1)}
 .sheet h2{margin:0;font-family:var(--display);font-weight:400;font-size:34px;line-height:1.05;color:var(--gold-hi);text-shadow:0 3px 0 #3a1f0e, 0 0 16px rgba(246,210,122,.4);text-wrap:balance}
 .sheet .sub{margin:0;font-weight:800;color:var(--muted);font-size:15px;text-wrap:balance}
@@ -1127,9 +1138,6 @@ body.store-open #app.home-mode .hud{visibility:hidden}
 .hbplay > span{color:#fff4dc;text-shadow:0 3px 0 #3a0a6a}
 .hbplay > small{color:#fff4dc}
 .hbplay .x2rib{background:linear-gradient(#ffe9a0,#f0b83a);color:#5a2a00;border-color:#fff4dc;box-shadow:0 3px 0 #8a5a0a,0 0 12px rgba(255,210,90,.9)}
-.x2chip{background:#fff4dc;border:3px dashed #a8742e;outline:3px solid #fff4dc;color:#5a2a10;box-shadow:0 4px 12px rgba(0,0,0,.35),0 0 14px rgba(200,140,255,.6)}
-.x2chip i{background:linear-gradient(#a070ff,#6a2ad0);color:#fff}
-.x2chip small{color:#7a3ad0}
 /* top bar: parchment pills with stitched edges, a glowing gold star */
 #app .hud .pill{border:3px dashed #a8742e;outline:3px solid #fff4dc;border-radius:999px;background:#fff4dc;color:#5a2a10;text-shadow:none;box-shadow:0 4px 10px rgba(0,0,0,.35);padding:0 10px 0 6px}
 #app .hud .star{filter:drop-shadow(0 0 6px rgba(255,220,120,.8))}
@@ -1138,11 +1146,14 @@ body.store-open #app.home-mode .hud{visibility:hidden}
 /* the + buttons: a purple circle with a plus drawn exactly in the middle */
 #app .hud .plus{position:relative;color:transparent!important;font-size:0!important;background:#7a3ad0!important;border:2px solid #fff4dc!important;box-shadow:none!important;border-radius:50%;padding:0!important}
 #app .hud .star .plus{position:absolute}
-.x2chip{top:calc(98px + env(safe-area-inset-top,0px))}
 #app .hud .plus::before,#app .hud .plus::after{content:"";position:absolute;left:50%;top:50%;width:56%;height:2.5px;margin:0;transform:translate(-50%,-50%);background:#fff;border-radius:2px}
 #app .hud .plus::after{transform:translate(-50%,-50%) rotate(90deg)}
 /* levels: no stars or energy in the top bar, just coins */
 #app.in-level #starBadge,#app.in-level #energyPill{display:none}
+/* in a level: gems on top, coins underneath, so they stay off the board */
+#app.in-level .hud{display:grid!important;grid-template-columns:auto auto;justify-content:end!important;align-items:center;row-gap:6px;column-gap:8px}
+#app.in-level #gemPill{grid-column:1;grid-row:1;justify-self:end}#app.in-level #gearBtn{grid-column:2;grid-row:1}
+#app.in-level #coinPill{grid-column:1 / -1;grid-row:2;justify-self:end}
 #app[class*="lv-"]:has(#levelView:not([hidden])) .goals,#app[class*="lv-"]:has(#levelView:not([hidden])) .movesbox{background:#fff4dc;border:3px dashed #a8742e;outline:3px solid #fff4dc;box-shadow:0 5px 12px rgba(0,0,0,.35);border-radius:14px}
 #app[class*="lv-"]:has(#levelView:not([hidden])) .goal b{color:#5a2a10;text-shadow:none}
 #app[class*="lv-"]:has(#levelView:not([hidden])) .hud .pill{border:3px dashed #a8742e;outline:3px solid #fff4dc;background:#fff4dc;color:#5a2a10;text-shadow:none;box-shadow:0 4px 10px rgba(0,0,0,.35)}
@@ -1180,6 +1191,7 @@ body.store-open #app.home-mode .hud{visibility:hidden}
     <button class="pill coin" id="coinPill" type="button" aria-label="Coins. Spend them on the greenhouse"><img src="img/h_coin_c.png" alt="" width="28" height="27"><span id="hudCoins">0</span><span class="plus" aria-hidden="true">+</span></button>
     <button class="pill gem" id="gemPill" type="button" aria-label="Gems. Tap to get more"><img src="img/gem.svg" alt="" width="24" height="24"><span id="hudGems">0</span><span class="plus" aria-hidden="true">+</span></button>
     <button class="iconbtn" id="gearBtn" type="button" aria-label="Settings"><img src="img/h_gear.png" alt=""></button>
+    <button class="x2chip" id="x2Chip" type="button" hidden aria-label="Double Magic Hour is on. Tap to learn more"><i>×2</i><small id="x2Left">30:00</small></button>
   </header>
 
   <main id="home" class="screen home" hidden>
@@ -1199,7 +1211,6 @@ body.store-open #app.home-mode .hud{visibility:hidden}
       <button type="button" class="hbtn ghworld" id="homeWorld" aria-label="Greenhouses of the World"><svg viewBox="0 0 46 40" aria-hidden="true"><path d="M4 18 L23 4 L42 18Z" fill="#dff8ff" fill-opacity=".85" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><rect x="7" y="18" width="32" height="18" fill="#dff8ff" fill-opacity=".7" stroke="#fff" stroke-width="2"/><path d="M18 18 V36 M28 18 V36 M23 4 V18" stroke="#fff" stroke-width="2"/><circle cx="12" cy="31" r="4" fill="#5ac05a"/><circle cx="34" cy="31" r="4" fill="#ff8ac0"/></svg><span class="cap">Greenhouses</span></button>
     </div>
     <button type="button" class="hbplay" id="homePlay"><span>Play</span><small>Level 1</small><i class="x2rib" aria-hidden="true">×2 Rewards!</i></button>
-    <div class="x2chip" id="x2Chip" hidden role="status"><i>×2</i><span>Double Magic Hour</span><small id="x2Left">30:00</small></div>
     <div class="storesheet" id="storeSheet" hidden>
       <div class="shtop"><div class="sh-head"><h3>Store</h3><span class="shcoins"><img src="img/h_coin_c.png" alt=""><b id="storeCoins">0</b><span class="sr">coins</span></span><button type="button" class="iconx" id="storeClose" aria-label="Close the store">✕</button></div>
       <div class="shtabs" role="tablist" aria-label="Store sections"><button type="button" role="tab" id="tabRestore" aria-selected="true"><i aria-hidden="true">🔨</i>Restore</button><button type="button" role="tab" id="tabDecor" aria-selected="false"><i aria-hidden="true">🌿</i>Plants</button><button type="button" role="tab" id="tabFurn" aria-selected="false"><i aria-hidden="true">🛋️</i>Decor</button><button type="button" role="tab" id="tabPets" aria-selected="false"><i aria-hidden="true">🐾</i>Adopt</button></div></div>
@@ -1217,7 +1228,7 @@ body.store-open #app.home-mode .hud{visibility:hidden}
       <div class="sbuy" id="storeBuy" hidden><button type="button" class="sbuy-go" id="storeBuyBtn"></button><button type="button" class="sbuy-x" id="storeBuyCancel">Cancel</button></div>
     </div>
     <div class="pvlabel" id="pvLabel" hidden></div>
-    <button type="button" class="putaway" id="putAway" hidden aria-label="Put it away"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><radialGradient id="paR" cx=".4" cy=".3" r=".8"><stop offset="0" stop-color="#fff8e8"/><stop offset="1" stop-color="#e8cf9e"/></radialGradient></defs><circle cx="50" cy="50" r="46" fill="url(#paR)" stroke="#8a5a2a" stroke-width="5"/><rect x="27" y="24" width="46" height="52" rx="5" fill="#9a6232" stroke="#4a2a10" stroke-width="3"/><rect x="31" y="29" width="17" height="38" rx="2" fill="#b8783e" stroke="#4a2a10" stroke-width="2"/><rect x="52" y="29" width="17" height="38" rx="2" fill="#b8783e" stroke="#4a2a10" stroke-width="2"/><circle cx="45" cy="48" r="2.4" fill="#ffd23f" stroke="#6a4a00"/><circle cx="55" cy="48" r="2.4" fill="#ffd23f" stroke="#6a4a00"/><rect x="25" y="20" width="50" height="6" rx="2" fill="#7a4a1e" stroke="#4a2a10" stroke-width="2"/><path d="M31 76 v5 M69 76 v5" stroke="#4a2a10" stroke-width="4" stroke-linecap="round"/></svg></button>
+    <div class="itembar" id="itemTray" hidden><img alt="" id="itemTrayImg"><b id="itemTrayName"></b><button type="button" class="ib-put" id="putAway"><svg viewBox="0 0 100 100" aria-hidden="true" class="cupic"><defs><radialGradient id="paR" cx=".4" cy=".3" r=".8"><stop offset="0" stop-color="#fff8e8"/><stop offset="1" stop-color="#e8cf9e"/></radialGradient></defs><circle cx="50" cy="50" r="46" fill="url(#paR)" stroke="#8a5a2a" stroke-width="5"/><rect x="27" y="24" width="46" height="52" rx="5" fill="#9a6232" stroke="#4a2a10" stroke-width="3"/><rect x="31" y="29" width="17" height="38" rx="2" fill="#b8783e" stroke="#4a2a10" stroke-width="2"/><rect x="52" y="29" width="17" height="38" rx="2" fill="#b8783e" stroke="#4a2a10" stroke-width="2"/><circle cx="45" cy="48" r="2.4" fill="#ffd23f" stroke="#6a4a00"/><circle cx="55" cy="48" r="2.4" fill="#ffd23f" stroke="#6a4a00"/><rect x="25" y="20" width="50" height="6" rx="2" fill="#7a4a1e" stroke="#4a2a10" stroke-width="2"/><path d="M31 76 v5 M69 76 v5" stroke="#4a2a10" stroke-width="4" stroke-linecap="round"/></svg><span>Put Away</span></button><button type="button" class="ib-done" id="itemDone">Done</button></div>
     <div class="placebar" id="placeBar" hidden><span id="placeText">Tap a glowing spot to place your plant</span><button type="button" id="placeCancel">Cancel</button></div>
     <div class="picker" id="picker" hidden></div>
   </main>
@@ -1394,7 +1405,7 @@ const BOOSTERS = {
   potion: { img: 'bb_potion', name: 'Magic Potion', desc: 'Tap a flower to blast its whole row and column.', price: 4 },
   glove: { img: 'bb_glove', name: 'Garden Glove', desc: 'Shuffles every flower on the board.', price: 2 },
   pre_bomb: { src: POTION_S_SRC, name: 'Fizzing Flask', desc: 'Start a level with a small Fizzing Flask potion on the board.', price: 3 },
-  pre_line: { src: LINE_SRC, name: 'Sparkle Bloom', desc: 'Start a level with a Sparkle Bloom on the board.', price: 2 },
+  pre_line: { src: POTION_M_SRC, name: 'Boom Brew', desc: 'Start a level with an orange Boom Brew potion on the board.', price: 3 },
   pre_moth: { src: MOTH_SRC, name: 'Lucky Moth', desc: 'Start a level with a Lucky Moth on the board.', price: 2 }
 };
 const IN_LEVEL = ['can', 'fire', 'potion', 'glove'];
@@ -1813,7 +1824,7 @@ function openStars() {
   const body = document.createElement('div'); body.className = 'starpop';
   body.innerHTML = '<div class="sp-big"><img alt="" src="' + STAR_SRC + '"><b></b></div><p class="sp-t"></p><div class="gp-bar"><i></i></div><p class="sp-s">Buy repairs, furniture, plants and pets in the Store. Every purchase shows how many stars it gives.</p>';
   body.querySelector('b').textContent = fmt(g.have); body.querySelector('.sp-t').textContent = g.done ? 'Every greenhouse is unlocked!' : (g.need - g.have) + ' more stars to unlock ' + nxt; body.querySelector('i').style.width = g.pct + '%';
-  modal({ title: 'Your Stars', body, buttons: [{ label: 'Open the Store', onClick: () => { closeModal(); openStore(); } }, { label: 'Greenhouses', alt: true, onClick: () => { closeModal(); openWorld(); } }] });
+  modal({ title: 'Your Stars', body, close: true, buttons: [{ label: 'Open the Store', onClick: () => { closeModal(); openStore(); } }, { label: 'Greenhouses', alt: true, onClick: () => { closeModal(); openWorld(); } }] });
 }
 function gainStars(n, fromRect) {
   const badge = $('starBadge');
@@ -1860,6 +1871,7 @@ function modal(o) {
     bs.appendChild(btn);
   });
   sh.appendChild(bs);
+  if (o.close) { const x = document.createElement('button'); x.type = 'button'; x.className = 'iconx sheetx'; x.setAttribute('aria-label', 'Close'); x.textContent = '\u2715'; x.addEventListener('click', () => { initAudio(); sfx.tap(); closeModal(); }); sh.appendChild(x); }
   $('modal').hidden = false;
   const first = bs.querySelector('button:not([disabled])'); if (first) first.focus({ preventScroll: true });
 }
@@ -2037,7 +2049,7 @@ function startLevel(n, pre) {
   (pre || []).forEach((k) => {
     const cands = []; G.tiles.forEach((t, i) => { if (isColor(t) && !t.special && rowOf(i) >= 2 && !webbed(i)) cands.push(i); });
     if (!cands.length) return; const i = cands[rand(cands.length)];
-    if (k === 'pre_bomb' || k === 'streak_s') makePotion(G.tiles[i], 's'); else if (k === 'streak_m') makePotion(G.tiles[i], 'm'); else if (k === 'streak_l') { G.tiles[i].special = 'rainbow'; G.tiles[i].type = 'rainbow'; } else G.tiles[i].special = k === 'pre_moth' ? 'moth' : (Math.random() < 0.5 ? 'lineH' : 'lineV'); placed.push(i);
+    if (k === 'pre_bomb' || k === 'streak_s') makePotion(G.tiles[i], 's'); else if (k === 'streak_m' || k === 'pre_line') makePotion(G.tiles[i], 'm'); else if (k === 'streak_l') { G.tiles[i].special = 'rainbow'; G.tiles[i].type = 'rainbow'; } else G.tiles[i].special = k === 'pre_moth' ? 'moth' : (Math.random() < 0.5 ? 'lineH' : 'lineV'); placed.push(i);
   });
   G.els.forEach((el) => el.remove()); G.els.clear();
   G.vineEls.forEach((el) => el.remove()); G.vineEls.clear();
@@ -2125,7 +2137,7 @@ function tileEl(t) {
 // Rolling-wave fall: tiles drop with real gravity, the lowest tile in a column goes first and the ones above follow,
 // columns start one after another from the middle of the gap outward, longer drops land harder with a small bounce,
 // and brand-new flowers wobble as they settle. Returns how long the fall takes (ms).
-const FALL_G = 62, FALL_REST = 0.22, FALL_COL = 0.05, FALL_STEP = 0.035;
+const FALL_G = 62, FALL_REST = 0.22, FALL_COL = 0.05, FALL_STEP = 0.035;   // the original fall speed; chains still match the moment flowers land
 function renderTiles(animate, fall) {
   const jobs = [];
   G.tiles.forEach((t, i) => {
@@ -2146,7 +2158,7 @@ function renderTiles(animate, fall) {
   const cols = [...new Set(jobs.map((j) => j.col))]; const mid = cols.reduce((a, c) => a + c, 0) / cols.length;
   const rank = new Map(cols.sort((a, b) => Math.abs(a - mid) - Math.abs(b - mid) || a - b).map((c, k) => [c, Math.min(k, 6)]));
   const byCol = new Map(); jobs.forEach((j) => { if (!byCol.has(j.col)) byCol.set(j.col, []); byCol.get(j.col).push(j); });
-  const cell = G.cell, g = cell * FALL_G; let end = 0, firstLand = Infinity;
+  const cell = G.cell, g = cell * FALL_G; let end = 0, endLand = 0, firstLand = Infinity;
   byCol.forEach((list) => {
     list.sort((a, b) => b.row - a.row); // lowest tile first
     list.forEach((j, k) => {
@@ -2168,11 +2180,11 @@ function renderTiles(animate, fall) {
       const landAt = (delay + T) * 1000, power = Math.min(1, vLand / (cell * 22)); firstLand = Math.min(firstLand, landAt);
       clearTimeout(el._land); el._land = setTimeout(() => { const im = el.firstChild; if (!im || !im.animate) return; const a = 0.06 + 0.16 * power;
         im.animate([{ transform: 'scale(1,1)', transformOrigin: '50% 100%' }, { transform: `scale(${1 + a * 0.8},${1 - a})`, transformOrigin: '50% 100%', offset: 0.28 }, { transform: `scale(${1 - a * 0.3},${1 + a * 0.35})`, transformOrigin: '50% 100%', offset: 0.62 }, { transform: 'scale(1,1)', transformOrigin: '50% 100%' }], { duration: 170 + 120 * power, easing: 'ease-out' }); }, landAt);
-      end = Math.max(end, (delay + total) * 1000);
+      end = Math.max(end, (delay + total) * 1000); endLand = Math.max(endLand, (delay + T) * 1000);
     });
   });
   if (firstLand < Infinity) { setTimeout(() => haptic('land'), firstLand); if (end - firstLand > 200) setTimeout(() => haptic('land'), end - 120); }
-  return end;
+  return endLand;   // play goes on the moment everything lands; the bounce and settle wiggle finish on their own
 }
 function renderWebs() {
   G.webs.forEach((l, i) => {
@@ -2379,8 +2391,8 @@ async function blast(set, combo, creates) {
   questEvent('match'); if (nPop) questEvent('clear', nPop); if (creates.length) questEvent('special_make', creates.length); if (combo === 3) questEvent('cascade3');
   if (combo >= 3 || nPop >= 8) shake(combo >= 4 || nPop >= 14 ? 2 : 1);
   renderMoves();
-  await wait(290 + lastPop);
-  [...G.els.entries()].forEach(([id, el]) => { if (el.classList.contains('pop') || popEls.includes(el)) { el.remove(); G.els.delete(id); } });
+  await wait(110 + lastPop);   // flowers start falling while the pops are still fading, like Fishdom
+  [...G.els.entries()].forEach(([id, el]) => { if (el.classList.contains('pop') || popEls.includes(el)) { G.els.delete(id); setTimeout(() => el.remove(), 160); } });
   G.els.forEach((el) => el.classList.remove('zapped'));   // flowers the lightning touched but didn't clear stop flickering
 }
 function applySpecials(creates) {
@@ -2436,8 +2448,8 @@ function collectPots() {
   return n;
 }
 async function dropAndCollect() {
-  gravity(); { const ft = renderTiles(true, true); await wait(Math.max(400, ft + 40)); }
-  for (let k = 0; k < 6 && collectPots(); k++) { await wait(320); gravity(); const ft = renderTiles(true, true); await wait(Math.max(400, ft + 40)); }
+  gravity(); { const ft = renderTiles(true, true); await wait(Math.max(150, ft + 10)); }
+  for (let k = 0; k < 6 && collectPots(); k++) { await wait(280); gravity(); const ft = renderTiles(true, true); await wait(Math.max(150, ft + 10)); }
 }
 async function settle(combo, m, focus) {
   m = m || findMatches(); focus = focus || new Set();
@@ -2509,7 +2521,7 @@ async function doSwap(a, b) {
   const ta = G.tiles[a], tb = G.tiles[b]; if ((!ta && !G.vines.has(a)) || (!tb && !G.vines.has(b)) || !G.mask[a] || !G.mask[b]) return;
   if (webbed(a) || webbed(b)) { setSel(null); sfx.fBad(); haptic('bad'); [a, b].filter(webbed).forEach((i) => { const e = G.webEls.get(i) || G.vineEls.get(i); if (e) e.animate([{ transform: 'translateX(0)' }, { transform: 'translateX(-4px)' }, { transform: 'translateX(4px)' }, { transform: 'translateX(0)' }], { duration: 240 }); }); return; }
   G.busy = true; clearHint(); setSel(null);
-  swapModel(a, b); renderTiles(true); sfx.fSwap(); haptic('swap'); await wait(200);
+  swapModel(a, b); renderTiles(true); sfx.fSwap(); haptic('swap'); await wait(140);
   const ka = kindOf(ta), kb = kindOf(tb);
   if (ka && kb) { useMove(); await comboSwap(b, a); }
   else if (ka === 'R' || kb === 'R') { useMove(); const rIdx = ka === 'R' ? b : a; const other = ka === 'R' ? tb : ta; await rainbowColor(rIdx, isColor(other) ? other.type : mostCommonType()); }
@@ -4397,10 +4409,16 @@ function findSpot(id, preferLeft) {
 // The little cupboard button sits at the bottom right of the chosen item and follows it.
 let putRaf = 0;
 function selectDecor(id) {
-  selDecor = id; const b = $('putAway'); b.hidden = !id; cancelAnimationFrame(putRaf);
+  selDecor = id; const bar = $('itemTray'); bar.hidden = !id; cancelAnimationFrame(putRaf);
   if (!id) return;
-  const d = ALL_DECOR().find((x) => x.id === id); b.setAttribute('aria-label', 'Put the ' + (d ? d.name : 'item') + ' away');
-  const follow = () => { if (selDecor !== id || $('home').hidden) { b.hidden = true; return; } const r = Home3D.decorScreen(id); if (!r) { b.hidden = true; return; } b.style.left = r.box[1].x + 'px'; b.style.top = r.box[1].y + 'px'; putRaf = requestAnimationFrame(follow); };
+  const d = ALL_DECOR().find((x) => x.id === id); $('itemTrayName').textContent = d ? d.name : ''; $('itemTrayImg').src = 'img/decor/p_' + id + '.png';
+  $('putAway').setAttribute('aria-label', 'Put the ' + (d ? d.name : 'item') + ' away');
+  // sit in the gap between the round buttons and Play; if it doesn't fit there, sit just above them
+  const lb = document.querySelector('.hbleft'), pb = $('homePlay'), home = $('home').getBoundingClientRect();
+  bar.style.bottom = ''; bar.style.top = ''; bar.style.left = '50%';
+  requestAnimationFrame(() => { if (!lb || !pb) return; const L = lb.getBoundingClientRect().right, Rr = pb.getBoundingClientRect().left, w = bar.offsetWidth;
+    if (Rr - L >= w + 16) bar.style.left = ((L + Rr) / 2 - home.left) + 'px'; else { const hb = document.querySelector('.hud').getBoundingClientRect(); bar.style.left = '50%'; bar.style.bottom = 'auto'; bar.style.top = (hb.bottom - home.top + 10) + 'px'; } });
+  const follow = () => { if (selDecor !== id || $('home').hidden) { bar.hidden = true; return; } putRaf = requestAnimationFrame(follow); };
   follow();
 }
 function putAwayDecor() {
@@ -4519,7 +4537,7 @@ function openStore() { initAudio(); sfx.tap(); if (placing) stopPlacing(); selec
 (() => { let st = null;
   document.addEventListener('pointerdown', (e) => { st = $('storeSheet').hidden ? null : { x: e.clientX, y: e.clientY, t: e.target }; }, true);
   document.addEventListener('pointerup', (e) => { const s0 = st; st = null; if (!s0 || $('storeSheet').hidden || !$('modal').hidden) return; if (Math.hypot(e.clientX - s0.x, e.clientY - s0.y) > 10) return;
-    const t = s0.t; if (!(t instanceof Element) || t.closest('#storeSheet, #storeBtn, #modal, #pvLabel, .toast, #placeBar, #putAway')) return; sfx.tap(); closeStore(); }, true);
+    const t = s0.t; if (!(t instanceof Element) || t.closest('#storeSheet, #storeBtn, #modal, #pvLabel, .toast, #placeBar, #itemTray')) return; sfx.tap(); closeStore(); }, true);
 })();
 function closeStore() { $('storeSheet').hidden = true; document.body.classList.remove('store-open'); clearPreview(); }
 function goPlay() { initAudio(); sfx.tap(); if (G.inLevel) switchTab('garden'); else openPreview(S.level); }
@@ -4679,6 +4697,7 @@ function bindHome() {
   $('tabFurn').addEventListener('click', () => { sfx.tap(); setStoreTab('furn'); });
   $('tabPets').addEventListener('click', () => { sfx.tap(); setStoreTab('pets'); });
   $('putAway').addEventListener('click', putAwayDecor);
+  $('itemDone').addEventListener('click', () => { sfx.tap(); selectDecor(null); });
   $('homeWorld').addEventListener('click', openWorld);
   $('gwClose').addEventListener('click', closeWorld);
   $('gwPrev').addEventListener('click', () => gwGo(-1));
@@ -4761,6 +4780,7 @@ function start(data) {
   $('tabGarden').addEventListener('click', () => { initAudio(); sfx.tap(); switchTab('garden'); });
   $('tabCauldron').addEventListener('click', () => { initAudio(); sfx.tap(); switchTab('cauldron'); });
   $('gearBtn').addEventListener('click', () => { initAudio(); showSettings(); });
+  $('x2Chip').addEventListener('click', () => { initAudio(); sfx.tap(); openX2Pop(); });
   $('gemPill').addEventListener('click', () => { initAudio(); sfx.tap(); openGemShop(); });
   $('coinPill').addEventListener('click', () => { initAudio(); sfx.tap(); if ($('home').hidden) switchTab('home'); setTimeout(openStore, 150); });
   $('starBadge').addEventListener('click', () => { initAudio(); sfx.tap(); openStars(); });
