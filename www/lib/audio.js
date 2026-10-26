@@ -6,7 +6,7 @@
   const A = window.GHAudio = {
     sfxVol: 0.9, musicVol: 0.45,
     ctx() {
-      if (AC) { if (AC.state === 'suspended') AC.resume(); return AC; }
+      if (AC) { if (AC.state !== 'running' && AC.state !== 'closed') { try { AC.resume(); } catch (e) {} } return AC; }   // iPhone leaves it 'suspended' or 'interrupted' after the app was in the background
       try { AC = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { return null; }
       OUT = AC.createGain(); OUT.gain.value = 1; OUT.connect(AC.destination);
       SFX = AC.createGain(); SFX.gain.value = A.sfxVol; SFX.connect(OUT);
@@ -182,6 +182,12 @@
   ];
   let cur = null, timer = 0, nextT = 0, step = 0;
   A.playing = () => cur && cur.id;
+  // After the app comes back from the background, iOS sometimes won't restart the old audio engine.
+  // revive() throws it away, builds a fresh one and picks the same music back up.
+  A.revive = function () {
+    if (!AC || AC.state === 'running') return false;
+    const was = cur && cur.id; A.stop(); try { AC.close(); } catch (e) {} AC = null; A.ctx(); if (was) A.play(was); return true;
+  };
   A.play = function (id) {
     if (!A.ctx()) return;
     A.stop();

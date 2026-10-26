@@ -479,6 +479,26 @@ img{-webkit-user-drag:none;user-select:none}
 .placebar button{min-height:40px;border-radius:999px;border:2px solid var(--gold-deep);background:var(--wood-2);color:var(--cream);font-family:var(--display);font-size:15px;padding:0 14px;cursor:pointer}
 .sheet.wide > .quests{grid-column:1 / -1;grid-row:auto}.sheet.wide:has(> .quests) > .btns{grid-column:1 / -1}
 .quests{grid-template-columns:1fr 1fr;column-gap:10px}.quests .qtop,.quests .qbonus{grid-column:1 / -1}@media (max-width:620px){.quests{grid-template-columns:1fr}}
+.lbd{display:flex;flex-direction:column;gap:8px;width:100%}
+.lbd-tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.lbd-tabs button{border-radius:14px;border:2px solid var(--gold-2);background:var(--wood-2);color:var(--gold);font:400 16px var(--display);padding:8px 4px;cursor:pointer}
+.lbd-tabs button[aria-selected="true"]{background:linear-gradient(#ffe9a0,#f0b83a);color:#3a1c00;border-color:var(--gold-hi)}
+.lbd-who{display:flex;gap:6px;justify-content:center}
+.lbd-who button{border-radius:999px;border:2px solid var(--gold-deep);background:transparent;color:var(--muted);font:800 13px var(--body);padding:4px 14px;cursor:pointer}
+.lbd-who button.on{background:var(--plum-2);color:var(--cream);border-color:var(--gold-2)}
+.lbd-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px;max-height:max(150px,min(calc(100vh - 230px),360px));overflow:auto}
+@media (max-height:520px){.lbd-list li{padding:3px 10px}.lbd-list li b,.lbd-list li em{font-size:16px}#sheet.lbsheet h2{font-size:22px}.lbd-tabs button{padding:5px 4px;font-size:15px}.lbd{gap:6px}}
+.lbd-list li{display:grid;grid-template-columns:40px 1fr auto;align-items:center;gap:8px;padding:6px 12px;border-radius:12px;background:rgba(255,255,255,.06);border:2px solid rgba(255,255,255,.08);text-align:left}
+.lbd-list li b{font:400 18px var(--display);color:var(--gold-hi);text-align:center}
+.lbd-list li span{font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lbd-list li em{font:400 18px var(--display);font-style:normal;color:var(--cream);font-variant-numeric:tabular-nums}
+.lbd-list li.me{background:linear-gradient(90deg,#4a2a6a,#341c4c);border-color:var(--lilac)}
+.lbd-list li.msg{display:block;text-align:center;color:var(--muted);font-weight:700}
+.lbd-me{margin:0;font-size:13px;color:var(--muted);text-align:center}
+#sheet.lbsheet{width:min(460px,100%)}
+#sheet.lbsheet > .lbd{grid-column:1 / -1;grid-row:auto}
+#sheet.lbsheet > .btns{display:none}
+.hbtn.lbtn{background:#c89a2a}.hbtn.lbtn svg{width:38px;height:38px}
 .hbtn.qbtn{background:#c87a2a}.hbtn.qbtn svg{width:38px;height:38px}
 .quests{display:grid;gap:8px;max-height:min(60vh,520px);overflow-y:auto;padding:2px 4px 2px 0;text-align:left}
 .qtop{display:grid;gap:4px;font-weight:800;color:#ffe27a}
@@ -759,6 +779,8 @@ button.gw-card:focus-visible{outline:4px solid #fff;outline-offset:3px}
   #app:has(#cauldron:not([hidden])) #energyPill{left:calc(max(16px,env(safe-area-inset-left,0px)) + 58px);top:max(8px, calc(var(--sat) * 0.5 - 20px))}
   #app:has(#cauldron:not([hidden])) #starBadge{left:calc(max(16px,env(safe-area-inset-left,0px)) - 1px);top:calc(max(8px, calc(var(--sat) * 0.5 - 20px)) - 3px)}
   #app:has(#cauldron:not([hidden])) #coinPill{left:calc(max(16px,env(safe-area-inset-left,0px)) + 58px);top:calc(var(--cwtop) + 4px)}
+  #app:has(#cauldron:not([hidden])) #gemPill{left:calc(max(16px,env(safe-area-inset-left,0px)) + 58px);top:calc(var(--cwtop) + 52px)}
+  #app:has(#cauldron:not([hidden])) #x2Chip{display:none}
   #app:has(#cauldron:not([hidden])) #gearBtn{right:calc(max(16px,env(safe-area-inset-right,0px)) + 62px);top:max(8px, calc(var(--sat) * 0.5 - 20px))}
   #app:has(#cauldron:not([hidden])){--cwtop:max(60px, calc(var(--sat) + 4px))}
   #app:has(#cauldron:not([hidden])) #cauldron{grid-column:1 / -1;grid-row:1 / -1}
@@ -1005,6 +1027,7 @@ html.native{--sat:0px}
 .lb-streak{display:flex;align-items:center;gap:10px}.lb-streak .lb-lbl{white-space:nowrap}.lb-sk{display:flex;gap:4px}.lb-sk img{width:34px;height:34px;filter:grayscale(1) opacity(.35)}.lb-sk img.on{filter:drop-shadow(0 2px 2px rgba(0,0,0,.35))}.lb-skt{font-family:var(--body);font-weight:800;font-size:14px;color:#6b2a10;max-width:200px;line-height:1.15}
 .lb-charm{position:relative;width:110px;height:104px;border-radius:16px;border:3px dashed #a8742e;background:rgba(255,250,235,.7);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;cursor:pointer;padding:0;color:#4a2a14;font-family:var(--body)}
 .lb-charm img{width:50px;height:50px}
+.lb-charm.none{opacity:.5;filter:grayscale(.6)}
 .lb-charm .nm{font-weight:900;font-size:13px}
 .lb-charm .tag{position:absolute;top:-10px;right:-10px;min-width:30px;height:30px;border-radius:15px;background:#3fae4f;color:#fff;font-family:var(--display);font-size:15px;display:flex;align-items:center;justify-content:center;gap:2px;border:2px solid #fff6e0;padding:0 5px;box-sizing:border-box}
 .lb-charm .tag.buy{background:#8a5a2a}.lb-charm .tag img{width:14px;height:14px}
@@ -1208,6 +1231,7 @@ body.store-open #app.home-mode .hud{visibility:hidden}
       <button type="button" class="hbtn store" id="storeBtn"><span class="lbl">Store</span><img src="img/gift_chest.svg" alt=""><span class="mini" hidden><i id="storeMini"></i></span><span class="badge" id="storeBadge" hidden>!</span></button>
       <button type="button" class="hbtn" id="homeCauldron" aria-label="Cauldron"><svg class="cicon" viewBox="0 0 64 64" aria-hidden="true"><defs><radialGradient id="ciPot" cx=".4" cy=".3" r=".85"><stop offset="0" stop-color="#6a5a7a"/><stop offset=".6" stop-color="#2a1a3a"/><stop offset="1" stop-color="#0e0616"/></radialGradient><radialGradient id="ciBrew" cx=".5" cy=".5" r=".6"><stop offset="0" stop-color="#e8ffc0"/><stop offset=".5" stop-color="#7aec50"/><stop offset="1" stop-color="#2f9a1c"/></radialGradient></defs><ellipse class="ci-glow" cx="32" cy="24" rx="22" ry="10" fill="#9aff7a" opacity=".35"/><path d="M18 56l-4 5M46 56l4 5" stroke="#1a0e24" stroke-width="4" stroke-linecap="round"/><path d="M9 28 Q6 58 32 58 Q58 58 55 28Z" fill="url(#ciPot)" stroke="#0a0410" stroke-width="2"/><ellipse cx="32" cy="28" rx="24" ry="6.5" fill="#3a2a4a" stroke="#0a0410" stroke-width="2"/><ellipse class="ci-brew" cx="32" cy="28.6" rx="20.5" ry="4.6" fill="url(#ciBrew)"/><path d="M16 38 Q19 50 28 53" stroke="#9a8aaa" stroke-width="2" fill="none" opacity=".5" stroke-linecap="round"/><circle class="ci-b ci-b1" cx="26" cy="26" r="3" fill="#b8ff8a"/><circle class="ci-b ci-b2" cx="36" cy="26" r="2.4" fill="#d8ffb0"/><circle class="ci-b ci-b3" cx="31" cy="26" r="3.6" fill="#9aff7a"/><circle class="ci-b ci-b4" cx="40" cy="26" r="2" fill="#e8ffc0"/></svg><span class="cap">Cauldron</span><span class="badge" id="cBadge2" hidden>!</span></button>
       <button type="button" class="hbtn qbtn" id="homeQuests" aria-label="Witch’s Quests"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M9 6h20a4 4 0 0 1 4 4v22a3 3 0 0 1-3 3H11a4 4 0 0 1-4-4V8" fill="#f8e8c0" stroke="#7a4a1a" stroke-width="2.4" stroke-linejoin="round"/><path d="M7 8a3 3 0 0 1 6 0v3H7z" fill="#e8c890" stroke="#7a4a1a" stroke-width="2.4" stroke-linejoin="round"/><path d="M15 15h12M15 20h12M15 25h8" stroke="#7a4a1a" stroke-width="2.4" stroke-linecap="round"/><path d="M28 24l2 2 4-5" stroke="#3a9a3a" stroke-width="3" fill="none" stroke-linecap="round"/></svg><span class="cap">Quests</span><span class="badge" id="questBadge" hidden>0</span></button>
+      <button type="button" class="hbtn lbtn" id="homeLeaders" aria-label="Leaderboards"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M12 7h16v6a8 8 0 0 1-16 0z" fill="#ffd23f" stroke="#8a5a10" stroke-width="2.4" stroke-linejoin="round"/><path d="M12 9H7a5 5 0 0 0 6 7M28 9h5a5 5 0 0 1-6 7" fill="none" stroke="#8a5a10" stroke-width="2.4" stroke-linecap="round"/><path d="M18 21h4v6h-4z" fill="#e8b02a" stroke="#8a5a10" stroke-width="2"/><rect x="12" y="27" width="16" height="6" rx="2" fill="#a8742e" stroke="#5a3a10" stroke-width="2.2"/><path d="M17 10.5l2 2 4-4" stroke="#fff6c8" stroke-width="2" fill="none" stroke-linecap="round" opacity=".8"/></svg><span class="cap">Leaders</span></button>
       <button type="button" class="hbtn ghworld" id="homeWorld" aria-label="Greenhouses of the World"><svg viewBox="0 0 46 40" aria-hidden="true"><path d="M4 18 L23 4 L42 18Z" fill="#dff8ff" fill-opacity=".85" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><rect x="7" y="18" width="32" height="18" fill="#dff8ff" fill-opacity=".7" stroke="#fff" stroke-width="2"/><path d="M18 18 V36 M28 18 V36 M23 4 V18" stroke="#fff" stroke-width="2"/><circle cx="12" cy="31" r="4" fill="#5ac05a"/><circle cx="34" cy="31" r="4" fill="#ff8ac0"/></svg><span class="cap">Greenhouses</span></button>
     </div>
     <button type="button" class="hbplay" id="homePlay"><span>Play</span><small>Level 1</small><i class="x2rib" aria-hidden="true">×2 Rewards!</i></button>
@@ -1470,7 +1494,8 @@ function load(data) {
 function save() { S.savedAt = Date.now(); try { localStorage.setItem(SAVE_KEY, JSON.stringify(S)); } catch (e) {} GC.dirty = true; }
 
 /* ---------- Player name, Game Center sign-in and cloud saves (iPhone/iPad app only) ---------- */
-const GC_ENABLED = false;   // Game Center is switched off for now; set to true when it's set up at Apple
+const GC_ENABLED = true;   // Game Center: sign-in, iCloud saves and the two leaderboards
+const LB = { level: 'com.reallygoodgame.witchsgreenhouse.highestlevel', stars: 'com.reallygoodgame.witchsgreenhouse.stars' };
 const GC = { plugin: null, player: null, dirty: false, busy: false };
 const isNativeApp = () => !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
 // In the iPhone/iPad app there's no claude.ai strip at the top: lay out as if the top inset were zero (the status bar is hidden).
@@ -1484,7 +1509,7 @@ function gcPlugin() {
 const cleanName = (n) => String(n || '').replace(/[^A-Za-z0-9 _]/g, '').replace(/\s+/g, ' ').trim().slice(0, 16);
 function askName(after, changing) {
   const body = document.createElement('div'); body.className = 'namebox';
-  body.innerHTML = '<label for="nameIn">Your name</label><input id="nameIn" type="text" maxlength="16" autocomplete="nickname" autocapitalize="words" spellcheck="false"><small id="nameHint">3 to 16 letters or numbers. Shown on leaderboards later.</small>';
+  body.innerHTML = '<label for="nameIn">Your name</label><input id="nameIn" type="text" maxlength="16" autocomplete="nickname" autocapitalize="words" spellcheck="false"><small id="nameHint">3 to 16 letters or numbers.</small>';
   const inp = body.querySelector('input');
   inp.value = S.username || cleanName(GC.player && (GC.player.alias || GC.player.displayName)) || ('Witch' + (1000 + rand(9000)));
   const done = () => {
@@ -1524,7 +1549,52 @@ async function gcSync() {
   } catch (e) { GC.busy = false; }
 }
 function useCloud(cloud) { try { localStorage.setItem(SAVE_KEY, JSON.stringify(cloud)); } catch (e) {} location.reload(); }
+// Send the player's best level and star total to the leaderboards whenever they go up.
+async function gcScores() {
+  const p = gcPlugin(); if (!p || !GC.player) return;
+  const best = { level: Math.max(0, (S.level || 1) - 1), stars: S.starBank || 0 }; S.gcSent = S.gcSent || {};
+  for (const k of ['level', 'stars']) { if (best[k] > 0 && best[k] > (S.gcSent[k] || 0)) { try { await p.submitScore({ leaderboardId: LB[k], score: best[k] }); S.gcSent[k] = best[k]; } catch (e) {} } }
+}
+// The leaderboard screen is the game's own: it reads the scores from Game Center and draws them here.
+const LB_SAMPLE = [['Moonpetal', 212, 1840], ['HazelBrew', 187, 1612], ['Thornwick', 160, 1420], ['Willow', 141, 1205], ['SageAndSpell', 122, 990], ['Fernsby', 98, 812], ['Mossy', 77, 640], ['Bramble', 54, 431]];
+const lbView = { board: 'level', who: 'all' };
+async function openLeaderboards() {
+  initAudio(); sfx.tap();
+  const native = isNativeApp() && gcPlugin();
+  if (native && !GC.player) { const info = await gcSignIn(true); if (!info) return; }
+  const body = document.createElement('div'); body.className = 'lbd';
+  body.innerHTML = '<div class="lbd-tabs" role="tablist"><button type="button" role="tab" data-b="level">Highest Level</button><button type="button" role="tab" data-b="stars">Stars Collected</button></div>' +
+    '<div class="lbd-who"><button type="button" data-w="all">Everyone</button><button type="button" data-w="friends">Friends</button></div><ol class="lbd-list" aria-live="polite"></ol><p class="lbd-me"></p>';
+  const list = body.querySelector('.lbd-list'), me = body.querySelector('.lbd-me');
+  const row = (r, name, score, mine) => { const li = document.createElement('li'); li.className = mine ? 'me' : ''; li.innerHTML = '<b></b><span></span><em></em>'; li.querySelector('b').textContent = r <= 3 ? ['\u{1F947}', '\u{1F948}', '\u{1F949}'][r - 1] : r; li.querySelector('span').textContent = name; li.querySelector('em').textContent = fmt(score); return li; };
+  const mineScore = () => (lbView.board === 'level' ? Math.max(0, (S.level || 1) - 1) : (S.starBank || 0));
+  const draw = async () => {
+    body.querySelectorAll('[data-b]').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.b === lbView.board)));
+    body.querySelectorAll('[data-w]').forEach((b) => b.classList.toggle('on', b.dataset.w === lbView.who));
+    list.innerHTML = '<li class="msg">Loading scores\u2026</li>'; me.textContent = '';
+    if (!native) {   // web preview: example scores so the screen can be seen
+      const rows = LB_SAMPLE.map(([n, l, st]) => [n, lbView.board === 'level' ? l : st]).concat([[S.username || 'You', mineScore(), 1]]).sort((a, b) => b[1] - a[1]);
+      const shown = lbView.who === 'friends' ? rows.filter((r, k) => r[2] || k % 3 === 0) : rows;
+      list.innerHTML = ''; shown.forEach(([n, sc, mine], k) => list.appendChild(row(k + 1, n, sc, !!mine)));
+      me.textContent = 'Example scores. Real scores come from Game Center in the iPhone and iPad app.'; return;
+    }
+    try {
+      await gcScores();
+      const r = await gcPlugin().loadScores({ leaderboardId: LB[lbView.board], friends: lbView.who === 'friends', count: 50 });
+      list.innerHTML = '';
+      if (!r.entries || !r.entries.length) list.innerHTML = '<li class="msg">' + (lbView.who === 'friends' ? 'None of your Game Center friends have a score yet.' : 'No scores yet. Yours will be the first!') + '</li>';
+      else r.entries.forEach((e) => list.appendChild(row(e.rank, e.name, e.score, e.me)));
+      if (r.mine && !(r.entries || []).some((e) => e.me)) me.textContent = 'You: #' + fmt(r.mine.rank) + ' with ' + fmt(r.mine.score);
+      else if (!r.mine) me.textContent = 'Your score appears here after it reaches Game Center.';
+    } catch (e) { list.innerHTML = '<li class="msg">Scores couldn\u2019t load. Check your internet connection and try again.</li>'; }
+  };
+  body.querySelectorAll('[data-b]').forEach((b) => b.addEventListener('click', () => { sfx.tap(); lbView.board = b.dataset.b; draw(); }));
+  body.querySelectorAll('[data-w]').forEach((b) => b.addEventListener('click', () => { sfx.tap(); lbView.who = b.dataset.w; draw(); }));
+  modal({ title: 'Leaderboards', body, close: true, buttons: [] });
+  $('sheet').classList.add('lbsheet'); draw();
+}
 async function gcPush() {
+  gcScores();
   const p = gcPlugin(); if (!p || !GC.player || !GC.dirty || GC.busy) return;
   GC.busy = true; GC.dirty = false;
   try { await p.saveGame({ name: 'progress', data: JSON.stringify(S) }); } catch (e) { GC.dirty = true; }
@@ -2726,7 +2796,7 @@ function openGemShop(back) {
   $('sheet').classList.add('gemsheet');
 }
 async function buyGems(p, el) {
-  if (S.testBuy) { grantPack(p, el); toast('Test purchase: ' + p.g + ' gems and ' + p.f + ' Fizzing Flasks added. No money was charged.'); return; }
+  if (S.testBuy && testTools()) { grantPack(p, el); toast('Test purchase: ' + p.g + ' gems and ' + p.f + ' Fizzing Flasks added. No money was charged.'); return; }
   if (!isNativeApp() || !RC_API_KEY) { toast('Gem purchases aren\u2019t switched on yet. They\u2019ll work once the game is set up in the App Store.'); return; }
   if (IAP.busy) return;
   if (!IAP.ready) await iapInit();
@@ -2936,12 +3006,12 @@ function openPreview(n) {
     b.innerHTML = '<img alt=""><span class="nm"></span><span class="tag"></span>';
     b.querySelector('img').src = bsrc(k); b.querySelector('.nm').textContent = BOOSTERS[k].name;
     const tag = b.querySelector('.tag'); const own = S.boosters[k] || 0;
-    if (own > 0) tag.textContent = '×' + own; else { tag.classList.add('buy'); tag.innerHTML = '<span></span><img alt="">'; tag.querySelector('span').textContent = boostCost(k); tag.querySelector('img').src = IMG('h_coin_c'); }
-    b.setAttribute('aria-label', BOOSTERS[k].name + (own > 0 ? ', ' + own + ' owned' : ', costs ' + boostCost(k) + ' coins'));
+    tag.textContent = '×' + own; if (own <= 0) b.classList.add('none');
+    b.setAttribute('aria-label', BOOSTERS[k].name + ', ' + own + ' owned');
     b.addEventListener('click', () => {
       initAudio(); sfx.tap();
       if (G.preSel.has(k)) { G.preSel.delete(k); b.setAttribute('aria-pressed', 'false'); return; }
-      if (own <= 0 && S.coins < boostCost(k)) { toast('Not enough coins for a ' + BOOSTERS[k].name + '.'); sfx.bad(); return; }
+      if (own <= 0) { toast('You\u2019re out of ' + BOOSTERS[k].name + 's. Win more from Witch\u2019s Quests, or get Fizzing Flasks with gem packs.'); sfx.bad(); return; }
       G.preSel.add(k); b.setAttribute('aria-pressed', 'true');
       const [x, y] = rectCenter(b.getBoundingClientRect()); FX.burst(x, y, ['#8ee07a', '#ffe08a'], 10, 0.8);
     });
@@ -2965,7 +3035,6 @@ function openPreview(n) {
     const chosen = [];
     G.preSel.forEach((k) => {
       if ((S.boosters[k] || 0) > 0) { S.boosters[k]--; chosen.push(k); }
-      else if (S.coins >= boostCost(k)) { S.coins -= boostCost(k); chosen.push(k); }
     });
     save(); renderHud(); closeBook(); enterLevel(n, chosen);
   };
@@ -3005,7 +3074,7 @@ function renderBoosters() {
     btn.classList.toggle('empty', cnt <= 0); btn.classList.toggle('armed', G.armed === k);
     btn.innerHTML = '<img alt=""><span class="bn"></span><span class="count"></span>';
     btn.querySelector('.bn').textContent = b.name;
-    btn.querySelector('img').src = bsrc(k); btn.querySelector('.count').textContent = cnt > 0 ? cnt : '+';
+    btn.querySelector('img').src = bsrc(k); btn.querySelector('.count').textContent = cnt;
     btn.addEventListener('click', () => onBooster(k));
     box.appendChild(btn);
   });
@@ -3013,7 +3082,7 @@ function renderBoosters() {
 function onBooster(k) {
   initAudio();
   if (G.busy) return;
-  if ((S.boosters[k] || 0) <= 0) { openShop(k); return; }
+  if ((S.boosters[k] || 0) <= 0) { sfx.bad(); const e = $('boost_' + k); if (e) e.animate([{ transform: 'translateX(-4px)' }, { transform: 'translateX(4px)' }, { transform: 'translateX(0)' }], { duration: 220 }); toast('You\u2019re out of ' + BOOSTERS[k].name + 's. Win more from Witch\u2019s Quests, the Cauldron and the daily reward.'); return; }   // no in-level shop: gems for extra moves are the only way to buy help mid-level
   if (k === 'glove') { G.usedBooster = true; questEvent('booster'); S.boosters.glove--; save(); renderBoosters(); G.busy = true; clearHint(); shuffleBoard().then(() => { G.busy = false; armHint(); }); return; }
   G.armed = G.armed === k ? null : k; setSel(null); renderBoosters();
   if (G.armed) toast(BOOSTERS[k].desc);
@@ -3092,38 +3161,6 @@ function bindBoard() {
   b.addEventListener('pointercancel', () => { G.drag = null; });
 }
 
-/* Shop */
-function openShop(focusKey) {
-  const body = document.createElement('div'); body.className = 'shop';
-  const keys = ['can', 'fire', 'potion', 'glove', 'pre_bomb', 'pre_line', 'pre_moth'];
-  const rows = [];
-  keys.forEach((k) => {
-    const isE = k === 'energy';
-    const info = Object.assign({}, BOOSTERS[k], { price: boostCost(k) });
-    const row = document.createElement('div'); row.className = 'item' + (k === focusKey ? ' focus' : '');
-    row.innerHTML = '<img class="ic" alt=""><div class="t"><b></b><small></small><span class="own"></span></div><button type="button" class="buy"><img alt="" class="si"><span></span></button>';
-    row.querySelector('.ic').src = isE ? 'img/h_bolt.svg' : bsrc(k);
-    row.querySelector('b').textContent = info.name; row.querySelector('small').textContent = info.desc;
-    const own = row.querySelector('.own'); const setOwn = () => { own.textContent = isE ? 'You have ' + S.energy + ' energy' : 'You have ' + (S.boosters[k] || 0); };
-    setOwn();
-    const btn = row.querySelector('.buy'); btn.querySelector('.si').src = IMG('h_coin_c'); btn.querySelector('span').textContent = info.price; btn.setAttribute('aria-label', 'Buy ' + info.name + ' for ' + info.price + ' coins');
-    btn.addEventListener('click', () => {
-      initAudio();
-      if (S.coins < info.price) { toast('Not enough coins. Win Garden levels to earn more.'); sfx.bad(); return; }
-      S.coins -= info.price; if (isE) S.energy += 10; else S.boosters[k] = (S.boosters[k] || 0) + 1;
-      save(); renderHud(); renderBoosters(); setOwn();
-      const [x, y] = rectCenter(row.querySelector('.ic').getBoundingClientRect()); FX.burst(x, y, ['#ffe08a', '#ffd23f', '#ffffff'], 18, 1.1); FX.ring(x, y, '#ffe08a', 30, 4);
-      sfx.coin(); bump($('coinPill'));
-      const sub = $('sheet').querySelector('.sub'); if (sub) sub.textContent = 'You have ' + fmt(S.coins) + ' coins.';
-      rows.forEach((f) => f());
-    });
-    rows.push(() => { btn.disabled = S.coins < info.price; });
-    body.appendChild(row);
-  });
-  rows.forEach((f) => f());
-  modal({ title: 'Witch Shop', sub: 'You have ' + fmt(S.coins) + ' coins.', body, buttons: [{ label: 'Close', alt: true, onClick: closeModal }] });
-  const f = body.querySelector('.focus'); if (f) f.scrollIntoView({ block: 'center' });
-}
 
 /* =========================================================
    CAULDRON · merge
@@ -4463,7 +4500,9 @@ function ghWalk() { const L = ghList(); let have = S.starBank || 0, k = 0; while
 // which building each greenhouse has (the rest keep the classic gable)
 const GH_SHAPE = { tundra: 'dome', glacier: 'dome', aurora: 'dome', reef: 'dome', lavender: 'victorian', cloud: 'victorian', desert: 'pavilion', canyon: 'pavilion', savanna: 'pavilion', rain: 'treehouse', mush: 'treehouse', swamp: 'treehouse', bamboo: 'pagoda', cherry: 'pagoda', peaks: 'aframe', autumn: 'aframe', moor: 'aframe' };
 // testing: Settings can open every greenhouse at once
-function ghUnlockedN() { return S.ghTestAll ? ghList().length - 1 : ghWalk().k; }
+// Testing switches only exist in the web preview; the App Store app never shows them or honours them.
+function testTools() { return !isNativeApp(); }
+function ghUnlockedN() { return S.ghTestAll && testTools() ? ghList().length - 1 : ghWalk().k; }
 function ghProgress() { const w = ghWalk(); if (w.k >= w.L.length - 1) return { need: 1, have: 1, pct: 100, name: null, done: true }; const need = ghNeed(w.k); return { need, have: w.have, pct: Math.min(100, Math.floor(100 * w.have / need)), name: w.L[w.k + 1].name }; }
 const ghCur = () => S.ghCur || 'grand';
 function ghCurDef() { return ghList().find((g) => g.id === ghCur()) || ghList()[0]; }
@@ -4688,6 +4727,7 @@ function bindHome() {
   $('scene').addEventListener('click', tapScene);
   $('storeBtn').addEventListener('click', openStore);
   $('homeQuests').addEventListener('click', () => { sfx.tap(); openQuests(); });
+  $('homeLeaders').addEventListener('click', openLeaderboards);
   $('storeClose').addEventListener('click', () => { sfx.tap(); closeStore(); });
   $('storeBuyCancel').addEventListener('click', () => { sfx.tap(); clearPreview(); renderDecor(); });
   $('storeDeal').addEventListener('click', () => { const dl = dealToday(); if (!dl || dl.sold) return; const t = dl.item.furn ? 'furn' : 'decor'; if (storeTab !== t) setStoreTab(t); const card = document.querySelector('.dcard[data-id="' + dl.item.id + '"]'); if (card) { card.scrollIntoView({ block: 'nearest', behavior: REDUCED ? 'auto' : 'smooth' }); card.click(); } });
@@ -4745,7 +4785,20 @@ function startMusic(delay) {
   setTimeout(() => { if (!S.muted && !S.noMusic && !GHAudio.playing()) GHAudio.play('waltz'); }, (delay || 0) * 1000);
 }
 function stopMusic() { if (window.GHAudio) GHAudio.stop(); }
-document.addEventListener('visibilitychange', () => { if (document.hidden) stopMusic(); else if ($('title').hidden) startMusic(0.3); });
+// Leaving the app stops the music; coming back starts it again. iOS can keep the audio engine asleep until the next tap,
+// so the first tap after returning wakes it up (or rebuilds it) and restarts the music if it still isn't playing.
+function wakeAudio() {
+  try { if (AC && AC.state !== 'running') AC.resume(); } catch (e) {}
+  if (!window.GHAudio || S.muted) return; const c = GHAudio.ctx();
+  setTimeout(() => { if (c && c.state !== 'running') GHAudio.revive(); if ($('title').hidden) startMusic(0); }, 150);
+}
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) { stopMusic(); return; }
+  if (!$('title').hidden) return;
+  wakeAudio(); startMusic(0.3);
+  document.addEventListener('pointerdown', wakeAudio, { once: true, capture: true });
+});
+window.addEventListener('pageshow', () => { if ($('title').hidden) { wakeAudio(); startMusic(0.3); } });
 function showSettings() {
   const gcRow = GC_ENABLED && isNativeApp() ? [{ label: GC.player ? 'Game Center: ' + (GC.player.alias || 'Signed in') : 'Sign in to Game Center', alt: !!GC.player, onClick: () => { if (!GC.player) { closeModal(); gcSignIn(true).then((i) => { if (i) toast('Signed in to Game Center. Your progress is saved to iCloud.'); }); } } }] : [];
   modal({
@@ -4757,8 +4810,8 @@ function showSettings() {
       { label: S.muted ? 'Sound: Off' : 'Sound: On', onClick: (btn) => { S.muted = !S.muted; if (S.muted && AC) { try { AC.close(); } catch (e) {} AC = null; } else initAudio(); if (S.muted) stopMusic(); else startMusic(0.2); btn.textContent = S.muted ? 'Sound: Off' : 'Sound: On'; save(); } },
       { label: S.noMusic ? 'Music: Off' : 'Music: On', onClick: (btn) => { S.noMusic = !S.noMusic; if (S.noMusic) stopMusic(); else startMusic(0.2); btn.textContent = S.noMusic ? 'Music: Off' : 'Music: On'; save(); } },
       { label: S.noVibe ? 'Vibration: Off' : 'Vibration: On', onClick: (btn) => { S.noVibe = !S.noVibe; save(); btn.textContent = S.noVibe ? 'Vibration: Off' : 'Vibration: On'; if (!S.noVibe) haptic('bomb'); } },
-      { label: S.ghTestAll ? 'Testing: All Greenhouses Open' : 'Testing: Open All Greenhouses', alt: !S.ghTestAll, onClick: (btn) => { S.ghTestAll = !S.ghTestAll; if (S.ghTestAll) { S.ghSeenReal = S.ghSeen || 0; S.ghSeen = ghList().length - 1; } else { S.ghSeen = Math.min(S.ghSeenReal || 0, ghUnlockedN()); delete S.ghSeenReal; } save(); btn.textContent = S.ghTestAll ? 'Testing: All Greenhouses Open' : 'Testing: Open All Greenhouses'; btn.classList.toggle('alt', !S.ghTestAll); toast(S.ghTestAll ? 'Every greenhouse is open for testing. Tap the Greenhouses button to visit them.' : 'Greenhouses are back to unlocking with stars.'); } },
-      { label: S.testBuy ? 'Testing: Gem Purchases Are Free' : 'Testing: Free Gem Purchases', alt: !S.testBuy, onClick: (btn) => { S.testBuy = !S.testBuy; save(); btn.textContent = S.testBuy ? 'Testing: Gem Purchases Are Free' : 'Testing: Free Gem Purchases'; btn.classList.toggle('alt', !S.testBuy); toast(S.testBuy ? 'Gem packs are free for testing. No money is charged.' : 'Gem packs are back to needing the App Store.'); } },
+      ...(testTools() ? [{ label: S.ghTestAll ? 'Testing: All Greenhouses Open' : 'Testing: Open All Greenhouses', alt: !S.ghTestAll, onClick: (btn) => { S.ghTestAll = !S.ghTestAll; if (S.ghTestAll) { S.ghSeenReal = S.ghSeen || 0; S.ghSeen = ghList().length - 1; } else { S.ghSeen = Math.min(S.ghSeenReal || 0, ghUnlockedN()); delete S.ghSeenReal; } save(); btn.textContent = S.ghTestAll ? 'Testing: All Greenhouses Open' : 'Testing: Open All Greenhouses'; btn.classList.toggle('alt', !S.ghTestAll); toast(S.ghTestAll ? 'Every greenhouse is open for testing. Tap the Greenhouses button to visit them.' : 'Greenhouses are back to unlocking with stars.'); } }] : []),
+      ...(testTools() ? [{ label: S.testBuy ? 'Testing: Gem Purchases Are Free' : 'Testing: Free Gem Purchases', alt: !S.testBuy, onClick: (btn) => { S.testBuy = !S.testBuy; save(); btn.textContent = S.testBuy ? 'Testing: Gem Purchases Are Free' : 'Testing: Free Gem Purchases'; btn.classList.toggle('alt', !S.testBuy); toast(S.testBuy ? 'Gem packs are free for testing. No money is charged.' : 'Gem packs are back to needing the App Store.'); } }] : []),
       { label: 'How to Play', alt: true, onClick: () => showHelp() },
       { label: 'Reset Progress', alt: true, onClick: (btn) => {
         if (btn.dataset.armed) { try { localStorage.removeItem(SAVE_KEY); } catch (e) {} S = freshState(); closeModal(); renderHud(); exitToMap(null); renderMerge(); toast('Progress reset. Fresh garden!'); return; }
@@ -4769,7 +4822,7 @@ function showSettings() {
   });
 }
 
-window.__wg = { swap: (a, b) => doSwap(a, b), G, lose: () => loseLevel(), start: (n) => enterLevel(n), gemShop: () => openGemShop(), makePotion, cellCenter, findMove: () => findMove(), quest: (e, n) => questEvent(e, n), openQuests: () => openQuests(), get COLS() { return COLS; }, planSpecials, win: () => winLevel(), levelDef: (n) => levelDef(n), get S() { return S; }, renderHome: (o) => renderHome(o), openStore: () => openStore(), save: () => save() };
+window.__wg = { swap: (a, b) => doSwap(a, b), G, lose: () => loseLevel(), start: (n, p) => enterLevel(n, p), gemShop: () => openGemShop(), makePotion, cellCenter, findMove: () => findMove(), quest: (e, n) => questEvent(e, n), openQuests: () => openQuests(), get COLS() { return COLS; }, planSpecials, win: () => winLevel(), levelDef: (n) => levelDef(n), get S() { return S; }, renderHome: (o) => renderHome(o), openStore: () => openStore(), save: () => save() };
 function start(data) {
   load(data && data.merge ? data : null);
   tickEnergy(); renderHud();
