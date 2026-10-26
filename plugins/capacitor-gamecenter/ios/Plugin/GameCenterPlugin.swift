@@ -73,12 +73,14 @@ public class GameCenterPlugin: CAPPlugin, GKGameCenterControllerDelegate {
     @objc func submitScore(_ call: CAPPluginCall) {
         guard GKLocalPlayer.local.isAuthenticated else { call.reject("Not signed in to Game Center"); return }
         guard let board = call.getString("leaderboardId"), let score = call.getInt("score") else { call.reject("leaderboardId and score are required"); return }
+        // The game's own player name, packed into a number, travels with the score as its context.
+        let context = Int(call.getString("context") ?? "0") ?? 0
         if #available(iOS 14.0, *) {
-            GKLeaderboard.submitScore(score, context: 0, player: GKLocalPlayer.local, leaderboardIDs: [board]) { error in
+            GKLeaderboard.submitScore(score, context: context, player: GKLocalPlayer.local, leaderboardIDs: [board]) { error in
                 if let error = error { call.reject(error.localizedDescription) } else { call.resolve() }
             }
         } else {
-            let s = GKScore(leaderboardIdentifier: board); s.value = Int64(score)
+            let s = GKScore(leaderboardIdentifier: board); s.value = Int64(score); s.context = UInt64(max(0, context))
             GKScore.report([s]) { error in if let error = error { call.reject(error.localizedDescription) } else { call.resolve() } }
         }
     }
@@ -96,7 +98,7 @@ public class GameCenterPlugin: CAPPlugin, GKGameCenterControllerDelegate {
             lb.loadEntries(for: friends ? .friendsOnly : .global, timeScope: .allTime, range: NSRange(location: 1, length: count)) { local, entries, total, err in
                 if let err = err { call.reject(err.localizedDescription); return }
                 func row(_ e: GKLeaderboard.Entry) -> [String: Any] {
-                    return ["rank": e.rank, "score": e.score, "name": e.player.alias, "me": e.player.gamePlayerID == GKLocalPlayer.local.gamePlayerID]
+                    return ["rank": e.rank, "score": e.score, "name": e.player.alias, "context": String(e.context), "me": e.player.gamePlayerID == GKLocalPlayer.local.gamePlayerID]
                 }
                 var out: [String: Any] = ["entries": (entries ?? []).map(row), "total": total]
                 if let local = local { out["mine"] = row(local) }
