@@ -1,0 +1,8 @@
+{
+  "name": "capacitor-gamecenter-local",
+  "version": "0.1.0",
+  "description": "Game Center sign-in, saved games and leaderboards for Witch's Greenhouse",
+  "license": "MIT",
+  "files": ["ios/", "*.podspec"],
+  "capacitor": { "ios": { "src": "ios" } }
+}

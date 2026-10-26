@@ -29,10 +29,13 @@ workflows:
       - name: Create the iOS app from the game
         script: |
           if [ ! -d ios ]; then npx cap add ios; fi
+          # Apple requires iOS 15 or later from April 2027
+          sed -i '' "s/IPHONEOS_DEPLOYMENT_TARGET = [0-9.]*;/IPHONEOS_DEPLOYMENT_TARGET = 15.0;/g" ios/App/App.xcodeproj/project.pbxproj
+          sed -i '' "s/platform :ios, '[0-9.]*'/platform :ios, '15.0'/" ios/App/Podfile
           npx cap sync ios
       - name: App icon
         script: npx @capacitor/assets generate --ios --iconBackgroundColor '#1d1027'
-      - name: Landscape only, full screen, iPhone and iPad
+      - name: Landscape only, full screen, no status bar, iPhone and iPad
         script: |
           PL=ios/App/App/Info.plist
           for KEY in UISupportedInterfaceOrientations "UISupportedInterfaceOrientations~ipad"; do
@@ -43,9 +46,36 @@ workflows:
           done
           /usr/libexec/PlistBuddy -c "Delete :UIRequiresFullScreen" "$PL" 2>/dev/null || true
           /usr/libexec/PlistBuddy -c "Add :UIRequiresFullScreen bool true" "$PL"
+          /usr/libexec/PlistBuddy -c "Delete :UIStatusBarHidden" "$PL" 2>/dev/null || true
+          /usr/libexec/PlistBuddy -c "Add :UIStatusBarHidden bool true" "$PL"
+          /usr/libexec/PlistBuddy -c "Delete :UIViewControllerBasedStatusBarAppearance" "$PL" 2>/dev/null || true
+          /usr/libexec/PlistBuddy -c "Add :UIViewControllerBasedStatusBarAppearance bool false" "$PL"
           /usr/libexec/PlistBuddy -c "Delete :ITSAppUsesNonExemptEncryption" "$PL" 2>/dev/null || true
           /usr/libexec/PlistBuddy -c "Add :ITSAppUsesNonExemptEncryption bool false" "$PL"
           /usr/libexec/PlistBuddy -c "Set :CFBundleDisplayName Witch's Greenhouse" "$PL" 2>/dev/null || /usr/libexec/PlistBuddy -c "Add :CFBundleDisplayName string Witch's Greenhouse" "$PL"
+      - name: Game Center and iCloud (for cloud saves)
+        script: |
+          ENT=ios/App/App/App.entitlements
+          cat > "$ENT" <<'PLIST'
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0">
+          <dict>
+            <key>com.apple.developer.game-center</key>
+            <true/>
+            <key>com.apple.developer.icloud-container-identifiers</key>
+            <array><string>iCloud.com.reallygoodgame.witchsgreenhouse</string></array>
+            <key>com.apple.developer.icloud-services</key>
+            <array><string>CloudDocuments</string></array>
+            <key>com.apple.developer.ubiquity-container-identifiers</key>
+            <array><string>iCloud.com.reallygoodgame.witchsgreenhouse</string></array>
+          </dict>
+          </plist>
+          PLIST
+          sed -i '' 's/^ *//' "$ENT"
+          PBX=ios/App/App.xcodeproj/project.pbxproj
+          grep -q CODE_SIGN_ENTITLEMENTS "$PBX" || sed -i '' 's#INFOPLIST_FILE = App/Info.plist;#INFOPLIST_FILE = App/Info.plist; CODE_SIGN_ENTITLEMENTS = App/App.entitlements;#' "$PBX"
+          grep -c CODE_SIGN_ENTITLEMENTS "$PBX"
       - name: Code signing
         script: xcode-project use-profiles
       - name: Build number (one higher than the last TestFlight build)
@@ -53,7 +83,7 @@ workflows:
           cd ios/App
           LATEST=$(app-store-connect get-latest-testflight-build-number "$APP_STORE_APPLE_ID" || echo 0)
           agvtool new-version -all $((LATEST + 1))
-          agvtool new-marketing-version 0.1.0
+          agvtool new-marketing-version 1.0.0
       - name: Build the app
         script: xcode-project build-ipa --workspace "$XCODE_WORKSPACE" --scheme "$XCODE_SCHEME"
     artifacts:
@@ -61,4 +91,4 @@ workflows:
     publishing:
       app_store_connect:
         auth: integration
-        submit_to_testflight: true
+        submit_to_testflight: false   # internal testers only: no Apple beta review needed

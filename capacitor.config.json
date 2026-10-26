@@ -8,7 +8,5 @@
     "scrollEnabled": false,
     "backgroundColor": "#1d1027"
   },
-  "plugins": {
-    "StatusBar": { "overlaysWebView": true, "style": "DARK" }
-  }
+  "plugins": {}
 }

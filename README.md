@@ -6,6 +6,7 @@ Codemagic builds the app on its own Macs in the cloud and uploads it to TestFlig
 - `capacitor.config.json`: the app's name and ID
 - `codemagic.yaml`: the build recipe Codemagic follows
 - `resources/icon.png`: the app icon (1024×1024; swap in your own if you like)
+- `plugins/capacitor-gamecenter/`: the small add-on that connects the game to Game Center
 
 ## What you need
 
@@ -55,18 +56,34 @@ In Codemagic, open your app and click **Start new build**. Choose the `main` bra
 
 About 10–15 minutes later the build uploads to TestFlight. Apple then processes it for another 10–30 minutes and emails you. Each new upload to GitHub's `main` branch also starts a build automatically.
 
-## Step 7: Invite testers
+## Step 7: Invite testers (internal only)
 
-At appstoreconnect.apple.com, open your app, then the **TestFlight** tab:
+Builds go to TestFlight for **internal testing** only, so Apple's beta review isn't needed and new builds are ready about 10–30 minutes after uploading.
 
-- **Internal testers** (up to 100 people on your App Store Connect team): add them under *Internal Testing*. No review is needed.
-- **External testers** (anyone, up to 10,000): create a group under *External Testing*, add the build, write a short "What to test" note, and submit for **Beta App Review** (usually about a day). Then invite people by email or turn on a **public link**.
+1. At appstoreconnect.apple.com, add each tester as a user: **Users and Access**, then **+**. Enter their name and email and give them a role such as **Customer Support** or **Marketing**. They accept the email invite. Up to 100 people.
+2. Open your app, then the **TestFlight** tab, then **Internal Testing**, then **+**. Create a group, e.g. "Testers", and tick *Enable automatic distribution* so every new build reaches them automatically.
+3. Add the testers to the group, then add the latest build.
 
-Testers install the free **TestFlight** app, then tap your invite.
+Testers install the free **TestFlight** app on their iPhone or iPad, then tap your invite.
+
+If you later want outside testers (anyone with a link), fill in the app's **Test Information** in TestFlight, and change `submit_to_testflight: false` to `true` in `codemagic.yaml`.
+
+## Game Center: sign-in, leaderboards and iCloud saves
+
+Game Center is switched on. The app signs players in, keeps their progress in iCloud and sends their best level and star total to two leaderboards. It needs this one-time Apple setup before the build will sign:
+
+1. On developer.apple.com, create the iCloud container `iCloud.com.reallygoodgame.witchsgreenhouse`.
+2. On the App ID, turn on Game Center and iCloud (with CloudKit/iCloud Documents, using that container).
+3. Refresh the provisioning profile and fetch it again in Codemagic.
+4. In App Store Connect, turn on Game Center for the app and create two leaderboards (Classic, High Score, sorted high to low):
+   - `com.reallygoodgame.witchsgreenhouse.highestlevel`, "Highest Level", integer
+   - `com.reallygoodgame.witchsgreenhouse.stars`, "Stars Collected", integer
 
 ## Updating the game later
 
 Replace the files in `www/` on GitHub with the new ones (upload, then commit to `main`). Codemagic builds and sends the new version to TestFlight automatically, and the build number goes up by itself.
+
+If `package.json` or `codemagic.yaml` changed too, upload those as well. They list the add-ons built into the app. For example, iPhone vibration needs the Haptics add-on listed in `package.json`. In the game, **Settings** shows *Haptics: ready* when it's built in.
 
 ## If a build fails
 
