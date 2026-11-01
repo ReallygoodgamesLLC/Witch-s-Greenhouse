@@ -495,6 +495,13 @@ img{-webkit-user-drag:none;user-select:none}
 .lbd-list li.me{background:linear-gradient(90deg,#4a2a6a,#341c4c);border-color:var(--lilac)}
 .lbd-list li.msg{display:block;text-align:center;color:var(--muted);font-weight:700}
 .lbd-me{margin:0;font-size:13px;color:var(--muted);text-align:center}
+.lbd-list li.other{cursor:pointer}
+.lbd-list li.other i{font-style:normal;color:var(--muted);font-size:18px;line-height:1;padding:0 2px}
+.lbd-list li.other:active{background:rgba(255,255,255,.14)}
+.lbd-list li{grid-template-columns:40px 1fr auto auto}
+.lbd-hidden{background:none;border:0;color:var(--gold);font:800 13px var(--body);text-decoration:underline;cursor:pointer;padding:2px 6px}
+.rpt{display:flex;flex-direction:column;gap:8px;width:100%;grid-column:1 / -1}
+.rpt p{margin:0 0 4px;color:var(--muted);font-size:14px;text-align:center}
 #sheet.lbsheet{width:min(460px,100%)}
 #sheet.lbsheet > .lbd{grid-column:1 / -1;grid-row:auto}
 #sheet.lbsheet > .btns{display:none}
@@ -1576,8 +1583,37 @@ async function gcScores() {
 }
 // The leaderboard screen is the game's own: it reads the scores from Game Center and draws them here.
 const lbView = { board: 'level', who: 'all' };
+// Reporting and hiding players. Reports are emailed to us in the background; hidden players are only hidden on this device.
+const REPORT_TO = 'reallygoodgamesllc@gmail.com';
+async function sendReport(e, name) {
+  const body = { _subject: "Witch's Greenhouse name report: " + name, _template: 'table', _captcha: 'false',
+    'Reported name': name, 'Reported player ID': e.id || '', 'Game Center nickname': e.name || '', 'Leaderboard': lbView.board === 'level' ? 'Highest Level' : 'Stars Collected',
+    'Reported by': S.username || '', 'Reporter player ID': (GC.player && GC.player.gamePlayerId) || '', 'Date': new Date().toISOString() };
+  try {
+    const r = await fetch('https://formsubmit.co/ajax/' + REPORT_TO, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(body) });
+    if (r.ok) return true;
+  } catch (err) {}
+  // no connection: fall back to a pre-filled email the player can send
+  try { location.href = 'mailto:' + REPORT_TO + '?subject=' + encodeURIComponent(body._subject) + '&body=' + encodeURIComponent(Object.entries(body).filter(([k]) => k[0] !== '_').map(([k, v]) => k + ': ' + v).join('\n')); return true; } catch (err) { return false; }
+}
+function playerMenu(e, name) {
+  sfx.tap();
+  const body = document.createElement('div'); body.className = 'rpt';
+  body.innerHTML = '<p>Is this name offensive or inappropriate? Report it and we’ll review it within 24 hours. You can also hide this player so you won’t see them on your leaderboards.</p>';
+  const back = () => openLeaderboards();
+  modal({ title: name, body, buttons: [
+    { label: 'Report Name', onClick: async (btn) => {
+      if (btn.dataset.busy) return; btn.dataset.busy = '1'; btn.textContent = 'Sending…';
+      S.reported = S.reported || []; if (e.id && !S.reported.includes(e.id)) S.reported.push(e.id); save();
+      const ok = await sendReport(e, name);
+      back(); toast(ok ? 'Thanks. ' + name + ' has been reported and we’ll review it within 24 hours.' : 'The report couldn’t be sent. Please email ' + REPORT_TO + '.');
+    } },
+    { label: 'Hide Player', alt: true, onClick: () => { S.hiddenPlayers = S.hiddenPlayers || []; if (e.id && !S.hiddenPlayers.includes(e.id)) S.hiddenPlayers.push(e.id); save(); back(); toast(name + ' is hidden. You won’t see them on your leaderboards.'); } },
+    { label: 'Cancel', alt: true, onClick: back }
+  ] });
+}
 // Show the name picked in the game (stored with the score); fall back to the Game Center nickname.
-function lbName(e) { if (e.me && S.username) return S.username; const n = codeToName(e.context); return n.length >= 3 && !nameBlocked(n) ? n : (e.name || 'Player'); }
+function lbName(e) { if (e.me && S.username) return S.username; if (e.id && (S.reported || []).includes(e.id)) return e.name || 'Player'; const n = codeToName(e.context); return n.length >= 3 && !nameBlocked(n) ? n : (e.name || 'Player'); }
 async function openLeaderboards() {
   initAudio(); sfx.tap();
   const native = isNativeApp() && gcPlugin();
@@ -1586,7 +1622,7 @@ async function openLeaderboards() {
   body.innerHTML = '<div class="lbd-tabs" role="tablist"><button type="button" role="tab" data-b="level">Highest Level</button><button type="button" role="tab" data-b="stars">Stars Collected</button></div>' +
     '<div class="lbd-who"><button type="button" data-w="all">Everyone</button><button type="button" data-w="friends">Friends</button></div><ol class="lbd-list" aria-live="polite"></ol><p class="lbd-me"></p>';
   const list = body.querySelector('.lbd-list'), me = body.querySelector('.lbd-me');
-  const row = (r, name, score, mine) => { const li = document.createElement('li'); li.className = mine ? 'me' : ''; li.innerHTML = '<b></b><span></span><em></em>'; li.querySelector('b').textContent = r <= 3 ? ['\u{1F947}', '\u{1F948}', '\u{1F949}'][r - 1] : r; li.querySelector('span').textContent = name; li.querySelector('em').textContent = fmt(score); return li; };
+  const row = (r, name, score, mine, e) => { const li = document.createElement('li'); li.className = mine ? 'me' : (e ? 'other' : ''); li.innerHTML = '<b></b><span></span><em></em>' + (e && !mine ? '<i aria-hidden="true">\u22ef</i>' : ''); if (e && !mine) { li.setAttribute('role', 'button'); li.tabIndex = 0; li.setAttribute('aria-label', name + ', options to report or hide'); li.addEventListener('click', () => playerMenu(e, name)); } li.querySelector('b').textContent = r <= 3 ? ['\u{1F947}', '\u{1F948}', '\u{1F949}'][r - 1] : r; li.querySelector('span').textContent = name; li.querySelector('em').textContent = fmt(score); return li; };
   const mineScore = () => (lbView.board === 'level' ? Math.max(0, (S.level || 1) - 1) : (S.starBank || 0));
   const draw = async () => {
     body.querySelectorAll('[data-b]').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.b === lbView.board)));
@@ -1598,7 +1634,11 @@ async function openLeaderboards() {
       const r = await gcPlugin().loadScores({ leaderboardId: LB[lbView.board], friends: lbView.who === 'friends', count: 50 });
       list.innerHTML = '';
       if (!r.entries || !r.entries.length) list.innerHTML = '<li class="msg">' + (lbView.who === 'friends' ? 'None of your Game Center friends have a score yet.' : 'No scores yet. Yours will be the first!') + '</li>';
-      else r.entries.forEach((e) => list.appendChild(row(e.rank, lbName(e), e.score, e.me)));
+      const hid = S.hiddenPlayers || [], shown = (r.entries || []).filter((e) => !(e.id && hid.includes(e.id)));
+      if (r.entries && r.entries.length && !shown.length) list.innerHTML = '<li class="msg">Everyone on this list is hidden.</li>';
+      else shown.forEach((e) => list.appendChild(row(e.rank, lbName(e), e.score, e.me, e)));
+      if (hid.length) { const u = document.createElement('button'); u.type = 'button'; u.className = 'lbd-hidden'; u.textContent = 'Show ' + hid.length + ' hidden player' + (hid.length > 1 ? 's' : ''); u.addEventListener('click', () => { S.hiddenPlayers = []; save(); sfx.tap(); draw(); }); me.after(u); body.querySelectorAll('.lbd-hidden').forEach((x) => { if (x !== u) x.remove(); }); }
+      else body.querySelectorAll('.lbd-hidden').forEach((x) => x.remove());
       if (r.mine && !(r.entries || []).some((e) => e.me)) me.textContent = 'You: #' + fmt(r.mine.rank) + ' with ' + fmt(r.mine.score);
       else if (!r.mine) me.textContent = 'Your score appears here after it reaches Game Center.';
     } catch (e) { list.innerHTML = '<li class="msg">Scores couldn\u2019t load. Check your internet connection and try again.</li>'; }
