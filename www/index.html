@@ -1517,15 +1517,30 @@ const NAME_MAX = 10;   // the name is packed into the leaderboard score's contex
 const cleanName = (n) => String(n || '').replace(/[^A-Za-z0-9 _]/g, '').replace(/\s+/g, ' ').trim().slice(0, NAME_MAX).trim();
 // Name filter: other players see these names on the leaderboard, so offensive ones are refused.
 // Long roots are blocked anywhere in the name; short ones only as a whole word, so names like Glass, Peacock or Grapevine still work.
-const BAD_ANY = ['fuck', 'fuk', 'fck', 'shit', 'cunt', 'bitch', 'biatch', 'bastard', 'whore', 'slut', 'piss', 'twat', 'wank', 'bollock', 'nigg', 'nigga', 'niga', 'faggot', 'fagot', 'retard', 'tranny', 'porn', 'penis', 'vagina', 'dildo', 'boob', 'hitler', 'molest', 'pedophil', 'paedo', 'rapist', 'wetback', 'beaner', 'kike', 'asshole', 'arsehole', 'motherf', 'jizz', 'blowjob', 'handjob', 'masturb', 'orgasm', 'erection', 'horny', 'nazi', 'kkk', 'killyou', 'suicide'];
-const BAD_WORD = ['ass', 'arse', 'cum', 'fag', 'fags', 'tit', 'tits', 'titty', 'sex', 'sexy', 'dick', 'dicks', 'cock', 'cocks', 'pussy', 'anal', 'anus', 'rape', 'raped', 'homo', 'dyke', 'spic', 'chink', 'gook', 'coon', 'jap', 'pedo', 'nude', 'nudes', 'naked', 'semen', 'crap', 'damn', 'butt', 'poop', 'fap', 'milf', 'thot', 'hoe', 'hoes', 'kys', 'nig'];
+const BAD_ANY = ['fuck', 'fuk', 'fck', 'shit', 'cunt', 'bitch', 'biatch', 'bastard', 'whore', 'slut', 'piss', 'twat', 'wank', 'bollock', 'nigg', 'nigga', 'niga', 'faggot', 'fagot', 'retard', 'tranny', 'porn', 'penis', 'vagina', 'dildo', 'boob', 'hitler', 'molest', 'pedophil', 'paedo', 'rapist', 'wetback', 'beaner', 'kike', 'asshole', 'arsehole', 'motherf', 'jizz', 'blowjob', 'handjob', 'masturb', 'orgasm', 'erection', 'horny', 'nazi', 'kkk', 'killyou', 'suicide', 'jackass', 'smartass', 'fatass', 'dumbass', 'badass', 'lardass', 'kickass', 'assclown', 'asshat', 'butthole', 'titties', 'titty', 'boner', 'dickhead', 'douche', 'skank', 'phuck', 'fuq', 'beeyotch', 'biotch', 'cocaine', 'heroin', 'killme', 'killurself', 'kms', 'shithead', 'dipshit', 'bullshit', 'goddam', 'cumshot', 'creampie', 'hentai', 'stripper', 'hooker', 'damn', 'dammit', 'damit', 'dangit', 'pissed', 'freakin', 'frickin', 'frick', 'fricking'];
+const BAD_WORD = ['ass', 'arse', 'cum', 'fag', 'fags', 'tit', 'tits', 'titty', 'sex', 'sexy', 'dick', 'dicks', 'cock', 'cocks', 'pussy', 'anal', 'anus', 'rape', 'raped', 'homo', 'dyke', 'spic', 'chink', 'gook', 'coon', 'jap', 'pedo', 'nude', 'nudes', 'naked', 'semen', 'crap', 'damn', 'butt', 'poop', 'fap', 'milf', 'thot', 'hoe', 'hoes', 'kys', 'nig', 'azz', 'vag', 'wtf', 'stfu', 'fml', 'prick', 'pricks', 'meth', 'weed', 'crack', 'die', 'kill', '69', '420', 'idiot', 'stupid', 'loser', 'sucks', 'dumb', 'fart', 'farty', 'turd', 'poo', 'poopy', 'pee', 'peepee', 'weewee', 'booty', 'buttface', 'butthead', 'buttface', 'wiener', 'weiner', 'balls', 'ballz', 'nuts', 'nutsack', 'scrotum', 'testicle', 'bum'];
+// Short words hidden inside a run-together name (boatsnhoes, bigdickenergy). These are matched anywhere in the name
+// after removing ordinary words that happen to contain them (glass, peacock, grape, cumin...).
+const BAD_SUB = ['ass', 'hoe', 'tits', 'titty', 'titti', 'dick', 'cock', 'cum', 'fag', 'sex', 'rape', 'anal', 'butt', 'poop', 'fart', 'turd', 'coon', 'pedo', 'homo', 'dumb', 'crap', 'dyke', 'spic', 'damn', 'boner', 'penis', 'vag', 'wtf', 'stfu', 'kys', 'milf', 'nude', 'naked', 'semen', 'pussy', 'puss', 'dildo', 'horny'];
+const BAD_SAFE = ['glass', 'class', 'bass', 'pass', 'mass', 'grass', 'brass', 'lass', 'sass', 'assassin', 'assist', 'assign', 'asset', 'assum', 'assemb', 'assort', 'assure', 'cassie', 'cassandra', 'cassidy', 'massive', 'embass', 'compass', 'harass', 'jassy', 'picasso', 'molass', 'bassoon', 'tassel', 'passion', 'lasso', 'hassle', 'crass', 'carcass', 'assia', 'chassis', 'cassia', 'cassius', 'casserole', 'cassette', 'nassau', 'assam', 'hassan', 'jasser',
+  'shoe', 'phoeb', 'hoedown', 'whoever', 'hoey',
+  'dickens', 'dickinson', 'benedick', 'dickson', 'riddick', 'dickory',
+  'peacock', 'hancock', 'cockatoo', 'cockatiel', 'cockle', 'shuttlecock', 'hitchcock', 'woodcock', 'babcock', 'cocker', 'cockpit', 'cockroach', 'cocktail', 'gamecock', 'stopcock', 'weathercock', 'cockney',
+  'cumin', 'cucumber', 'cumulus', 'document', 'circum', 'cumberland', 'cummins', 'accum', 'encumb', 'incumb',
+  'sextant', 'sexton', 'essex', 'sussex', 'wessex', 'grape', 'drape', 'trapez', 'scrape', 'crape', 'rapeseed', 'analise', 'analys', 'canal', 'banal', 'analog', 'annal', 'kanal',
+  'butter', 'button', 'buttress', 'butte', 'rebutt', 'farther', 'fartlek', 'saturday', 'sturdy', 'raccoon', 'cocoon', 'tycoon', 'torpedo', 'speedo', 'homogen', 'homophone', 'dumbo', 'dumbledore', 'dumbbell', 'dumbwaiter', 'scrap', 'vandyke', 'spice', 'spick', 'damnation', 'vague', 'vagab', 'savage', 'ravage', 'pussywil', 'pusswil', 'cassio', 'assaf', 'hoeun', 'cumber', 'dickey', 'cassad', 'tasso', 'hassel', 'dickie', 'cockburn', 'sexsmith', 'bassett', 'massey', 'glasser', 'puss in boots', 'pussinboots'];
+const BAD_SUB_RE = BAD_SUB.map((w) => new RegExp(w.match(/(.)\1*/g).map((r) => r[0] + '{' + r.length + ',}').join('')));
+// each short word also matches stretched spellings and plurals, e.g. ass -> ASSSS, asses; butt -> butttts
+const BAD_WORD_RE = BAD_WORD.map((w) => new RegExp('^' + w.match(/(.)\1*/g).map((r) => r[0].replace(/\W/g, '') + '{' + r.length + ',}').join('') + '(e?[sz]+|it|ed|ing|face|head|hole|wad|bag|lord|hat|wipe|brain|stain)?$'));   // plurals too: butts, butttts, asses
 const leet = (t) => t.toLowerCase().replace(/[0@4]/g, (c) => (c === '0' ? 'o' : 'a')).replace(/[1!]/g, 'i').replace(/3/g, 'e').replace(/5/g, 's').replace(/7/g, 't').replace(/8/g, 'b').replace(/9/g, 'g');
 const squeeze = (t) => t.replace(/(.)\1+/g, '$1');
 function nameBlocked(n) {
   const raw = String(n || ''); const flat = leet(raw.replace(/[ _]/g, ''));
+  let rest = flat; BAD_SAFE.forEach((w) => { rest = rest.split(w.replace(/ /g, '')).join('_'); });
+  if (BAD_SUB_RE.some((re) => re.test(rest))) return true;
   if (BAD_ANY.some((w) => flat.includes(w) || (squeeze(w).length >= 4 && squeeze(flat).includes(squeeze(w))))) return true;
-  const words = (raw.match(/[A-Z]?[a-z0-9]+|[A-Z0-9]+(?![a-z])/g) || []).map(leet).concat([flat]);
-  return words.some((w) => BAD_WORD.includes(w) || BAD_WORD.includes(squeeze(w)));
+  const toks = raw.match(/[A-Z]?[a-z0-9]+|[A-Z0-9]+(?![a-z])/g) || []; const words = toks.map(leet).concat(toks.map((w) => w.toLowerCase()), [flat, raw.replace(/[ _]/g, '').toLowerCase()]);
+  return words.some((w) => BAD_WORD_RE.some((re) => re.test(w)));
 }
 // Pack a name (up to 10 of A-Z a-z 0-9 space _) into one whole number and back. Game Center keeps that number with each score.
 const NAME_CH = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789 _';
