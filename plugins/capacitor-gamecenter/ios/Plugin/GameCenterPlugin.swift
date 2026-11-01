@@ -98,7 +98,7 @@ public class GameCenterPlugin: CAPPlugin, GKGameCenterControllerDelegate {
             lb.loadEntries(for: friends ? .friendsOnly : .global, timeScope: .allTime, range: NSRange(location: 1, length: count)) { local, entries, total, err in
                 if let err = err { call.reject(err.localizedDescription); return }
                 func row(_ e: GKLeaderboard.Entry) -> [String: Any] {
-                    return ["rank": e.rank, "score": e.score, "name": e.player.alias, "context": String(e.context), "me": e.player.gamePlayerID == GKLocalPlayer.local.gamePlayerID]
+                    return ["rank": e.rank, "score": e.score, "name": e.player.alias, "id": e.player.gamePlayerID, "context": String(e.context), "me": e.player.gamePlayerID == GKLocalPlayer.local.gamePlayerID]
                 }
                 var out: [String: Any] = ["entries": (entries ?? []).map(row), "total": total]
                 if let local = local { out["mine"] = row(local) }
