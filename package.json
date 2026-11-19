@@ -1,6 +1,6 @@
 {
   "name": "witchs-greenhouse",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "description": "Witch's Greenhouse wrapped as an iPhone and iPad app with Capacitor.",
   "scripts": {
