@@ -69,6 +69,10 @@
     questClaim() { if (!ok()) return; osc(SFX, T(), 880, 0.4, 'triangle', 0.12, 0.3); osc(SFX, T(0.09), 1320, 0.4, 'triangle', 0.12, 0.3); },
     questPop() { if (!ok()) return; osc(SFX, T(), 1320, 0.45, 'triangle', 0.12, 0.35); },
     coin() { if (!ok()) return; bell(SFX, T(), N(36), 0.5, 0.05, 0.5, 2, 1); bell(SFX, T(0.08), N(39), 0.6, 0.05, 0.5, 2, 1); },
+    // "Sparkle Coins": coins bursting out of an explosion twinkle up a bright scale instead of clanking like metal
+    coinBurst() { if (!ok()) return; [0, 2, 4, 7, 9, 12, 14, 16].forEach((s, i) => bell(SFX, T(i * 0.035 + Math.random() * 0.02), N(36 + s), 0.45, 0.04, 0.7, 4.01, 0.9)); },
+    // one coin landing in the counter: a twinkle that climbs the scale as more arrive
+    coinClink(i) { if (!ok()) return; const sc = [0, 2, 4, 7, 9, 12, 14, 16, 19, 21, 24]; bell(SFX, T(), N(36 + sc[Math.min(Math.floor(i || 0), sc.length - 1)]), 0.35, 0.045, 0.6, 4.01, 0.8); },
     win() { if (!ok()) return; [0, 3, 7, 10, 12, 15, 19, 24].forEach((s, i) => pluck(SFX, T(i * 0.08), N(s + 9), 0.12, 0.5)); [12, 16, 19, 24].forEach((s, i) => bell(SFX, T(0.7 + i * 0.08), N(s + 21), 1.5, 0.05, 0.8)); },
     bad() { if (!ok()) return; for (let i = 0; i < 4; i++) osc(SFX, T(i * 0.06), N(-10 + i), 0.18, 'sine', 0.08, 0.2, N(-14 + i)); },
     merge(t) { if (!ok()) return; const b = up(N(9), (t || 1) * 2); [0, 7, 12].forEach((s, i) => bell(SFX, T(i * 0.05), up(b, s), 0.8, 0.06, 0.6, 1.41, 1.2)); noise(SFX, T(), 0.3, 0.04, 'bandpass', 600, 2000, 0.3); },
