@@ -86,6 +86,7 @@ img{-webkit-user-drag:none;user-select:none}
 @keyframes pwob{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg) scale(1.05)}}
 .tile.potion .pbub{position:absolute;left:50%;top:6%;width:12%;height:12%;border-radius:50%;background:rgba(255,255,255,.85);box-shadow:0 0 4px rgba(255,255,255,.8);pointer-events:none;animation:pbub 1.4s ease-out infinite}
 .tile.potion .pbub:nth-of-type(2){animation-delay:.45s;left:40%;width:9%;height:9%}.tile.potion .pbub:nth-of-type(3){animation-delay:.9s;left:58%;width:10%;height:10%}
+.tile.potion.pop img{animation:pop .2s ease-in forwards}.tile.pop .pbub{display:none}   /* a popped potion must vanish, not keep wobbling */
 @keyframes pbub{0%{transform:translateY(0) scale(.4);opacity:0}20%{opacity:1}100%{transform:translateY(-110%) translateX(20%) scale(1.2);opacity:0}}
 @media (prefers-reduced-motion: reduce){.tile.potion img,.tile.potion .pbub{animation:none}}
 .tile.swirl img{animation:swirl .5s ease-in-out}
@@ -93,7 +94,11 @@ img{-webkit-user-drag:none;user-select:none}
 .vine{position:absolute;left:0;top:0;width:var(--cell);height:var(--cell);transition:opacity .3s, transform .3s}
 .vine img{width:100%;height:100%;display:block}
 .vine.gone{opacity:0;transform:scale(1.6) rotate(20deg)}
-.vine.web{z-index:2}.vine.snap{animation:vsnap .3s ease-out}@keyframes vsnap{30%{transform:scale(1.15) rotate(-5deg)}60%{transform:scale(.94) rotate(3deg)}}.vine.web.gone{transform:scale(1.5);opacity:0}
+.vine.web{z-index:2}.vine.web > img{opacity:.58}.vine.snap{animation:vsnap .3s ease-out}@keyframes vsnap{30%{transform:scale(1.15) rotate(-5deg)}60%{transform:scale(.94) rotate(3deg)}}.vine.web.gone{transform:scale(1.5);opacity:0}
+.board-frame{position:relative}
+.board-frame.shaped,#app[class*="lv-"]:has(#levelView:not([hidden])) .board-frame.shaped{border-color:transparent!important;background:transparent!important;box-shadow:none!important}
+.board-frame .bshape{position:absolute;z-index:0;pointer-events:none;overflow:visible;filter:drop-shadow(0 0 16px var(--lv-glow,rgba(0,0,0,.4)))}
+.board-frame .board{z-index:1}
 .board.shake1{animation:shake1 .3s}
 .board.shake2{animation:shake2 .45s}
 
@@ -645,6 +650,10 @@ button.gw-card:focus-visible{outline:4px solid #fff;outline-offset:3px}
 /* Overlays */
 #fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50}
 .flyer{position:fixed;z-index:60;pointer-events:none;border-radius:9px;filter:drop-shadow(0 0 8px rgba(255,224,138,.9));object-fit:contain}
+.flyer.coinfx{filter:none}
+.coin3d{position:absolute;inset:0;transform-style:preserve-3d}
+.coin3d>*{position:absolute;inset:0;width:100%;height:100%;border-radius:50%;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.coin3d>i{backface-visibility:visible;-webkit-backface-visibility:visible;background:radial-gradient(circle at 35% 30%,#ffe27a,#d99a1c 55%,#8a5a0c);box-shadow:inset 0 0 0 1px rgba(90,50,0,.5)}
 .floater{position:fixed;z-index:61;pointer-events:none;font-family:var(--display);color:var(--cream);text-shadow:0 2px 0 #3a1f0e, 0 0 10px rgba(255,214,90,.8);white-space:nowrap;transform:translate(-50%,-50%);animation:rise 1s ease-out forwards}
 #combo{position:fixed;left:50%;top:42%;z-index:62;pointer-events:none;font-family:var(--display);font-size:clamp(40px,12vw,58px);color:var(--gold-hi);white-space:nowrap;
   text-shadow:0 3px 0 #8a4b12, 0 6px 0 #3a1f0e, 0 0 24px rgba(255,200,80,.9);-webkit-text-stroke:1.5px #6b3a10;opacity:0;transform:translate(-50%,-50%)}
@@ -1203,6 +1212,26 @@ body.store-open #app.home-mode .hud{visibility:hidden}
   #app[class*="lv-"]:has(#levelView:not([hidden])) .boosters{gap:10px}
   #app[class*="lv-"]:has(#levelView:not([hidden])) .booster{width:46px;height:46px}
   #app[class*="lv-"]:has(#levelView:not([hidden])) .booster .count{min-width:20px;height:20px;font-size:12px;right:-6px;bottom:-6px}
+}
+
+/* ===== Wide boards (10 columns): the middle column grows and the side columns give up some room ===== */
+@media (orientation: landscape) and (min-aspect-ratio: 5/4) {
+  html #app.wideboard[class*="lv-"]:has(#levelView:not([hidden])) .levelview{grid-template-columns:minmax(162px,1fr) minmax(0,calc((100dvh - 12px) * var(--bratio,1))) minmax(162px,1fr);gap:8px}
+  html.native #app.wideboard[class*="lv-"]:has(#levelView:not([hidden])) .levelview{grid-template-columns:minmax(162px,1fr) minmax(0,calc((100dvh - 14px - var(--sab)) * var(--bratio,1))) minmax(162px,1fr)}
+  html #app.wideboard[class*="lv-"]:has(#levelView:not([hidden])) .lvwitch{width:calc((100vw - (100dvh - 12px) * var(--bratio,1)) / 2 - 12px)}
+  html #app.wideboard[class*="lv-"]:has(#levelView:not([hidden])) .lvwitch p{display:none}
+}
+/* small phones: on wide boards the goals stack in a narrow column so the board can stay big enough to tap */
+@media (orientation: landscape) and (min-aspect-ratio: 5/4) and (max-width: 900px) {
+  html #app.wideboard[class*="lv-"]:has(#levelView:not([hidden])) .levelview,
+  html.native #app.wideboard[class*="lv-"]:has(#levelView:not([hidden])) .levelview{grid-template-columns:minmax(104px,1fr) minmax(0,calc((100dvh - 12px) * var(--bratio,1))) minmax(172px,1fr);gap:6px}   /* the right column keeps room for the gem and coin counters */
+  html #app.wideboard[class*="lv-"]:has(#levelView:not([hidden])) .goals{flex-direction:column;align-items:stretch;gap:4px;padding:6px 10px}
+  html #app.wideboard[class*="lv-"]:has(#levelView:not([hidden])) .goal{justify-content:space-between}
+  html #app.wideboard[class*="lv-"]:has(#levelView:not([hidden])) .goal .gimg{width:34px;height:34px}
+  html #app.wideboard[class*="lv-"]:has(#levelView:not([hidden])) .goal b{font-size:22px}
+  html #app.wideboard[class*="lv-"]:has(#levelView:not([hidden])) .movesbox{padding:2px 10px}
+  html #app.wideboard[class*="lv-"]:has(#levelView:not([hidden])) .movesbox small{display:none}
+  html #app.wideboard[class*="lv-"]:has(#levelView:not([hidden])) .movesbox b{font-size:30px;margin-inline:auto}
 }
 </style>
 
@@ -1864,6 +1893,14 @@ let toastT = 0;
 function toast(msg) { const t = $('toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), 2400); }
 function bump(el) { if (!el) return; el.classList.remove('bump'); void el.offsetWidth; el.classList.add('bump'); }
 function rectCenter(r) { return [r.left + r.width / 2, r.top + r.height / 2]; }
+// A small 3D coin: front and back faces with a gold rim made of stacked discs, so it shows its thickness as it turns.
+function coin3d(sz) {
+  const c = document.createElement('div'); c.className = 'coin3d'; const th = Math.max(3, sz * 0.13), n = 6;
+  for (let k = 0; k < n; k++) { const e = document.createElement('i'); e.style.transform = `translateZ(${-th / 2 + (th * k) / (n - 1)}px)`; c.appendChild(e); }
+  const f = document.createElement('img'); f.src = IMG('h_coin_c'); f.alt = ''; f.style.transform = `translateZ(${th / 2 + 0.5}px)`;
+  const b = document.createElement('img'); b.src = IMG('h_coin_c'); b.alt = ''; b.style.transform = `rotateY(180deg) translateZ(${th / 2 + 0.5}px)`;
+  c.append(f, b); return c;
+}
 function fly(src, fromRect, toEl, opts) {
   opts = opts || {};
   const to = toEl.getBoundingClientRect(); const size = opts.size || Math.min(fromRect.width, 52);
@@ -2018,7 +2055,7 @@ function modal(o) {
 /* =========================================================
    GARDEN · match-3
    ========================================================= */
-const COLS = 8, ROWS = 8, N = COLS * ROWS;
+const COLS = 10, ROWS = 8, N = COLS * ROWS;   // the grid is 10 wide; most boards use the middle 8 columns, wide boards use all 10
 const MAX_LEVEL = 5000;
 const DIFFS = ['easy', 'medium', 'hard', 'easy', 'medium', 'super'];
 const DIFF_NAMES = { easy: 'Easy', medium: 'Medium', hard: 'Hard', super: 'Super Hard' };
@@ -2035,6 +2072,34 @@ const SHAPES = [
   ['########', '########', '########', '########', '##.##.##', '########', '########', '########'],
   ['.######.', '########', '########', '##....##', '##....##', '########', '########', '.######.']
 ];
+// Odd-shaped boards (like Fishdom's): mixed in from level 41 on and more often the further you go.
+const ODD_SHAPES = [
+  ['....####', '...#####', '########', '########', '########', '#####...', '####....', '........'],   // stairs
+  ['###..###', '###..###', '###..###', '########', '########', '###..###', '###..###', '###..###'],   // twin towers with a bridge
+  ['...##...', '..####..', '.######.', '########', '..####..', '..####..', '..####..', '..####..'],   // arrow
+  ['#####...', '#####...', '########', '..######', '..######', '########', '...#####', '...#####'],   // lightning bolt
+  ['##....##', '###..###', '########', '.######.', '.######.', '########', '###..###', '##....##'],   // butterfly
+  ['##.##.##', '##.##.##', '########', '########', '########', '########', '########', '##....##'],   // castle
+  ['####....', '#####...', '######..', '.######.', '..######', '...#####', '....####', '.....###'],   // diagonal river
+  ['########', '########', '########', '..####..', '..####..', '..####..', '..####..', '..####..'],   // big T
+  ['..###...', '.#####.#', '########', '########', '########', '.#####.#', '..###...', '........'],   // fish
+  ['########', '########', '##.##.##', '########', '########', '##.##.##', '########', '########'],   // stepping stones
+  ['.##..##.', '####.###', '########', '.######.', '.######.', '########', '###.####', '.##..##.'],   // flower
+  ['###.....', '####....', '#####...', '########', '########', '...#####', '....####', '.....###']    // hourglass on its side
+];
+// Wide boards, 10 columns: these use the extra room on either side of the board. From level 61 on.
+const WIDE_SHAPES = [
+  ['...####...', '...####...', '##########', '##########', '##########', '.########.', '...####...', '...####...'],   // big cross
+  ['.....#####', '....######', '##########', '##########', '##########', '######....', '#####.....', '..........'],   // wide stairs
+  ['####..####', '####..####', '##########', '##########', '####..####', '####..####', '####..####', '..........'],   // two islands and a bridge
+  ['###....###', '####..####', '##########', '.########.', '.########.', '##########', '####..####', '###....###'],   // wide butterfly
+  ['###.##.###', '##########', '##########', '##########', '##########', '##########', '###....###', '###....###'],   // wide castle
+  ['....##....', '...####...', '..######..', '##########', '##########', '.########.', '..######..', '..........'],   // ship
+  ['######....', '######....', '##########', '....######', '....######', '##########', '######....', '######....'],   // zigzag
+  ['###....###', '####..####', '##########', '##########', '##########', '.########.', '..######..', '...####...']    // heart
+];
+// narrower shapes sit in the middle of the 10-column grid
+const padShape = (sh) => sh.map((row) => { const L = (COLS - row.length) >> 1; return '.'.repeat(L) + row + '.'.repeat(COLS - row.length - L); });
 const G = { tiles: [], mask: [], vines: new Map(), webs: new Map(), webEls: new Map(), def: null, goals: [], moves: 0, score: 0, busy: false, sel: null, armed: null, drag: null, hintT: 0, cell: 44, els: new Map(), vineEls: new Map(), shown: [], potsPending: 0, inLevel: false, pendingUnlock: null, preSel: new Set() };
 let nextId = 1;
 const mk = (type, special) => ({ id: nextId++, type, special: special || null });
@@ -2062,8 +2127,14 @@ function levelDef(n) {
   for (let i = pool.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [pool[i], pool[j]] = [pool[j], pool[i]]; }
   if (n === 1) pool.splice(pool.indexOf('sunflower'), 1), pool.unshift('sunflower');
   const colors = pool.slice(0, ncol);
-  let shape = SHAPES[0];
+  let shape = SHAPES[0], odd = false;
   if (n > 6 && r() < (diff === 'easy' ? 0.35 : 0.8)) shape = SHAPES[1 + Math.floor(r() * (SHAPES.length - 1))];
+  // from level 41 an odd shape takes over some levels, more often later on (its own seed so other levels keep their layouts)
+  if (n > 40) { const r2 = seeded(n * 104729 + 3); const chance = Math.min(0.75, 0.3 + (n - 40) / 200) * (diff === 'easy' ? 0.6 : 1);
+    if (r2() < chance) { const k = Math.floor(r2() * ODD_SHAPES.length); shape = ODD_SHAPES[k]; odd = true;
+      if (n > 60 && r2() < Math.min(0.5, 0.2 + (n - 60) / 300)) shape = WIDE_SHAPES[Math.floor(r2() * WIDE_SHAPES.length)];
+      if (r2() < 0.5) shape = shape.map((row) => row.split('').reverse().join('')); } }   // sometimes mirrored
+  shape = padShape(shape);
   const mask = shape.join('').split('').map((c) => c === '#');
   const cells = []; mask.forEach((m, i) => { if (m) cells.push(i); });
   let numGoals = [r() < 0.5 ? 1 : 2, 2, r() < 0.5 ? 2 : 3, 3][di];
@@ -2084,7 +2155,8 @@ function levelDef(n) {
   const goals = []; let ci = 0; let vineCells = []; let webCells = []; let pots = null;
   kinds.forEach((k) => {
     if (k === 'tile') {
-      const need = Math.round(([14, 18, 24, 30][di] + ramp * 14 + r() * 4) * early / (tileGoals > 1 ? 1.35 : 1));
+      const fit = odd ? Math.min(1.15, 0.45 + 0.55 * cells.length / 56) : 1;   // smaller odd boards ask for fewer flowers
+      const need = Math.round(([14, 18, 24, 30][di] + ramp * 14 + r() * 4) * early / (tileGoals > 1 ? 1.35 : 1) * fit);
       goals.push({ kind: 'tile', type: colors[ci++ % colors.length], need: n === 1 ? 12 : need });
     } else if (k === 'vine') {
       const count = n === 3 ? 6 : Math.min(Math.floor(cells.length * 0.5), Math.round(([8, 12, 16, 22][di] + ramp * 10) * early));
@@ -2104,7 +2176,7 @@ function levelDef(n) {
       goals.push({ kind: 'pot', need });
     }
   });
-  const moves = Math.max(14, Math.round([28, 25, 22, 20][di] - ramp * 4 + (goals.length - 1) * 2));
+  const moves = Math.max(14, Math.round([28, 25, 22, 20][di] - ramp * 4 + (goals.length - 1) * 2)) + (odd && cells.length < 48 ? 2 : 0);
   return { n, diff, pool: colors, mask, goals, vineCells, webCells, pots, moves, coins: [30, 50, 90, 160][di] + Math.floor(ramp * 30), energy: [8, 10, 14, 20][di] };
 }
 function randType() { return G.def.pool[rand(G.def.pool.length)]; }
@@ -2170,6 +2242,7 @@ function fillFresh() {
 
 function startLevel(n, pre) {
   const def = levelDef(n || S.level); G.def = def; G.mask = def.mask.slice();
+  { let a = COLS, b = -1; G.mask.forEach((m, i) => { if (m) { a = Math.min(a, colOf(i)); b = Math.max(b, colOf(i)); } }); G.c0 = a; G.bw = b - a + 1; }   // which columns this board uses
   G.goals = def.goals.map((g) => ({ ...g, have: 0 }));
   G.shown = G.goals.map(() => 0);
   G.moves = def.moves; G.score = 0; G.sel = null; G.armed = null; G.busy = false; G.failCounted = false; G.usedBooster = !!(pre && pre.length);
@@ -2234,22 +2307,80 @@ function layoutBoard() {
   const wrap = $('boardWrap'); const frame = 18;
   const w = wrap.clientWidth - frame, h = wrap.clientHeight - frame;
   if (w <= 0 || h <= 0) return;
-  G.cell = Math.max(28, Math.min(92, Math.floor(Math.min(w / COLS, h / ROWS))));
+  const bw = G.bw || 8;
+  G.cell = Math.max(24, Math.min(92, Math.floor(Math.min(w / bw, h / ROWS))));
   const b = $('board'); b.style.setProperty('--cell', G.cell + 'px');
-  b.style.width = G.cell * COLS + 'px'; b.style.height = G.cell * ROWS + 'px';
-  const cells = $('cells'); cells.style.gridTemplateColumns = `repeat(${COLS}, ${G.cell}px)`; cells.style.gridTemplateRows = `repeat(${ROWS}, ${G.cell}px)`;
+  b.style.width = G.cell * bw + 'px'; b.style.height = G.cell * ROWS + 'px';
+  const cells = $('cells'); cells.style.gridTemplateColumns = `repeat(${bw}, ${G.cell}px)`; cells.style.gridTemplateRows = `repeat(${ROWS}, ${G.cell}px)`;
   cells.innerHTML = '';
   const soil = new Set();
   if (G.def && G.def.pots) for (let c = 0; c < COLS; c++) for (let r = ROWS - 1; r >= 0; r--) { if (G.mask[r * COLS + c]) { soil.add(r * COLS + c); break; } }
   for (let i = 0; i < N; i++) {
+    if (colOf(i) < G.c0 || colOf(i) >= G.c0 + bw) continue;   // outside this board's columns
     const d = document.createElement('div');
-    if (G.mask[i]) d.className = ((rowOf(i) + colOf(i)) % 2 ? 'c1' : 'c0') + (soil.has(i) ? ' soil' : '');
+    if (G.mask[i]) d.className = ((rowOf(i) + colOf(i) - G.c0) % 2 ? 'c1' : 'c0') + (soil.has(i) ? ' soil' : '');
     else d.className = 'hole';
     cells.appendChild(d);
   }
-  renderTiles(false); renderVines(); renderWebs();
+  renderTiles(false); renderVines(); renderWebs(); drawBoardOutline();
 }
-function pos(i) { return [colOf(i) * G.cell, rowOf(i) * G.cell]; }
+// The gold frame follows the board's shape: one rounded block per cell, unioned, in three layers (shadow, gold, board colour).
+function drawBoardOutline() {
+  const b = $('board'), fr = b.parentElement; if (!fr) return;
+  let svg = fr.querySelector('svg.bshape');
+  if (!svg) { svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); svg.setAttribute('class', 'bshape'); svg.setAttribute('aria-hidden', 'true'); fr.insertBefore(svg, fr.firstChild); fr.classList.add('shaped'); }
+  const c = G.cell, M = 16, bw = G.bw || 8, W = bw * c + 2 * M, H = ROWS * c + 2 * M;
+  Object.assign(svg.style, { left: b.offsetLeft - M + 'px', top: b.offsetTop - M + 'px', width: W + 'px', height: H + 'px' });
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  const cs = getComputedStyle(fr); const v = (k, d) => (cs.getPropertyValue(k) || '').trim() || d;
+  const gold = v('--lv-gold', '#e7b65a'), goldD = v('--lv-gold-d', '#7a4b14');
+  const bg = (v('--lv-board', '') .match(/#[0-9a-f]{3,8}/gi) || ['#3b2716', '#2e1e12']);
+  // Trace the board's outline as loops of cell edges (cells on the right-hand side), then round every turn:
+  // outside corners a little, inside corners (where the frame bends inward) a lot, so both look smooth.
+  const bw2 = G.bw || 8, inB = (x, y) => x >= 0 && x < bw2 && y >= 0 && y < ROWS && G.mask[y * COLS + x + G.c0];
+  const out = new Map(); const addE = (x1, y1, x2, y2) => { const k = x1 + ',' + y1; if (!out.has(k)) out.set(k, []); out.get(k).push([x1, y1, x2, y2]); };
+  for (let y = 0; y < ROWS; y++) for (let x = 0; x < bw2; x++) {
+    if (!inB(x, y)) continue;
+    if (!inB(x, y - 1)) addE(x, y, x + 1, y);
+    if (!inB(x + 1, y)) addE(x + 1, y, x + 1, y + 1);
+    if (!inB(x, y + 1)) addE(x + 1, y + 1, x, y + 1);
+    if (!inB(x - 1, y)) addE(x, y + 1, x, y);
+  }
+  const used = new Set(), loops = [];
+  out.forEach((list) => list.forEach((e0) => {
+    if (used.has(e0)) return; const pts = []; let e = e0;
+    while (e && !used.has(e)) {
+      used.add(e); pts.push([e[0], e[1]]);
+      const dx = e[2] - e[0], dy = e[3] - e[1]; const nexts = (out.get(e[2] + ',' + e[3]) || []).filter((n) => !used.has(n));
+      // at a pinch point prefer turning right (keeps hugging the same cells)
+      nexts.sort((m, n) => { const t = (q) => { const qx = q[2] - q[0], qy = q[3] - q[1]; const cr = dx * qy - dy * qx; return cr > 0 ? 0 : cr === 0 ? 1 : 2; }; return t(m) - t(n); });
+      e = nexts[0];
+    }
+    // drop points that sit in the middle of a straight run
+    const P = pts.filter((p, i) => { const a2 = pts[(i - 1 + pts.length) % pts.length], b2 = pts[(i + 1) % pts.length]; return (p[0] - a2[0]) * (b2[1] - p[1]) - (p[1] - a2[1]) * (b2[0] - p[0]) !== 0; });
+    if (P.length > 2) loops.push(P);
+  }));
+  const RC = 0.08, RI = 0.42;   // corner radius as a share of a cell: outside corners, inside corners
+  let d = '';
+  loops.forEach((P) => {
+    const L = P.length; const seg = [];
+    for (let i = 0; i < L; i++) {
+      const p0 = P[(i - 1 + L) % L], p = P[i], p1 = P[(i + 1) % L];
+      const ax = p[0] - p0[0], ay = p[1] - p0[1], bx = p1[0] - p[0], by = p1[1] - p[1];
+      const la = Math.hypot(ax, ay), lb = Math.hypot(bx, by); const convex = ax * by - ay * bx > 0;
+      const r = Math.min(convex ? RC : RI, la / 2, lb / 2);
+      seg.push([[p[0] - ax / la * r, p[1] - ay / la * r], p, [p[0] + bx / lb * r, p[1] + by / lb * r]]);
+    }
+    const X = (q) => (q[0] * c + M).toFixed(1) + ' ' + (q[1] * c + M).toFixed(1);
+    d += 'M' + X(seg[0][2]); for (let i = 1; i <= L; i++) { const sg = seg[i % L]; d += 'L' + X(sg[0]) + 'Q' + X(sg[1]) + ' ' + X(sg[2]); } d += 'Z';
+  });
+  const lay = (fill, grow, dy) => `<path d="${d}" fill="${fill}" stroke="${fill}" stroke-width="${grow * 2}" stroke-linejoin="round" transform="translate(0 ${dy})"/>`;
+  svg.innerHTML = `<defs><linearGradient id="bshapeBg" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="${H}"><stop offset="0" stop-color="${bg[0]}"/><stop offset="1" stop-color="${bg[1] || bg[0]}"/></linearGradient></defs>`
+    + lay(goldD, 8, 6) + lay(gold, 8, 0) + lay('rgba(0,0,0,.22)', 3, 0) + lay('url(#bshapeBg)', 1.5, 0);
+  // wide boards need a wider middle column on the level screen
+  const app = $('app'); app.style.setProperty('--bratio', (bw / 8).toFixed(3)); app.classList.toggle('wideboard', bw > 8);
+}
+function pos(i) { return [(colOf(i) - (G.c0 || 0)) * G.cell, rowOf(i) * G.cell]; }
 function tileSrc(t) { return t.type === 'rainbow' ? POTION_L_SRC : t.type === 'flask' ? POTION_S_SRC : t.type === 'brew' ? POTION_M_SRC : t.type === 'pot' ? IMG('m_seedling') : TILE_IMG(t.type); }
 function tileEl(t) {
   let el = G.els.get(t.id);
@@ -2340,7 +2471,7 @@ function renderVines() {
     const [x, y] = pos(i); el.style.left = x + 'px'; el.style.top = y + 'px';
   });
 }
-function cellCenter(i) { const r = $('board').getBoundingClientRect(); return [r.left + (colOf(i) + 0.5) * G.cell, r.top + (rowOf(i) + 0.5) * G.cell]; }
+function cellCenter(i) { const r = $('board').getBoundingClientRect(); return [r.left + (colOf(i) - (G.c0 || 0) + 0.5) * G.cell, r.top + (rowOf(i) + 0.5) * G.cell]; }
 function cellRect(i) { const [x, y] = cellCenter(i); return { left: x - G.cell / 2, top: y - G.cell / 2, width: G.cell, height: G.cell }; }
 const rectTarget = (rect) => ({ getBoundingClientRect: () => rect });
 function shake(level) { if (REDUCED) return; const b = $('board'); b.classList.remove('shake1', 'shake2'); void b.offsetWidth; b.classList.add(level >= 2 ? 'shake2' : 'shake1'); }
@@ -2630,7 +2761,7 @@ async function comboSwap(p, q) {
     A.special = 'cross'; B.special = null; title = 'Cross Blast!';
   } else if (kinds === 'BL') {
     A.special = null; B.special = null;
-    for (let d = -1; d <= 1; d++) { row(r0 + d); col(c0 + d); if (r0 + d >= 0 && r0 + d < ROWS) FX.beam(br.left, br.top + (r0 + d + 0.5) * G.cell, br.right, br.top + (r0 + d + 0.5) * G.cell, '#ffb35a'); if (c0 + d >= 0 && c0 + d < COLS) FX.beam(br.left + (c0 + d + 0.5) * G.cell, br.top, br.left + (c0 + d + 0.5) * G.cell, br.bottom, '#ffb35a'); }
+    for (let d = -1; d <= 1; d++) { row(r0 + d); col(c0 + d); if (r0 + d >= 0 && r0 + d < ROWS) FX.beam(br.left, br.top + (r0 + d + 0.5) * G.cell, br.right, br.top + (r0 + d + 0.5) * G.cell, '#ffb35a'); if (c0 + d >= 0 && c0 + d < COLS) FX.beam(br.left + (c0 + d - G.c0 + 0.5) * G.cell, br.top, br.left + (c0 + d - G.c0 + 0.5) * G.cell, br.bottom, '#ffb35a'); }
     sfx.fBomb(); title = 'Mega Sparkle!';
   } else if (kinds === 'BB') {
     A.special = 'bomb'; A.radius = (A.size === 'm' || B.size === 'm') ? 3 : 2; B.special = null; title = 'Potion Party!';
@@ -2705,20 +2836,78 @@ async function winLevel() {
   await wait(700);
   const left = G.moves; let bonus = 0;
   if (left > 0) {
-    // Leftover moves fly out of the moves box as comets and burst flowers for bonus coins.
-    const n = Math.min(left, 12); const mb = $('movesBox').getBoundingClientRect(); const [mx, my] = rectCenter(mb);
+    // Finale, like Fishdom: each leftover move shoots a streak from the Moves box and turns a flower into a potion.
+    // The potions then go off one after another, sweeping across the board, and coins burst out and fly to the coin counter.
+    // Tapping the board hurries it along. Leftover moves still pay 10 coins each.
+    G.finSkip = false; const skip = () => { G.finSkip = true; }; $('board').addEventListener('pointerdown', skip);
+    const fw = (ms) => (G.finSkip ? wait(Math.min(ms, 30)) : wait(ms));
+    const n = Math.min(left, 12); const [mx, my] = rectCenter($('movesBox').getBoundingClientRect());
+    const made = [];
     for (let k = 0; k < n; k++) {
-      const cands = []; G.tiles.forEach((t, j) => { if (isColor(t)) cands.push(j); });
+      const cands = []; G.tiles.forEach((t, j) => { if (isColor(t) && !t.special && !made.includes(j) && !webbed(j)) cands.push(j); });
       if (!cands.length) break;
-      const i = cands[rand(cands.length)]; const t = G.tiles[i]; const [x, y] = cellCenter(i); const fr = REDUCED ? 6 : 16;
-      FX.comet(mx, my, x, y, fr, '#ffe08a'); sfx.fBonus(k); G.moves--; renderMoves(); bonus += 10;
-      setTimeout(() => { const col = TILE_FX[t.type] || TILE_FX.sunflower; FX.flash(x, y, G.cell * 1.4, 'rgba(255,255,255,'); FX.shatter(x, y, [col[0], '#ffffff', '#ffd23f'], 10, 1, G.cell * 0.14); FX.burst(x, y, col, 10, 1.1); const el = G.els.get(t.id); if (el) el.classList.add('pop'); haptic('tick'); }, fr * 16.7);
-      G.tiles[i] = null;
-      await wait(130);
+      const i = cands[rand(cands.length)]; const t = G.tiles[i]; const [x, y] = cellCenter(i);
+      FX.comet(mx, my, x, y, REDUCED || G.finSkip ? 3 : 9, '#fff6c8'); sfx.fBonus(k); G.moves--; renderMoves(); bonus += 10;
+      setTimeout(() => { if (G.tiles[i] !== t) return; makePotion(t, 's'); tileEl(t); FX.ring(x, y, '#ffe08a', G.cell * 0.7, 5); }, G.finSkip ? 30 : 180);
+      made.push(i); await fw(90);
     }
-    G.moves = 0; renderMoves(); await wait(320);
+    bonus += G.moves * 10; G.moves = 0; renderMoves();   // moves past 12 just count as coins
+    await fw(650);
+    // go off left to right
+    made.sort((p, q) => (p % COLS) - (q % COLS) || Math.floor(p / COLS) - Math.floor(q / COLS));
+    const coins = []; const coinEl = $('coinPill');
+    for (const i of made) {
+      const t = G.tiles[i]; if (!t) continue;
+      const [x, y] = cellCenter(i); const r = Math.floor(i / COLS), c = i % COLS;
+      FX.flash(x, y, G.cell * 2.4, 'rgba(255,255,255,'); FX.bubble(x, y, G.cell * 2.4, 30); FX.burst(x, y, ['#ffd23f', '#fff3b0', '#ffffff'], 16, 1.3);
+      sfx.fBomb(); haptic('bomb'); shake(1);
+      for (let dr = -1; dr <= 1; dr++) for (let dc = -1; dc <= 1; dc++) {
+        const rr = r + dr, cc = c + dc; if (rr < 0 || rr >= ROWS || cc < 0 || cc >= COLS) continue;
+        const j = rr * COLS + cc; const tj = G.tiles[j];
+        if (!G.mask[j] || !tj || tj.type === 'pot' || G.vines.has(j) || G.webs.has(j)) continue;
+        if (j !== i && made.includes(j) && tj.special) continue;   // let the other potions go off on their own turn
+        const el = G.els.get(tj.id); const [jx, jy] = cellCenter(j);
+        FX.burst(jx, jy, TILE_FX[tj.type] || TILE_FX.rainbow, 6, 1);
+        if (el) { el.classList.remove('sel', 'hint'); el.classList.add('pop'); }
+        G.tiles[j] = null; G.score += 30;
+        // a coin pops out of each flower and scatters
+        if (coins.length < 36 && !REDUCED) {
+          // the outer box carries the burst and a slow drift; inside is a 3D coin (two faces and a thick rim) that keeps spinning
+          const cn = document.createElement('div'); cn.className = 'flyer coinfx'; const sz = G.cell * 0.58;
+          Object.assign(cn.style, { left: jx - sz / 2 + 'px', top: jy - sz / 2 + 'px', width: sz + 'px', height: sz + 'px', perspective: sz * 5 + 'px' });
+          cn.appendChild(coin3d(sz)); document.body.appendChild(cn);
+          const ci = cn.firstChild;
+          const ang = Math.random() * Math.PI * 2, dist = G.cell * (0.6 + Math.random() * 1.2);
+          const ox = Math.cos(ang) * dist, oy = Math.sin(ang) * dist, sway = (Math.random() - 0.5) * G.cell * 0.5;
+          cn.animate([
+            { transform: 'translate(0,0) scale(.3)' },
+            { transform: `translate(${ox * 0.7}px,${oy * 0.7 - G.cell * 0.5}px) scale(1.15)`, offset: 0.12 },
+            { transform: `translate(${ox}px,${oy}px) scale(1)`, offset: 0.22 },
+            { transform: `translate(${ox + sway}px,${oy + G.cell * 0.35}px) scale(1)` }
+          ], { duration: 3200, easing: 'cubic-bezier(.2,.8,.4,1)', fill: 'forwards' });
+          const spinT = 800 + Math.random() * 700, tilt = 12 + Math.random() * 22;
+          ci.animate([{ transform: `rotateX(${tilt}deg) rotateY(0deg) translateY(0)` }, { transform: `rotateX(${tilt}deg) rotateY(180deg) translateY(-8%)` }, { transform: `rotateX(${tilt}deg) rotateY(360deg) translateY(0)` }], { duration: spinT, iterations: Infinity, delay: -Math.random() * spinT });
+          coins.push(cn);
+        }
+      }
+      sfx.coinBurst(8); renderMoves();
+      await fw(150);
+    }
+    await fw(350);
+    // all the coins stream to the coin counter
+    const tgt = coinEl.getBoundingClientRect(); const [tx, ty] = rectCenter(tgt);
+    coins.forEach((cn, k) => {
+      const r = cn.getBoundingClientRect(); const [cx, cy] = rectCenter(r);
+      cn.getAnimations().forEach((an) => an.cancel());
+      Object.assign(cn.style, { left: cx - r.width / 2 + 'px', top: cy - r.height / 2 + 'px', width: r.width + 'px', height: r.height + 'px' });
+      const dx = tx - cx, dy = ty - cy;
+      cn.animate([{ transform: 'translate(0,0) scale(1)' }, { transform: `translate(${dx * 0.3}px,${dy * 0.3 - 30}px) scale(1.15)`, offset: 0.45 }, { transform: `translate(${dx}px,${dy}px) scale(.55)`, opacity: 0.9 }],
+        { duration: REDUCED ? 200 : 560, delay: k * 18, easing: 'cubic-bezier(.45,0,.25,1)', fill: 'both' }).onfinish = () => { cn.remove(); bump(coinEl); if (k % 2 === 0) sfx.coinClink(k / 2); };
+    });
+    await dropAndCollect();
+    $('board').removeEventListener('pointerdown', skip); G.finSkip = false;
     [...G.els.entries()].forEach(([id, el]) => { if (el.classList.contains('pop')) { el.remove(); G.els.delete(id); } });
-    gravity(); { const ft = renderTiles(true, true); await wait(Math.max(450, ft + 40)); }
+    await wait(Math.min(900, 300 + coins.length * 18));
   }
   await winSplash('Level Complete!');
   const n = G.def.n;
@@ -2770,7 +2959,12 @@ async function winLevel() {
     }, 600 + i * 280);
   }
   const closeWin = () => { $('winbook').hidden = true; removeEventListener('resize', wbFit); };
-  $('wbNext').onclick = () => { initAudio(); sfx.tap(); claim(); closeWin(); exitToMap(unlocked ? n : null, true); };
+  // Next Level goes straight into the next level, without stopping at the greenhouse or the level screen
+  $('wbNext').onclick = () => {
+    initAudio(); sfx.tap(); claim(); closeWin();
+    G.busy = false; G.armed = null; clearHint(); setSel(null); G.pendingUnlock = null;
+    enterLevel(S.level, []);
+  };
   $('wbHome').onclick = () => { initAudio(); sfx.tap(); claim(); closeWin(); exitToMap(unlocked ? n : null); };
   let claimed = false;
   function claim() {
@@ -3188,7 +3382,7 @@ async function applyBooster(i) {
 /* Board input */
 function cellAt(e) {
   const r = $('board').getBoundingClientRect();
-  const c = Math.floor((e.clientX - r.left) / G.cell), rr = Math.floor((e.clientY - r.top) / G.cell);
+  const cx = Math.floor((e.clientX - r.left) / G.cell), c = cx + (G.c0 || 0), rr = Math.floor((e.clientY - r.top) / G.cell);
   if (c < 0 || c >= COLS || rr < 0 || rr >= ROWS) return -1;
   const i = rr * COLS + c; return G.mask[i] ? i : -1;
 }
