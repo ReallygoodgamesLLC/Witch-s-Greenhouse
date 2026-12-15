@@ -8,4 +8,5 @@ CAP_PLUGIN(GameCenterPlugin, "GameCenter",
   CAP_PLUGIN_METHOD(submitScore, CAPPluginReturnPromise);
   CAP_PLUGIN_METHOD(showLeaderboards, CAPPluginReturnPromise);
   CAP_PLUGIN_METHOD(loadScores, CAPPluginReturnPromise);
+  CAP_PLUGIN_METHOD(firebaseSignIn, CAPPluginReturnPromise);
 )
