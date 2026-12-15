@@ -199,6 +199,7 @@
     MUS.gain.cancelScheduledValues(AC.currentTime); MUS.gain.setValueAtTime(0.0001, AC.currentTime); MUS.gain.linearRampToValueAtTime(A.musicVol, AC.currentTime + 1.2);
     nextT = AC.currentTime + 0.08; step = 0;
     timer = setInterval(tick, 30); tick();
+    if (id === 'lullaby' && !ambT) ambT = setTimeout(ambTick, 1500);
   };
   function tick() {
     if (!cur) return;
@@ -210,7 +211,18 @@
       nextT += L; step++;
     }
   }
+  // Night sounds that go with the lullaby: crickets, and an owl now and then.
+  let ambT = 0, ambN = 0;
+  function ambTick() {
+    if (!cur || cur.id !== 'lullaby' || !AC) { ambT = 0; return; }
+    const t = AC.currentTime + 0.05;
+    for (let k = 0; k < 3; k++) osc(MUS, t + k * 0.07, 4300 + (ambN % 3) * 180, 0.045, 'sine', 0.035);
+    if (ambN % 11 === 5) { osc(MUS, t, 370, 0.32, 'sine', 0.12, 0.3, 340); osc(MUS, t + 0.42, 330, 0.34, 'sine', 0.12, 0.3, 290); }
+    ambN++; ambT = setTimeout(ambTick, 620 + Math.random() * 500);
+  }
+  A.playSwish = function () { if (!A.ctx()) return; const t = AC.currentTime; osc(SFX, t, 500, 0.28, 'sine', 0.05, 0.2, 1400); osc(SFX, t + 0.3, 1300, 0.3, 'sine', 0.04, 0.2, 520); };
   A.stop = function () {
+    if (ambT) { clearTimeout(ambT); ambT = 0; }
     if (timer) clearInterval(timer); timer = 0;
     if (cur && MUS && AC) { MUS.gain.cancelScheduledValues(AC.currentTime); MUS.gain.setTargetAtTime(0.0001, AC.currentTime, 0.15); }
     cur = null;
