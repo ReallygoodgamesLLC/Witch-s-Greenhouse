@@ -60,6 +60,12 @@ service cloud.firestore {
       }
     }
 
+    // reports of team and player names: players can send them, only you can read them (in the Firebase console)
+    match /reports/{id} {
+      allow create: if signedIn() && request.resource.data.by == me() && request.resource.data.reason in ['offensive', 'other'];
+      allow read, update, delete: if false;
+    }
+
     // the Great Bloom: everyone can add a few moonstones at a time
     match /global/{doc} {
       allow read: if signedIn();
