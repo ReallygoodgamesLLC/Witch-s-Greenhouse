@@ -29,6 +29,17 @@ extension GameCenterPlugin {
         return ["signedIn": true, "uid": u.uid, "anonymous": u.isAnonymous, "gameCenter": gc]
     }
 
+    // A fresh ID token for the signed-in Firebase player, so the game can read and write its team data.
+    @objc func firebaseToken(_ call: CAPPluginCall) {
+        DispatchQueue.main.async {
+            guard self.firebaseReady(call), let user = Auth.auth().currentUser else { call.reject("Not signed in to Firebase"); return }
+            user.getIDTokenResult(forcingRefresh: call.getBool("force") ?? false) { result, error in
+                guard let result = result else { call.reject(error?.localizedDescription ?? "No token"); return }
+                call.resolve(["token": result.token, "uid": user.uid, "expires": result.expirationDate.timeIntervalSince1970 * 1000])
+            }
+        }
+    }
+
     @objc func firebaseSignIn(_ call: CAPPluginCall) {
         DispatchQueue.main.async {
             guard self.firebaseReady(call) else { call.reject("Firebase settings are missing"); return }
