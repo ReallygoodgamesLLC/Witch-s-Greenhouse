@@ -2079,6 +2079,118 @@ body.store-open .nextup{display:none}
 .ps-x{background:linear-gradient(#ff7a9a,#e8305a);border:.35cqw solid #fff;color:#fff;box-shadow:0 .4cqw 0 #8a1030}
 .x-zz{position:absolute;right:1cqw;top:1.5cqw;font:400 3cqw var(--display);color:#fff;opacity:.85;transform:rotate(-12deg);z-index:2}
 .x-pigart.asleep svg{filter:saturate(.75) brightness(.93)}
+
+/* ---------- Teams ---------- */
+#homeTeam{left:calc(max(14px, env(safe-area-inset-left,0px)) + 80px);top:calc(180px + env(safe-area-inset-top,0px))}
+#homeTeam .disc{border-color:#c8922a;box-shadow:0 4px 0 #6a4410,0 6px 12px rgba(0,0,0,.4);background:radial-gradient(circle at 40% 30%,#8a68b8,#4a2c72)}
+#homeTeam{gap:7px}
+#homeTeam .tct{position:absolute;left:50%;bottom:-9px;transform:translateX(-50%);display:flex;align-items:center;gap:2px;background:#fff8e8;border-radius:9px;padding:0 6px 0 2px;font:900 12px var(--body);color:#5a3412;box-shadow:0 0 0 2px #c79a3c;text-shadow:none;white-space:nowrap}
+#homeTeam .tct svg{width:14px;height:14px}
+#homeTeam .disc .tb-wrap{transform:scale(.92)}
+#homeTeam .plusj{font:400 30px/1 var(--display);color:#fff;text-shadow:0 2px 0 #2a1450}
+body.store-open #homeTeam{display:none}
+.tb-wrap{position:relative;display:inline-grid;place-items:center;flex:none;vertical-align:middle}
+.tb-wrap > svg{grid-area:1/1}
+.tb-orb{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;animation:tbOrbit 11s linear infinite}
+.tb-tw{animation:tbTw 1.6s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center}
+@keyframes tbOrbit{to{transform:rotate(360deg)}}
+@keyframes tbTw{from{opacity:.4}to{opacity:1}}
+.tb-orb.still,.tb-orb.still .tb-tw{animation:none}
+#teamView{position:fixed;inset:0;z-index:62;display:grid;place-items:center;background:rgba(14,6,22,.72);backdrop-filter:blur(3px);overflow:hidden}
+#teamView[hidden]{display:none}
+.tv-stage{position:relative;width:860px;height:396px;flex:none;transform-origin:50% 50%;font-family:var(--body);color:#4a2c0c}
+.tv-sheet{position:absolute;inset:22px 24px 10px;background:#fbf0d8;border-radius:22px;box-shadow:0 0 0 5px #c79a3c,0 0 0 9px #6a3f10,0 10px 0 9px #3a2206;padding:28px 18px 12px;display:flex;flex-direction:column}
+.tv-sheet.dark{background:linear-gradient(#2b1a4a,#1d1030);color:#fbf3e4}
+.tv-rib{position:absolute;left:50%;top:-20px;transform:translateX(-50%);background:linear-gradient(#9b5cf0,#6a2ed8);color:#fff;font:400 22px var(--display);padding:5px 34px 7px;border-radius:10px;box-shadow:0 4px 0 #3d1680;text-shadow:0 2px 0 #3d1680;white-space:nowrap;display:flex;align-items:center;gap:8px;max-width:520px;overflow:hidden}
+.tv-rib.gold{background:linear-gradient(#ffd85a,#f0a810);color:#5a2a00;text-shadow:0 1px 0 #ffe9a0;box-shadow:0 4px 0 #a8650a}
+.tv-x{position:absolute;right:-12px;top:-12px;width:38px;height:38px;border-radius:50%;border:0;background:linear-gradient(#ff6a6a,#d22a3a);box-shadow:0 3px 0 #7a1020,0 0 0 3px #fff;color:#fff;font:900 18px var(--body);display:grid;place-items:center;cursor:pointer;z-index:3}
+.tv-tabs{display:flex;gap:6px;margin:-4px 0 8px;align-items:flex-end}
+.tv-tab{font:400 15px var(--display);color:#8a6a3a;background:#f0dfb8;border:0;border-radius:12px 12px 4px 4px;padding:5px 13px 4px;box-shadow:inset 0 -2px 0 #d8c08a;display:flex;align-items:center;gap:6px;cursor:pointer}
+.tv-tab.on{background:#fff;color:#5a2a00;box-shadow:inset 0 -2px 0 #c79a3c}
+.dark .tv-tab{background:#3d2a5c;color:#c9b8e8;box-shadow:none}.dark .tv-tab.on{background:#5a3f86;color:#fff}
+.tv-tab i{font-style:normal;background:#e8305a;color:#fff;border-radius:9px;font:900 11px var(--body);padding:1px 6px}
+.tv-body{flex:1;min-height:0;position:relative}
+.tv-btn{display:inline-flex;align-items:center;justify-content:center;gap:5px;font:400 15px var(--display);color:#fff;border:0;border-radius:13px;padding:5px 14px 6px;background:linear-gradient(#7ad95c,#3e9e2b);box-shadow:0 3px 0 #2a6e1c;text-shadow:0 1px 0 #2a6e1c;white-space:nowrap;cursor:pointer}
+.tv-btn:active{transform:translateY(2px);box-shadow:0 1px 0 #2a6e1c}
+.tv-btn.gold{background:linear-gradient(#ffd85a,#f0a810);color:#5a2a00;text-shadow:none;box-shadow:0 3px 0 #a8650a}
+.tv-btn.purple{background:linear-gradient(#a66cff,#6a2ed8);box-shadow:0 3px 0 #3d1680;text-shadow:0 1px 0 #3d1680}
+.tv-btn.grey,.tv-btn:disabled{background:#d9c9a8;color:#7a5a2a;box-shadow:0 3px 0 #a8916a;text-shadow:none}
+.tv-btn:disabled{opacity:.75;cursor:default}
+.tv-btn.sm{font-size:13px;padding:3px 10px 4px}
+.tv-btn img{width:18px;height:18px}
+.tv-row{display:flex;align-items:center;gap:10px}
+.tv-list{display:flex;flex-direction:column;gap:6px;overflow-y:auto;overscroll-behavior:contain;padding:2px 4px 6px 2px;min-height:0}
+.tv-list::-webkit-scrollbar{width:6px}.tv-list::-webkit-scrollbar-thumb{background:#d8c08a;border-radius:3px}
+.tv-item{display:flex;align-items:center;gap:10px;background:#fff8e8;border-radius:14px;padding:5px 10px 5px 6px;box-shadow:0 2px 0 #e6d2a6;flex:none}
+.tv-item.me{background:#fff2b8;box-shadow:0 0 0 2px #f0a810,0 2px 0 #e6d2a6}
+.tv-nm{font:400 16px/1.05 var(--display);color:#4a2c0c;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tv-sm{font:700 11.5px/1.25 var(--body);color:#8a6a3a}
+.tv-grow{flex:1;min-width:0}
+.tv-pill{display:inline-flex;align-items:center;gap:4px;background:#f0dfb8;border-radius:10px;padding:1px 8px;font:800 12px var(--body);color:#6a4a1a;white-space:nowrap}
+.tv-pill svg{width:15px;height:15px}
+.tv-box{background:#fff8e8;border-radius:16px;padding:10px 12px;box-shadow:0 2px 0 #e6d2a6}
+.tv-lbl{font:400 14px var(--display);color:#8a5a1a;margin:0 0 4px}
+.tv-mini{font:800 11px/1.3 var(--body);color:#8a6a3a}
+.tv-bar{position:relative;height:18px;background:#e6d2a6;border-radius:9px;box-shadow:inset 0 2px 3px rgba(0,0,0,.18)}
+.tv-bar > i{position:absolute;left:0;top:0;bottom:0;border-radius:9px;background:linear-gradient(#ffe07a,#f0a810);box-shadow:inset 0 -3px 0 rgba(0,0,0,.12);transition:width .8s}
+.tv-bar.purple > i{background:linear-gradient(#c79cff,#7a3ad8)}
+.tv-av{width:30px;height:30px;border-radius:50%;flex:none;display:grid;place-items:center;font:400 15px var(--display);color:#fff;box-shadow:0 2px 0 rgba(0,0,0,.2)}
+.tv-flame{display:inline-flex;align-items:center;gap:2px;font:900 12px var(--body);color:#c0400a;background:#ffe2c4;border-radius:8px;padding:0 6px;white-space:nowrap}
+.tv-flame.cold{color:#8a8aa0;background:#ececf2}
+.tv-fire{font:400 15px var(--display);color:#fff;background:linear-gradient(#ff8a3a,#e8402a);border-radius:12px;padding:2px 10px;box-shadow:0 3px 0 #8a2010;display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+.tv-seg{display:flex;background:#f0dfb8;border-radius:12px;padding:3px;gap:3px}
+.tv-seg button{flex:1;border:0;background:none;text-align:center;font:400 13px var(--display);color:#8a6a3a;padding:3px 6px;border-radius:9px;cursor:pointer;white-space:nowrap}
+.tv-seg button.on{background:#fff;color:#5a2a00;box-shadow:0 2px 0 #d8c08a}
+.tv-inp{width:100%;box-sizing:border-box;background:#fff;border:0;border-radius:12px;box-shadow:inset 0 2px 3px rgba(0,0,0,.15),0 0 0 2px #d8c08a;padding:5px 12px;font:400 16px var(--display);color:#4a2c0c;outline:none}
+.tv-inp:focus{box-shadow:inset 0 2px 3px rgba(0,0,0,.15),0 0 0 2px #7a3ad8}
+.tv-opt{width:32px;height:32px;border-radius:8px;border:0;padding:0;background:#fff8e8;box-shadow:0 2px 0 #e6d2a6;display:grid;place-items:center;cursor:pointer;flex:none}
+.tv-opt.on{box-shadow:0 0 0 3px #6a2ed8,0 2px 0 #e6d2a6}
+.tv-sw{width:22px;height:22px;border-radius:50%;border:0;padding:0;cursor:pointer;box-shadow:0 0 0 2px #fff,0 2px 0 2px #c9b48a;flex:none}
+.tv-sw.on{box-shadow:0 0 0 3px #fff,0 0 0 6px #6a2ed8}
+.tv-chest{position:absolute;top:-30px;transform:translateX(-50%);text-align:center;border:0;background:none;padding:0;cursor:default}
+.tv-chest img{width:46px;display:block;margin:0 auto}
+.tv-chest b{font:900 11px var(--body);color:#6a4a1a;background:#fff8e8;border-radius:7px;padding:0 5px;box-shadow:0 1px 0 #d8c08a;white-space:nowrap}
+.tv-chest.ready{cursor:pointer}.tv-chest.ready img{filter:drop-shadow(0 0 8px #ffd85a);animation:tvWig 1.2s ease-in-out infinite}
+.tv-chest.ready b{background:#3e9e2b;color:#fff}
+.tv-chest.got img{opacity:.55;filter:grayscale(.4)}
+@keyframes tvWig{0%,100%{transform:rotate(0)}25%{transform:rotate(-7deg)}75%{transform:rotate(7deg)}}
+.tv-tick{position:absolute;top:-4px;width:3px;height:26px;background:#b8863a;border-radius:2px;transform:translateX(-50%)}
+.tv-card{width:58px;height:76px;border-radius:9px;background:linear-gradient(#fff,#f3e4c4);box-shadow:0 0 0 3px #c79a3c,0 3px 0 3px #8a5a1a;display:grid;place-items:center;position:relative;flex:none;border:0;padding:0;cursor:pointer}
+.tv-card img{width:46px;height:46px;object-fit:contain}
+.tv-card .cn{position:absolute;bottom:3px;left:2px;right:2px;text-align:center;font:800 8.5px/1 var(--body);color:#6a4a1a}
+.tv-card .dup{position:absolute;top:-7px;right:-7px;background:#6a2ed8;color:#fff;font:900 10px var(--body);border-radius:8px;padding:1px 5px;box-shadow:0 0 0 2px #fff}
+.tv-card.on{box-shadow:0 0 0 3px #6a2ed8,0 3px 0 3px #3d1680}
+.tv-card.ghost img{filter:grayscale(1) opacity(.45)}
+.tv-empty{display:grid;place-items:center;text-align:center;color:#8a6a3a;font:700 13px var(--body);padding:16px}
+.tv-swap{font:400 24px var(--display);color:#8a5a1a}
+@media (prefers-reduced-motion:reduce){.tb-orb,.tb-tw,.tv-chest.ready img{animation:none}}
+/* win book, page two */
+.wb-curl{position:absolute;right:0;top:0;width:78px;height:78px;z-index:4;border:0;padding:0;cursor:pointer;background:linear-gradient(225deg,transparent 0 47%,#d8bf90 49%,#f6e6c4 66%,#fbf1da 100%);border-radius:0 12px 0 14px;box-shadow:-4px 4px 6px rgba(0,0,0,.22);animation:wbCurl 1.8s ease-in-out infinite;transform-origin:100% 0}
+.wb-curl::after{content:'';position:absolute;inset:0;background:linear-gradient(225deg,#3a2050 0 46%,transparent 47%);border-radius:0 12px 0 0}
+@keyframes wbCurl{50%{transform:scale(1.18)}}
+.wb-curlhint{position:absolute;right:16px;top:88px;z-index:4;font:900 20px var(--body);color:#8a5a1a;background:#fff2c0;border-radius:12px;padding:3px 12px;box-shadow:0 2px 0 #d8c08a;pointer-events:none;display:flex;align-items:center;gap:4px}
+.wb-curlhint svg{width:24px;height:24px}
+.wb-flip{position:absolute;top:0;bottom:0;right:0;width:calc(50% - 7px);z-index:3;transform-origin:-7px 50%;transform-style:preserve-3d;transition:transform 1s cubic-bezier(.45,.05,.35,1)}
+.wb-flip > .lb-page{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.wb-flip > .wb-back{transform:rotateY(180deg)}
+.wb-flip.turned{transform:perspective(2200px) rotateY(-180deg)}
+.wb-p2r{position:absolute;top:0;bottom:0;right:0;width:calc(50% - 7px);z-index:2}
+.wb-ms{font:400 84px/1 var(--display);color:#6b2a10}
+.wb-pile{position:relative;width:236px;height:150px}
+.wb-pile span{position:absolute;width:76px;height:76px}
+.wb-pile svg{width:100%;height:100%}
+.wb-calc{display:flex;align-items:center;gap:10px;font:800 26px var(--body);color:#5a3412}
+.wb-dl{border-radius:12px;padding:2px 14px;color:#fff;font:900 20px var(--body)}
+.wb-x2{border-radius:12px;padding:2px 14px;color:#fff;font:900 20px var(--body);background:linear-gradient(#c070ff,#7a2ad0)}
+.wb-team{display:flex;align-items:center;gap:12px;width:100%}
+.wb-team .tv-nm{font-size:34px;color:#5a3412}
+.wb-p2r .tv-mini{font-size:17px}
+.wb-p2r .tv-flame{font-size:20px !important;padding:2px 10px}
+.wb-p2r .wb-sub{font-size:24px}
+.wb-line{width:100%;display:flex;flex-direction:column;gap:4px}
+.wb-line .row{display:flex;justify-content:space-between;font:800 19px var(--body);color:#7a5232}
+.wb-line .tv-bar{height:26px;border-radius:13px}.wb-line .tv-bar > i{border-radius:13px}
+.wb-back-btn{position:absolute;left:0;top:0;width:66px;height:66px;border:0;background:linear-gradient(135deg,#3a2050 0 46%,#d8bf90 49%,#f6e6c4 66%);border-radius:12px 0 14px 0;cursor:pointer;z-index:2;box-shadow:4px 4px 6px rgba(0,0,0,.2)}
 </style>
 
 <div class="backdrop" style="background-image:url(img/title.png)"></div>
@@ -2091,6 +2203,7 @@ body.store-open .nextup{display:none}
   <symbol id="lockS" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="12" rx="3" fill="#ffd56a" stroke="#7a4b14" stroke-width="1.6"/><path d="M8 10V7a4 4 0 0 1 8 0v3" fill="none" stroke="#ffd56a" stroke-width="2.6"/><circle cx="12" cy="16" r="1.8" fill="#7a4b14"/></symbol>
 </defs></svg>
 <div id="xView" class="xview" hidden><div class="x-stage" id="xStage"></div></div>
+<div id="teamView" hidden role="dialog" aria-modal="true" aria-label="Teams"><div class="tv-stage" id="tvStage"></div></div>
 <div id="passView" class="passview" hidden role="dialog" aria-modal="true" aria-labelledby="psName"><div class="psbg"></div><div class="flakes" aria-hidden="true"></div><div class="ps-stage" id="psStage"></div></div>
 <div id="app">
   <header class="hud">
@@ -2134,6 +2247,7 @@ body.store-open .nextup{display:none}
     <div class="plfx" id="plFx" aria-hidden="false"><canvas id="plCv"></canvas><img class="pl-can" id="plCan" src="img/ic_can.webp" alt=""></div>
     <button type="button" class="pl-wall" id="plWall" hidden><span class="ic"><img src="img/ic_can.webp" alt=""></span><span class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span><span id="plWallTxt">Water all</span><b id="plWallN">0</b></button>
     <div class="pl-res" id="plRes" role="status"><span class="rib">Plants watered!</span><span class="plrw"><img src="img/h_coin_c.png" alt="coins"><span id="plResC">+0</span></span><span class="plrw" id="plResG" hidden><img src="img/ic_gem.webp" alt="gems"><span id="plResGN">+1</span></span></div>
+    <button type="button" class="xbtn" id="homeTeam" hidden><span class="disc"><span class="tbslot"></span><span class="dot" hidden></span><span class="tct" hidden></span></span>Team</button>
     <button type="button" class="xbtn" id="homeAlbum" hidden><span class="disc"><img src="img/ic_album.webp" alt=""><span class="dot" hidden>1</span></span>Album</button>
     <button type="button" class="xbtn" id="homeVisitor" hidden><span class="disc"><img alt="" src=""><span class="tm">30:00</span></span><span class="lab">Visitor</span></button>
     <button type="button" class="xbtn" id="homeGames" hidden><span class="disc"><img src="img/ic_games.webp" alt=""><span class="dot" hidden>3</span></span>Games</button>
@@ -3135,7 +3249,7 @@ const FB = { user: null, busy: false };
 async function fbSignIn() {
   const p = gcPlugin(); if (!p || !FB_CONFIG.apiKey || FB.busy || !p.firebaseSignIn) return null;
   FB.busy = true;
-  try { const u = await p.firebaseSignIn(FB_CONFIG); if (u && u.signedIn) { FB.user = u; if (S.fbUid !== u.uid) { S.fbUid = u.uid; save(); } } }
+  try { const u = await p.firebaseSignIn(FB_CONFIG); if (u && u.signedIn) { FB.user = u; if (S.fbUid !== u.uid) { S.fbUid = u.uid; save(); } setTimeout(() => { try { TMR.refresh(true); } catch (e) {} }, 800); } }
   catch (e) { FB.user = null; }
   FB.busy = false; return FB.user;
 }
@@ -3839,9 +3953,10 @@ function renderVisitor() {
 }
 // Once a second while the greenhouse is showing with nothing else open: let the visitor arrive, hand over waiting gifts and show new cards.
 let homeIdleN = 0;
-function homeIdle() { return !!(S && S.username && !G.inLevel && !$('home').hidden && $('modal').hidden && !PV.busy && !restoring && !placing && !document.body.classList.contains('store-open') && $('xView').hidden && !document.querySelector('.x-pop.on,#csPop.on,#mgView:not([hidden])') && ($('lvbook') ? $('lvbook').hidden : true)); }
+function homeIdle() { return !!(S && S.username && !G.inLevel && !$('home').hidden && $('modal').hidden && !PV.busy && !restoring && !placing && !document.body.classList.contains('store-open') && $('xView').hidden && $('teamView').hidden && !document.querySelector('.x-pop.on,#csPop.on,#mgView:not([hidden])') && ($('lvbook') ? $('lvbook').hidden : true)); }
 function homeLifeTick() {
-  if (!S || !S.username) return; renderVisitor(); petGiftSync(); renderGamesBtn(); renderAlbumBtn();
+  if (!S || !S.username) return; renderVisitor(); petGiftSync(); renderGamesBtn(); renderAlbumBtn(); renderTeamBtn(); refCheck(); msFly(); if (tmOn() && TMR.on()) TMR.refresh();
+  if (S.teamAsk && !S.team && Date.now() > S.teamAsk.ok) { const t = TMB.catalog().find((x) => x.id === S.teamAsk.id); delete S.teamAsk; if (t) { tmJoin(t); toast(t.name + ' accepted you. Welcome to the team!'); renderTeamBtn(); } }
   const v = S.visit;
   if (v && v.until && v.until <= Date.now() && !v.bye) { v.bye = 1; save(); VISV.spot = null; if (use3D && !$('home').hidden) set3D({}); const d = VISITORS.find((x) => x.id === v.id); if (d && homeIdle()) say(d.name + ' waved goodbye. Another visitor will drop in tomorrow!', 5000); }
   if (!homeIdle()) { homeIdleN = 0; return; } if (++homeIdleN < 2) return;
@@ -3851,6 +3966,707 @@ function homeLifeTick() {
   if (albumState().q.length) { homeIdleN = 0; albumReveal(); return; }
 }
 setInterval(homeLifeTick, 1000);
+/* =========================================================
+   TEAMS: moonstones, teams of up to 15, weekly team chests, win streaks,
+   lives and card help, card trades, weekly leaderboards and the Great Bloom.
+   Helpers (computer teammates) play 3-5 levels a day so small teams still fill their chests.
+   Until enough people play, everything except your own progress is simulated on this device (TMB).
+   ========================================================= */
+const TEAM_FROM = 15;                                   // teams and moonstones start at this level
+const MS_BY = { easy: 1, medium: 2, hard: 3, super: 5 };
+const TM_DAY = 864e5, TM_MAX = 15;
+const TM_CHEST = [15, 40, 70, 100];                     // chest goals per member each week (teams count as at least 5)
+const TM_CHEST_R = [
+  [{ k: 'coins', n: 100 }],
+  [{ k: 'coins', n: 250 }, { k: 'boost', b: 'fire', n: 1 }],
+  [{ k: 'coins', n: 400 }, { k: 'gems', n: 2 }, { k: 'card', n: 1 }],
+  [{ k: 'coins', n: 600 }, { k: 'gems', n: 5 }, { k: 'card', n: 2 }]
+];
+const TM_CHEST_IMG = ['img/cs_small.webp', 'img/cs_big.webp', 'img/cs_big.webp', 'img/cs_gold.webp'];
+const TM_SHARE = 10;                                    // moonstones you must add in a week to share the chests
+const TM_LB_R = { ms: [[{ k: 'gems', n: 20 }, { k: 'coins', n: 1000 }], [{ k: 'gems', n: 12 }, { k: 'coins', n: 600 }], [{ k: 'gems', n: 8 }, { k: 'coins', n: 400 }], [{ k: 'coins', n: 300 }, { k: 'card', n: 1 }]],
+  st: [[{ k: 'gems', n: 10 }, { k: 'coins', n: 500 }], [{ k: 'gems', n: 6 }, { k: 'coins', n: 300 }], [{ k: 'gems', n: 4 }, { k: 'coins', n: 200 }], [{ k: 'coins', n: 150 }]] };
+const BLOOM = { GOAL: 250000, TIERS: [[0.25, [{ k: 'coins', n: 300 }]], [0.5, [{ k: 'unlim', n: 60 }]], [0.75, [{ k: 'card', n: 3 }]], [1, [{ k: 'gems', n: 15 }]]] };
+const HELP = { LIVES_CD: 4 * 3600e3, CARD_CD: 8 * 3600e3, PAY: 10, PAY_MAX: 10 };
+const MOTTOS = ['We water every day!', 'All hands on deck', 'Bubble, bubble, win!', 'We play after dark', 'Small but mighty', 'Grow together', 'Petals up!', 'Brew, bloom, repeat', 'Every leaf counts', 'Friendly and active', 'Chests every week', 'Night owls welcome', 'Help is always here', 'Spells and smiles', 'Slow and steady', 'Weekend warriors', 'Cosy and kind', 'Here to bloom', 'Moonlight crew', 'Fill the chest!', 'Daily streakers', 'No witch left behind', 'Seeds to sunflowers', 'Magic every day'];
+const BOT_NAMES = ['Ivy', 'Marigold', 'Thistle', 'Bramblewick', 'Fern', 'Pip', 'Hazel', 'Willow', 'Juniper', 'Rowan', 'Clover', 'Sage', 'Poppy', 'Briar', 'Wren', 'Moss', 'Tansy', 'Aster', 'Basil', 'Linden', 'Sorrel', 'Juno', 'Pepper', 'Maple', 'Nettle', 'Elder', 'Bluebell', 'Primrose', 'Saffron', 'Quill', 'Mabel', 'Agnes', 'Winnie', 'Tilly', 'Rosie', 'Arlo', 'Milo', 'Ezra', 'Otis', 'Felix', 'Hugo', 'Luna', 'Nova', 'Stella', 'Iris', 'Daisy', 'Ruby', 'Opal', 'Pearl', 'Jasper', 'Ember', 'Cinder', 'Sable', 'Misty', 'Acorn', 'Peony', 'Lilac', 'Violet', 'HexHazel', 'MoonMaggie', 'WitchWren', 'Bella22', 'Gran Edna', 'Toadstool', 'Pumpkin', 'Sprout', 'Dewdrop', 'Orchid', 'Holly', 'Heather', 'Kestrel', 'Robin', 'Jules', 'Sam', 'Mira', 'Nell', 'Ada', 'Lottie', 'Bea', 'Effie', 'Cora', 'Elsie', 'Ottilie', 'Fable', 'Starling', 'Potions4u', 'Bloomer', 'Lavender', 'Tea Witch', 'Mossy Meg', 'Kit', 'Coco', 'Dot', 'Penny', 'Ozzie', 'Remy', 'Sol', 'Teddy', 'Vera', 'Zinnia'];
+const BOT_TEAMS = [['Moonlit Sprouts', 0], ['Cauldron Crew', 2], ['Night Owls', 3], ['Petal Pushers', 6], ['Spore Squad', 4], ['Frost Fairies', 12], ['Sunny Side', 7], ['Hexed Hedges', 14], ['Fern Gully Gang', 5], ['The Brewery', 2], ['Wand Wavers', 19], ['Toad Hall', 1], ['Starry Seeds', 23], ['Lantern Light', 11], ['Bramble Bunch', 22], ['Mushroom Ring', 4], ['Willow Whispers', 15], ['Potion Pals', 7], ['Glowcap Garden', 18], ['Thorn & Rose', 16], ['Midnight Bloom', 3], ['Herb Hags', 13], ['Pumpkin Patch', 20], ['Broomstick Club', 8], ['Crystal Coven', 12], ['Sage Advice', 5], ['Honeybee Hive', 21], ['Moss & Mist', 15], ['Lily Pad', 17], ['Dragonfly Den', 9], ['Ember Hearth', 10], ['Snowdrop Society', 12], ['Clover Club', 5], ['Wildflower Witches', 6], ['Seedling Squad', 4], ['Twilight Teas', 3], ['Rune Readers', 19], ['Fox & Fern', 10], ['Bat Belfry', 14], ['Acorn Alley', 1]];
+
+/* ---- dates: weeks start Monday 00:00 UTC so every player shares the same week ---- */
+const utcDay = (t) => { const d = new Date(t); return Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()); };
+const weekStart = (t = Date.now()) => { const d = utcDay(t); return d - ((new Date(d).getUTCDay() + 6) % 7) * TM_DAY; };
+const weekEnd = (t = Date.now()) => weekStart(t) + 7 * TM_DAY;
+const wkKey = (t = Date.now()) => new Date(weekStart(t)).toISOString().slice(0, 10);
+const monKey = (t = Date.now()) => new Date(t).toISOString().slice(0, 7);
+const monStart = (t = Date.now()) => { const d = new Date(t); return Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), 1); };
+const monEnd = (t = Date.now()) => { const d = new Date(t); return Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 1); };
+const tmLeft = (ms) => { const h = Math.max(0, Math.floor(ms / 3600e3)); return h >= 24 ? Math.floor(h / 24) + 'd ' + (h % 24) + 'h' : h + 'h ' + Math.max(0, Math.floor(ms / 60000) % 60) + 'm'; };
+const yesterdayKey = () => dayKey(Date.now() - TM_DAY);
+
+/* ---- seeded randomness, so every helper and helper team behaves the same each time it is looked at ---- */
+function tmHash(s) { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
+function tmRng(seed) { let a = typeof seed === 'string' ? tmHash(seed) : seed >>> 0; return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+const tmPick = (r, arr) => arr[Math.floor(r() * arr.length)];
+
+/* ---- helpers: 3 to 5 wins a day, spread through the day; each win is 1, 2, 3 or 5 moonstones ---- */
+function botDay(id, d) {
+  const r = tmRng(id + ':' + d), n = 3 + Math.floor(r() * 3), out = [];
+  for (let i = 0; i < n; i++) out.push({ t: d + ((i + 0.15 + r() * 0.7) / n) * TM_DAY, ms: [1, 2, 3, 1, 2, 5][Math.floor(r() * 6)] });
+  return out;
+}
+function botWeekMs(id, now, from, wsOverride) {
+  const ws = wsOverride || weekStart(now); let s = 0;
+  for (let d = ws; d <= now && d < ws + 7 * TM_DAY; d += TM_DAY) for (const w of botDay(id, d)) if (w.t <= now && w.t >= (from || 0)) s += w.ms;
+  return s;
+}
+function botStreak(id, now) { const r = tmRng(id + ':streak'), L = 20 + Math.floor(r() * 45), p = Math.floor(r() * L); return ((Math.floor(utcDay(now) / TM_DAY) + p) % L) + 1; }
+function botName(seed, used) { const r = tmRng(seed); for (let k = 0; k < 40; k++) { const n = tmPick(r, BOT_NAMES); if (!used.has(n)) { used.add(n); return n; } } return 'Witch' + Math.floor(r() * 900 + 100); }
+const BOT_COLS = ['#e85a9a', '#f0a810', '#4fb36a', '#3f8cff', '#8a5ad8', '#e8642a', '#1f9e8a', '#d8345a', '#6a7ad8', '#c08a3a'];
+
+/* ---- moonstones and your own win streak ---- */
+function msState() {
+  const M = S.ms = S.ms || { total: 0, wk: wkKey(), week: 0, mon: monKey(), month: 0, monWins: 0, pend: 0, hist: {} };
+  if (M.wk !== wkKey()) { M.hist = M.hist || {}; M.hist[M.wk] = M.week; const ks = Object.keys(M.hist).sort(); while (ks.length > 6) delete M.hist[ks.shift()]; M.wk = wkKey(); M.week = 0; }
+  if (M.mon !== monKey()) { M.lastMon = { mon: M.mon, month: M.month, wins: M.monWins }; M.mon = monKey(); M.month = 0; M.monWins = 0; }
+  return M;
+}
+function pStreak() { const P = S.pst = S.pst || { n: 0, last: '' }; return P.last === dayKey() || P.last === yesterdayKey() ? P.n : 0; }
+function pStreakWin() { const P = S.pst = S.pst || { n: 0, last: '' }; if (P.last === dayKey()) return; P.n = P.last === yesterdayKey() ? P.n + 1 : 1; P.last = dayKey(); }
+// Called from winLevel for every win at TEAM_FROM or later. Returns the moonstones won (first clears only).
+function msWin(n, firstClear, dbl) {
+  if (n < TEAM_FROM) return 0;
+  const M = msState(); pStreakWin(); M.monWins++; try { TMR.later(); } catch (e) {}
+  if (!firstClear) return 0;
+  const k = MS_BY[diffOf(n)] * (dbl > 1 ? 2 : 1);
+  M.total += k; M.week += k; M.month += k + (refBoost() ? k : 0); M.pend += k;
+  try { TMR.addMs(k); } catch (e) {}
+  return k;
+}
+const refBoost = () => !!(S.ref && S.ref.by && Date.now() - (S.ref.at || 0) < 7 * TM_DAY);
+
+/* ---- the moonstone picture ---- */
+let msN = 0;
+function msSvg() { const id = 'msg' + (msN++);
+  return `<svg viewBox="0 0 40 40" aria-hidden="true"><defs><radialGradient id="${id}" cx=".36" cy=".3" r=".8"><stop offset="0" stop-color="#ffffff"/><stop offset=".3" stop-color="#e6dcff"/><stop offset=".72" stop-color="#9f86e8"/><stop offset="1" stop-color="#5a3aa8"/></radialGradient></defs><ellipse cx="20" cy="21" rx="16" ry="15" fill="url(#${id})" stroke="#4a2a90" stroke-width="2"/><path d="M25 10.5a10.5 10.5 0 1 0 0 20a8.2 8.2 0 1 1 0 -20z" fill="#fff8d8" opacity=".85"/><ellipse cx="13" cy="13.5" rx="4" ry="2.2" fill="#fff" opacity=".9" transform="rotate(-30 13 13.5)"/></svg>`; }
+const MS_SRC = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" ' + msSvg().slice(5));
+
+/* ---- team badges: shape, colour, pattern, emblem, border colour and style, and things circling it ---- */
+const TB = {
+  COLS: ['#7a3ad8', '#2f6bd0', '#1f9e8a', '#3e9e2b', '#f0a810', '#e8642a', '#d8345a', '#e86aa8', '#3a2a4a', '#f4ecdc'],
+  BORD: { gold: ['#ffd85a', '#a8650a'], silver: ['#eef2f8', '#7a8494'], rose: ['#ffc0b0', '#a85a4a'], emerald: ['#5ae0a0', '#14704a'], amethyst: ['#c79cff', '#5a22b8'], ice: ['#c8f4ff', '#3a8ab0'], onyx: ['#4a4458', '#100c18'] },
+  SHAPE: {
+    shield: 'M50 6 L88 18 L86 56 C84 78 68 92 50 98 C32 92 16 78 14 56 L12 18 Z',
+    round: 'M50 6 A45 45 0 1 1 49.9 6 Z',
+    leaf: 'M50 4 C80 20 92 46 86 70 C80 90 62 98 50 98 C38 98 20 90 14 70 C8 46 20 20 50 4 Z',
+    star: 'M50 4 L61 32 L92 34 L68 54 L76 86 L50 70 L24 86 L32 54 L8 34 L39 32 Z',
+    heart: 'M50 94 C20 72 6 54 8 34 C10 16 30 8 50 26 C70 8 90 16 92 34 C94 54 80 72 50 94 Z',
+    hex: 'M50 5 L89 27 L89 73 L50 95 L11 73 L11 27 Z'
+  },
+  PAT: {
+    plain: () => '',
+    stripes: () => `<g opacity=".22" stroke="#fff" stroke-width="7">${[0, 1, 2, 3, 4, 5, 6, 7].map((k) => `<path d="M${k * 18 - 30} 110 L${k * 18 + 30} -10"/>`).join('')}</g>`,
+    dots: () => `<g fill="#fff" opacity=".22">${[...Array(36)].map((_, k) => `<circle cx="${10 + (k % 6) * 16 + (Math.floor(k / 6) % 2) * 8}" cy="${10 + Math.floor(k / 6) * 16}" r="3.2"/>`).join('')}</g>`,
+    stars: () => `<g fill="#fff" opacity=".28">${[[22, 24], [78, 26], [24, 76], [76, 74], [50, 14], [14, 50], [86, 50], [50, 88]].map(([x, y]) => `<path transform="translate(${x} ${y}) scale(.5)" d="M0 -9 L2.6 -2.6 9 0 2.6 2.6 0 9 -2.6 2.6 -9 0 -2.6 -2.6Z"/>`).join('')}</g>`,
+    halves: () => '<path d="M50 0 V110 H110 V0Z" fill="#000" opacity=".16"/>'
+  },
+  EM: {
+    moon: '<path d="M58 30a22 22 0 1 0 0 40a17 17 0 1 1 0 -40z" fill="#fff6c0"/>',
+    star: '<path d="M50 28l6 13 14 1-11 9 4 14-13-8-13 8 4-14-11-9 14-1z" fill="#fff6c0"/>',
+    mushroom: '<path d="M30 52c0-14 9-22 20-22s20 8 20 22z" fill="#ff5a6a"/><circle cx="42" cy="42" r="3.5" fill="#fff"/><circle cx="56" cy="40" r="3" fill="#fff"/><path d="M44 52h12v12a6 6 0 0 1-12 0z" fill="#fff6e0"/>',
+    cauldron: '<ellipse cx="50" cy="44" rx="18" ry="5" fill="#7ad95c"/><path d="M32 44c0 14 6 22 18 22s18-8 18-22z" fill="#2a1a3a"/><circle cx="44" cy="36" r="3" fill="#7ad95c"/><circle cx="54" cy="32" r="2.2" fill="#7ad95c"/>',
+    bat: '<path d="M50 44c-6-8-16-10-24-6 4 2 6 6 5 10 4-3 8-2 10 2 2-3 6-4 9-2 3-2 7-1 9 2 2-4 6-5 10-2-1-4 1-8 5-10-8-4-18-2-24 6z" fill="#2a1a3a"/><circle cx="47" cy="46" r="1.6" fill="#ffd85a"/><circle cx="53" cy="46" r="1.6" fill="#ffd85a"/>',
+    flower: '<g fill="#ffb8dc"><circle cx="50" cy="36" r="8"/><circle cx="62" cy="46" r="8"/><circle cx="58" cy="60" r="8"/><circle cx="42" cy="60" r="8"/><circle cx="38" cy="46" r="8"/></g><circle cx="50" cy="50" r="6" fill="#ffd85a"/>',
+    potion: '<path d="M45 30h10v8l10 16a10 10 0 0 1-9 14h-12a10 10 0 0 1-9-14l10-16z" fill="#fff6e0"/><path d="M38 56h24a9 9 0 0 1-6 12h-12a9 9 0 0 1-6-12z" fill="#c79cff"/><rect x="44" y="26" width="12" height="5" rx="2" fill="#c78a3a"/>',
+    hat: '<path d="M32 62h36l-4-4H36z" fill="#2a1a3a"/><path d="M38 58l10-28c2-4 6-4 6 0l8 28z" fill="#2a1a3a"/><rect x="40" y="52" width="20" height="4" fill="#ffd85a"/>',
+    leaf: '<path d="M34 64c0-22 14-34 32-34 0 22-12 34-32 34z" fill="#7ad95c"/><path d="M36 62l26-28" stroke="#2f6e1e" stroke-width="2.5"/>',
+    crystal: '<path d="M50 26l10 12-4 28h-12l-4-28z" fill="#9adfff"/><path d="M50 26v40" stroke="#fff" stroke-width="2" opacity=".6"/><path d="M38 44l-6 6 4 14h6z M62 44l6 6-4 14h-6z" fill="#6ab8f0"/>',
+    owl: '<ellipse cx="50" cy="50" rx="16" ry="18" fill="#fff6e0"/><circle cx="43" cy="46" r="6" fill="#fff"/><circle cx="57" cy="46" r="6" fill="#fff"/><circle cx="43" cy="46" r="3" fill="#2a1a3a"/><circle cx="57" cy="46" r="3" fill="#2a1a3a"/><path d="M47 54l3 4 3-4z" fill="#f0a810"/><path d="M36 34l6 6M64 34l-6 6" stroke="#fff6e0" stroke-width="4" stroke-linecap="round"/>',
+    sun: '<circle cx="50" cy="50" r="11" fill="#ffd85a"/><g stroke="#ffd85a" stroke-width="4" stroke-linecap="round"><path d="M50 28v6M50 66v6M28 50h6M66 50h6M35 35l4 4M61 61l4 4M65 35l-4 4M39 61l-4 4"/></g>'
+  },
+  ORB: {
+    stars: '<path d="M0 -6 L1.8 -1.8 6 0 1.8 1.8 0 6 -1.8 1.8 -6 0 -1.8 -1.8Z" fill="#ffe27a" stroke="#c78a10" stroke-width=".8"/>',
+    fireflies: '<circle r="5" fill="#fff6a0" opacity=".35"/><circle r="2.4" fill="#fffbd0"/>',
+    petals: '<ellipse rx="3.2" ry="6" fill="#ffb8dc" stroke="#e05a9a" stroke-width=".8"/>',
+    bats: '<path d="M0 0c-2-3-6-4-9-2 1.5 1 2 2.4 1.8 4 1.6-1 3-.8 3.8.8 1-1.2 2.4-1.4 3.4-.6 1-.8 2.4-.6 3.4.6.8-1.6 2.2-1.8 3.8-.8-.2-1.6.3-3 1.8-4-3-2-7-1-9 2z" fill="#2a1a3a"/>',
+    moons: '<path d="M2 -6a6 6 0 1 0 0 12a4.6 4.6 0 1 1 0 -12z" fill="#fff6c0" stroke="#c7a040" stroke-width=".7"/>',
+    sparkles: '<path d="M0 -7 L1.2 -1.2 7 0 1.2 1.2 0 7 -1.2 1.2 -7 0 -1.2 -1.2Z" fill="#fff"/>'
+  },
+  BST: ['plain', 'double', 'studs']
+};
+let tbN = 0;
+const tbFix = (o) => Object.assign({ shape: 'shield', col: TB.COLS[0], pat: 'plain', em: 'moon', bord: 'gold', bst: 'plain', orb: 'none' }, o || {});
+function tbSvg(o, size) {
+  o = tbFix(o); const id = 'tb' + (tbN++), sh = TB.SHAPE[o.shape] || TB.SHAPE.shield, [b1, b2] = TB.BORD[o.bord] || TB.BORD.gold;
+  let border = `<path d="${sh}" fill="none" stroke="${b2}" stroke-width="9" stroke-linejoin="round"/><path d="${sh}" fill="none" stroke="${b1}" stroke-width="5.5" stroke-linejoin="round"/>`;
+  if (o.bst === 'double') border += `<path d="${sh}" fill="none" stroke="${b1}" stroke-width="2" stroke-linejoin="round" transform="translate(50 50) scale(.84) translate(-50 -50)"/>`;
+  if (o.bst === 'studs') { try { const p = document.createElementNS('http://www.w3.org/2000/svg', 'path'); p.setAttribute('d', sh); const L = p.getTotalLength(); for (let k = 0; k < 12; k++) { const q = p.getPointAtLength(L * k / 12); border += `<circle cx="${q.x.toFixed(1)}" cy="${q.y.toFixed(1)}" r="3.4" fill="${b1}" stroke="${b2}" stroke-width="1.2"/>`; } } catch (e) {} }
+  return `<svg width="${size}" height="${size}" viewBox="-4 -4 108 112" aria-hidden="true"><defs><clipPath id="${id}"><path d="${sh}"/></clipPath><radialGradient id="${id}g" cx=".4" cy=".3" r=".8"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs><path d="${sh}" transform="translate(0 4)" fill="rgba(0,0,0,.3)"/><path d="${sh}" fill="${o.col}"/><g clip-path="url(#${id})">${(TB.PAT[o.pat] || TB.PAT.plain)()}<rect x="0" y="0" width="100" height="100" fill="url(#${id}g)"/></g>${border}<g>${TB.EM[o.em] || ''}</g></svg>`;
+}
+function tbHtml(o, size, still) {
+  o = tbFix(o); let orb = '';
+  if (o.orb !== 'none' && TB.ORB[o.orb]) { const n = 6, r = 54; orb = `<svg class="tb-orb${still ? ' still' : ''}" viewBox="-60 -60 120 120" style="animation-duration:${o.orb === 'fireflies' ? 7 : 11}s" aria-hidden="true">${[...Array(n)].map((_, k) => { const a = k / n * Math.PI * 2; return `<g transform="translate(${(Math.cos(a) * r).toFixed(1)} ${(Math.sin(a) * r).toFixed(1)}) rotate(${(a * 57.3 + 90).toFixed(0)})"><g class="tb-tw" style="animation-delay:${(k * 0.27).toFixed(2)}s">${TB.ORB[o.orb]}</g></g>`; }).join('')}</svg>`; }
+  return `<span class="tb-wrap" style="width:${size}px;height:${size}px">${tbSvg(o, Math.round(size * (orb ? 0.78 : 1)))}${orb}</span>`;
+}
+function tbRandom(r) { r = r || Math.random; const k = (o) => { const a = Object.keys(o); return a[Math.floor(r() * a.length)]; };
+  return { shape: k(TB.SHAPE), col: TB.COLS[Math.floor(r() * TB.COLS.length)], pat: k(TB.PAT), em: k(TB.EM), bord: k(TB.BORD), bst: TB.BST[Math.floor(r() * 3)], orb: r() < 0.45 ? 'none' : k(TB.ORB) }; }
+
+/* ---- team data. TMB is the simulated world (helper teams and helpers); TMR (Firebase) adds real players on top ---- */
+const TMB = {
+  cat: null,
+  catalog() {   // helper teams anyone can see and join
+    if (this.cat) return this.cat;
+    this.cat = BOT_TEAMS.map(([name], i) => { const r = tmRng('wg1:' + i); const n = 6 + Math.floor(r() * 10);
+      return { id: 'bt' + i, name, motto: MOTTOS[Math.floor(r() * MOTTOS.length)], badge: tbRandom(r), open: r() < 0.78, minLvl: [15, 15, 15, 30, 30, 60][Math.floor(r() * 6)], n, bot: 1 }; });
+    return this.cat;
+  },
+  botMembers(t, from) { const used = new Set(); return [...Array(t.n)].map((_, k) => ({ id: t.id + ':m' + k, name: botName(t.id + ':m' + k, used), bot: 1, joined: from || 0, col: BOT_COLS[(tmHash(t.id) + k) % BOT_COLS.length] })); },
+  // members of a team at a moment: helpers join a new team over its first few hours
+  members(T, now) {
+    now = now || Date.now(); let list;
+    if (T.base) { const t = this.catalog().find((x) => x.id === T.base); list = this.botMembers(t).slice(0, TM_MAX - 1 - (T.real ? T.real.length : 0)); }
+    else { const used = new Set([S.username]); const gaps = [3, 20, 45, 80, 130, 200, 300]; list = gaps.map((g, k) => ({ id: T.id + ':h' + k, name: botName(T.id + ':h' + k, used), bot: 1, joined: T.created + g * 60000, col: BOT_COLS[(tmHash(T.id) + k) % BOT_COLS.length] })).filter((m) => m.joined <= now).slice(0, TM_MAX - 1 - (T.real ? T.real.length : 0)); }
+    return list;
+  },
+  // a team's week: every member's moonstones and streak, plus you
+  week(T, now, mine, wsOver) {
+    now = now || Date.now(); const ws = wsOver || weekStart(now);
+    const ms = this.members(T, now).map((m) => Object.assign({}, m, { week: botWeekMs(m.id, now, m.joined, ws), streak: botStreak(m.id, now) }));
+    (T.real || []).forEach((m) => ms.push(Object.assign({}, m)));
+    ms.push({ id: 'me', name: S.username || 'You', me: 1, week: mine === undefined ? msState().week : mine, streak: pStreak(), col: '#6a2ed8', cap: !T.base });
+    ms.sort((a, b) => b.week - a.week);
+    return { members: ms, total: ms.reduce((a, m) => a + m.week, 0), streak: ms.reduce((a, m) => a + m.streak, 0) };
+  },
+  teamWeek(t, now, wsOver) { const x = !wsOver && TMR.extra ? TMR.extra(t.id) : null, m = this.botMembers(t).slice(0, TM_MAX - (x ? x.n : 0)); return { total: m.reduce((a, b) => a + botWeekMs(b.id, now, 0, wsOver), 0) + (x ? x.week : 0), streak: m.reduce((a, b) => a + botStreak(b.id, now), 0) + (x ? x.streak : 0), n: Math.min(TM_MAX, m.length + (x ? x.n : 0)) }; },
+  // the 20 teams you are ranked against this week: helper teams about your size
+  bracket(T, kind, now, mine, wsOver) {
+    now = now || Date.now(); const ws = wsOver || weekStart(now); const mineW = this.week(T, now, mine, ws); const size = mineW.members.length;
+    const r = tmRng('br:' + new Date(ws).toISOString().slice(0, 10) + ':' + T.id);
+    const pool = this.catalog().filter((t) => t.id !== T.base).map((t) => ({ t, d: Math.abs(t.n - size) + r() * 2.5 })).sort((a, b) => a.d - b.d).slice(0, 19);
+    let real = []; try { real = wsOver ? [] : TMR.teams().slice(0, 10).map((t) => ({ id: t.id, name: t.name, badge: t.badge, total: t.total, streak: t.streak })); } catch (e) {}
+    const rows = pool.slice(0, 19 - real.length).map(({ t }) => { const w = this.teamWeek(t, now, ws); return { id: t.id, name: t.name, badge: t.badge, total: w.total, streak: w.streak }; }).concat(real);
+    rows.push({ id: T.id, name: T.name, badge: T.badge, total: mineW.total, streak: mineW.streak, me: 1 });
+    const key = kind === 'st' ? 'streak' : 'total'; rows.sort((a, b) => b[key] - a[key] || (a.me ? -1 : 1));
+    return rows;
+  },
+  bloom(now) {   // the whole game's moonflower this month
+    now = now || Date.now(); const ms0 = monStart(now), f = (now - ms0) / (monEnd(now) - ms0);
+    const r = tmRng('bloom:' + monKey(now)); const pace = 1.12 + r() * 0.12;
+    return Math.min(BLOOM.GOAL, Math.round(BLOOM.GOAL * Math.min(1, f * pace) * (0.985 + 0.015 * Math.sin(f * 40)))) + msState().month;
+  }
+};
+
+/* ---- your team on this device ---- */
+const tmOn = () => !!(S && S.username && (S.level || 1) >= TEAM_FROM);
+function tmState() { const T = S.team; if (!T) return null; T.req = T.req || {}; T.helped = T.helped || {}; T.pay = T.pay || { d: '', n: 0 }; if (!T.chest || T.chest.wk !== wkKey()) { if (T.chest) T.chestLast = T.chest; T.chest = { wk: wkKey(), got: [] }; } return T; }
+const tmGoals = (count) => TM_CHEST.map((g) => g * Math.max(5, count));
+function tmGrant(list, el) {
+  const rc = el && el.isConnected ? el.getBoundingClientRect() : { left: innerWidth / 2 - 20, top: innerHeight / 2 - 20, width: 40, height: 40 };
+  list.forEach((r) => { if (r.k === 'card') albumDrop(r.n); else grantPassReward(r, el && el.isConnected ? el : null); });
+  const [x, y] = rectCenter(rc); FX.burst(x, y, ['#ffe08a', '#ffffff', '#c39bff'], 26, 1.2); sfx.win(); haptic('reward'); save(); renderHud();
+}
+const tmRewardTxt = (list) => list.map((r) => r.k === 'card' ? r.n + (r.n > 1 ? ' album cards' : ' album card') : r.k === 'unlim' ? (r.n >= 60 ? r.n / 60 + 'h' : r.n + 'min') + ' free lives' : rewardText(r).join(' ').toLowerCase().replace('coins', 'coins')).join(' + ');
+const tmRewardIcon = (r) => r.k === 'card' ? '<img alt="" src="img/ic_album.webp">' : rewardIcon(r);
+function tmCreate(o) {
+  S.team = { id: 'mt' + Date.now().toString(36) + Math.floor(Math.random() * 1e4).toString(36), name: o.name, motto: o.motto, badge: o.badge, open: o.open, minLvl: o.minLvl, created: Date.now(), at: Date.now(), cap: 1 };
+  tmState(); save(); try { TMR.created(S.team); } catch (e) {}
+}
+function tmJoin(t) { S.team = { id: t.id, base: t.bot ? t.id : null, name: t.name, motto: t.motto, badge: t.badge, open: t.open, minLvl: t.minLvl, created: t.created || 0, at: Date.now() }; delete S.teamAsk; tmState(); save(); try { TMR.joined(S.team); } catch (e) {} }
+function tmLeave() { try { TMR.left(S.team); } catch (e) {} S.team = null; save(); }
+
+/* ---- help: lives and cards from teammates, and teammates asking you ---- */
+const alCommons = () => alCards().filter((c) => !c.rare);
+const alSpares = () => { const A = albumState(); return alCommons().filter((c) => (A.c[c.key] || 0) > 1); };
+const alMissing = () => { const A = albumState(); return alCommons().filter((c) => !A.c[c.key]); };
+function tmAskLives() {
+  const T = tmState(), now = Date.now(), r = tmRng(T.id + ':lv:' + now); const helpers = TMB.members(T, now).length;
+  const n = Math.min(5, Math.max(2, Math.min(helpers, 3 + Math.floor(r() * 3))));
+  T.req.lives = { at: now, arr: [...Array(n)].map(() => now + (2 + r() * 38) * 60000).sort((a, b) => a - b), got: 0 }; save(); try { TMR.ask('life', '', now); } catch (e) {}
+}
+function tmLivesIn() { const L = tmState() && S.team.req.lives; if (!L) return { arrived: 0, waiting: 0, total: 0 }; let rl = 0; try { rl = TMR.myGivers('life', L.at); } catch (e) {} const a = L.arr.filter((t) => t <= Date.now()).length + rl; return { arrived: Math.max(0, a - L.got), got: L.got, waiting: L.arr.length + rl - a, total: L.arr.length + rl }; }
+function tmAskCard(key) { const T = tmState(), now = Date.now(), r = tmRng(T.id + ':cd:' + now); T.req.card = { at: now, key, t: now + (10 + r() * 80) * 60000, got: 0 }; save(); try { TMR.ask('card', key, now); } catch (e) {} }
+// teammates asking you for help today
+function tmTeamAsks() {
+  const T = tmState(); if (!T) return []; const now = Date.now(), out = [], mem = TMB.members(T, now), spares = alSpares();
+  for (const d of [utcDay(now) - TM_DAY, utcDay(now)]) {
+    const r = tmRng(T.id + ':ask:' + d), n = 2 + Math.floor(r() * 2);
+    for (let i = 0; i < n; i++) {
+      const t = d + r() * TM_DAY, mi = Math.floor(r() * 99), wantCard = r() < 0.35, ci = Math.floor(r() * 99), id = d + ':' + i;
+      const ms = mem.filter((m) => m.joined <= t); if (!ms.length || t > now || now > t + 10 * 3600e3 || T.helped[id]) continue;
+      const m = ms[mi % ms.length], card = wantCard && spares.length ? spares[ci % spares.length] : null;
+      out.push({ id, t, by: m, type: card ? 'card' : 'life', card, sent: 1 + (ci % 3) });
+    }
+  }
+  try { out.push(...TMR.realAsks()); } catch (e) {}
+  return out.sort((a, b) => b.t - a.t);
+}
+function tmHelp(ask, el) {
+  const T = tmState(); T.helped[ask.id] = 1;
+  if (ask.type === 'card') { const A = albumState(); if ((A.c[ask.card.key] || 0) < 2) return; A.c[ask.card.key]--; }
+  if (ask.real) { try { TMR.give(ask); } catch (e) {} }
+  if (T.pay.d !== dayKey()) T.pay = { d: dayKey(), n: 0 };
+  if (T.pay.n < HELP.PAY_MAX) { T.pay.n++; gainCoins(HELP.PAY, el.getBoundingClientRect()); }
+  sfx.tap(); haptic('tap'); save();
+}
+/* ---- trades: one card for one card, common cards only ---- */
+function tmTradeIn() {
+  const T = tmState(); if (!T) return null; const d = dayKey();
+  try { const rx = TMR.realOffer(); if (rx && !(T.tinNo || []).includes(rx.real)) return rx; } catch (e) {}
+  if (!T.tin || T.tin.d !== d) { const spares = alSpares(), miss = alMissing(), mem = TMB.members(T);
+    if (!mem.length) return null; T.tin = spares.length && miss.length ? (() => { const r = tmRng(T.id + ':tin:' + d); return { d, give: miss[Math.floor(r() * miss.length)].key, want: spares[Math.floor(r() * spares.length)].key, by: mem[Math.floor(r() * mem.length)].name, st: 'open' }; })() : { d, st: 'none' }; save(); }
+  const x = T.tin; if (x.st !== 'open') return null; const A = albumState();
+  if ((A.c[x.want] || 0) < 2 || A.c[x.give]) { x.st = 'none'; save(); return null; }
+  return x;
+}
+function tmTradeAccept(x) { const A = albumState(); A.c[x.want]--; A.c[x.give] = (A.c[x.give] || 0) + 1; A.fresh[x.give] = 1; x.st = 'done'; if (x.real) { try { TMR.take(x); TMR.c.trades = TMR.c.trades.filter((t) => t._id !== x.real); } catch (e) {} } save(); renderAlbumBtn(); }
+function tmOffer(give, want) { const T = tmState(), now = Date.now(), r = tmRng(T.id + ':to:' + now); T.tout = { at: now, give, want, t: now + (20 + r() * 100) * 60000, by: (TMB.members(T)[Math.floor(r() * 7)] || { name: 'A teammate' }).name, real: TMR.on() ? 1 : 0 }; save(); try { TMR.offer(T.tout); } catch (e) {} }
+function tmOfferCollect() { const T = tmState(), x = T.tout, A = albumState(); if (!x || x.t > Date.now()) return false;
+  if ((A.c[x.give] || 0) < 2) { T.tout = null; save(); return false; }
+  A.c[x.give]--; A.c[x.want] = (A.c[x.want] || 0) + 1; if (A.c[x.want] === 1) A.fresh[x.want] = 1; T.tout = null; save(); renderAlbumBtn(); return true; }
+/* ---- things waiting for you (the red dot on the Team button) ---- */
+function tmWaiting() {
+  if (!tmOn()) return 0; const T = tmState(); if (!T) return 0; let n = 0;
+  const w = TMB.week(T), goals = tmGoals(w.members.length); if (msState().week >= TM_SHARE) n += goals.filter((g, i) => w.total >= g && !T.chest.got.includes(i)).length;
+  if (tmLivesIn().arrived > 0) n++; if (T.req.card && !T.req.card.got && T.req.card.t <= Date.now()) n++; if (T.tout && T.tout.t <= Date.now()) n++;
+  n += tmTeamAsks().length; if (tmTradeIn()) n++;
+  return n;
+}
+
+/* ---- the Team button in the greenhouse, and moonstones flying into it ---- */
+function renderTeamBtn() {
+  const b = $('homeTeam'); if (!b) return; b.hidden = !tmOn(); if (b.hidden) return;
+  const T = S.team, slot = b.querySelector('.tbslot'), key = T ? JSON.stringify(T.badge) : 'none';
+  if (slot.dataset.k !== key) { slot.dataset.k = key; slot.innerHTML = T ? tbHtml(Object.assign({}, T.badge, { orb: 'none' }), 54, true) : '<span class="plusj">+</span>'; }
+  const ct = b.querySelector('.tct'); if (T) { ct.hidden = false; const tot = TMB.week(T).total; ct.innerHTML = msSvg() + '<span>' + fmt(tot - (TMV.flying || 0)) + '</span>'; } else ct.hidden = true;
+  const n = tmWaiting(), d = b.querySelector('.dot'); d.hidden = !n && !!T; d.textContent = T ? n : '!';
+  b.setAttribute('aria-label', T ? 'Team ' + T.name + (n ? ', ' + n + ' waiting' : '') : 'Teams: find or make a team');
+}
+const TMV = { tab: null, flying: 0, t: null, bd: null, seg: 'ms', find: 'rec', q: '', sel: null };
+function msFly() {
+  const M = msState(); if (!M.pend || !tmOn() || !homeIdle()) return; const b = $('homeTeam'); if (!b || b.hidden) return;
+  const n = M.pend; M.pend = 0; save(); TMV.flying = n; renderTeamBtn();
+  const k = Math.min(8, n), cx = innerWidth / 2, cy = innerHeight * 0.52, disc = b.querySelector('.disc');
+  for (let i = 0; i < k; i++) {
+    const a = -Math.PI / 2 + (i - (k - 1) / 2) * 0.55, r = 40 + (i % 2) * 18; const from = { left: cx + Math.cos(a) * r - 16, top: cy + Math.sin(a) * r - 16, width: 32, height: 32 };
+    fly(MS_SRC, from, disc, { size: 32, delay: 380 + i * 70, dur: 760, arc: -50, done: () => { bump(disc); sfx.coin(); if (i === k - 1) { TMV.flying = 0; renderTeamBtn(); const [x, y] = rectCenter(disc.getBoundingClientRect()); FX.burst(x, y, ['#e6dcff', '#ffffff', '#b48cff'], 16, 0.9); } } });
+  }
+}
+
+/* ---- the Teams screen ---- */
+function tvOpen(tab) {
+  if (!tmOn()) return; initAudio(); sfx.tap(); const v = $('teamView'); v.hidden = false;
+  tmWeekly(); TMV.tab = tab || (S.team ? 'team' : 'find'); tvFit(); tvRender();
+  clearInterval(TMV.t); TMV.t = setInterval(() => { if (v.hidden) return clearInterval(TMV.t); if (TMV.tab !== 'make' && TMV.tab !== 'find') tvRender(true); try { TMR.refresh(); } catch (e) {} }, 5000);
+  try { TMR.refresh(true); } catch (e) {}
+}
+function tvClose() { $('teamView').hidden = true; clearInterval(TMV.t); renderTeamBtn(); }
+function tvFit() { const k = Math.min(innerWidth / 860, innerHeight / 396) * 0.98; $('tvStage').style.transform = 'scale(' + k + ')'; }
+addEventListener('resize', () => { if ($('teamView') && !$('teamView').hidden) tvFit(); });
+const tvEsc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const tvMs = (n) => '<span class="tv-pill">' + msSvg() + ' ' + fmt(n) + '</span>';
+function tvRender(soft) {
+  const st = $('tvStage'), T = S.team ? tmState() : null, tab = TMV.tab;
+  const keep = soft ? [...st.querySelectorAll('.tv-list')].map((l) => l.scrollTop) : [];
+  const tabs = T ? [['team', 'Team'], ['help', 'Help', tmLivesIn().arrived + tmTeamAsks().length + (T.req.card && !T.req.card.got && T.req.card.t <= Date.now() ? 1 : 0)], ['trade', 'Trade', (tmTradeIn() ? 1 : 0) + (T.tout && T.tout.t <= Date.now() ? 1 : 0)], ['board', 'Leaderboard'], ['bloom', 'Great Bloom']]
+    : [['find', 'Find a team'], ['make', 'Make a team'], ['board', 'Leaderboard'], ['bloom', 'Great Bloom']];
+  const title = T && tab !== 'bloom' ? tbHtml(Object.assign({}, T.badge, { orb: 'none' }), 26, true) + '<span>' + tvEsc(T.name) + '</span>' : tab === 'bloom' ? 'The Great Bloom' : tab === 'make' ? 'Make a Team' : tab === 'board' ? 'Team Leaderboard' : 'Teams';
+  st.innerHTML = `<div class="tv-sheet${tab === 'bloom' ? ' dark' : ''}"><div class="tv-rib${T || tab === 'bloom' ? ' gold' : ''}">${title}</div><button type="button" class="tv-x" aria-label="Close">✕</button>
+    <div class="tv-tabs" role="tablist">${tabs.map(([k, l, n]) => `<button type="button" role="tab" class="tv-tab${k === tab ? ' on' : ''}" data-tab="${k}">${l}${n ? '<i>' + n + '</i>' : ''}</button>`).join('')}<span style="flex:1"></span><span class="tv-seg-slot"></span></div>
+    <div class="tv-body"></div></div>`;
+  st.querySelector('.tv-x').onclick = () => { sfx.tap(); tvClose(); };
+  st.querySelectorAll('[data-tab]').forEach((b) => { b.onclick = () => { sfx.tap(); TMV.tab = b.dataset.tab; tvRender(); try { TMR.refresh(); } catch (e) {} }; });
+  const body = st.querySelector('.tv-body');
+  ({ find: tvFind, make: tvMake, team: tvTeam, help: tvHelp, trade: tvTrade, board: tvBoard, bloom: tvBloom }[tab] || tvFind)(body, T, st);
+  if (!soft && tab === 'board') { const me = st.querySelector('.tv-item.me'), l = me && me.parentNode; if (me && l) l.scrollTop = Math.max(0, me.offsetTop - l.offsetTop - l.clientHeight / 2 + me.offsetHeight / 2); }
+  if (soft) st.querySelectorAll('.tv-list').forEach((l, i) => { if (keep[i]) l.scrollTop = keep[i]; });
+}
+/* find a team */
+function tvFind(body) {
+  const lvl = S.level || 1; let list = TMB.catalog().map((t) => Object.assign({}, t, TMB.teamWeek(t, Date.now())));
+  try { list = TMR.teams().concat(list); } catch (e) {}
+  const q = TMV.q.trim().toLowerCase(); if (q) list = list.filter((t) => t.name.toLowerCase().includes(q));
+  if (TMV.find === 'open') list = list.filter((t) => t.open && t.n < TM_MAX);
+  list.sort(TMV.find === 'top' ? (a, b) => b.total - a.total : (a, b) => ((b.open && b.n < TM_MAX && lvl >= b.minLvl) - (a.open && a.n < TM_MAX && lvl >= a.minLvl)) || (b.real ? 1 : 0) - (a.real ? 1 : 0) || Math.abs(a.n - 10) - Math.abs(b.n - 10));
+  const ask = S.teamAsk;
+  body.style.display = 'flex'; body.style.flexDirection = 'column';
+  body.innerHTML = `<div class="tv-row" style="margin-bottom:8px"><input class="tv-inp" id="tvQ" type="search" placeholder="Search team names" maxlength="20" style="flex:1;font-size:14px" value="${tvEsc(TMV.q)}"><div class="tv-seg" style="width:290px">${[['rec', 'Recommended'], ['open', 'Open now'], ['top', 'Top teams']].map(([k, l]) => `<button type="button" data-f="${k}" class="${TMV.find === k ? 'on' : ''}">${l}</button>`).join('')}</div></div>
+    <div class="tv-list" style="flex:1">${list.slice(0, 40).map((t) => { const full = t.n >= TM_MAX, low = lvl < t.minLvl, asked = ask && ask.id === t.id;
+      return `<div class="tv-item">${tbHtml(t.badge, 42)}<div class="tv-grow"><div class="tv-nm">${tvEsc(t.name)}</div><div class="tv-sm">“${tvEsc(t.motto)}” · ${t.open ? 'Open' : 'Ask first'}${t.minLvl > 15 ? ' · Level ' + t.minLvl + '+' : ''}</div></div>
+      <span class="tv-pill">👥 ${t.n}/${TM_MAX}</span>${tvMs(t.total)}<span class="tv-pill">🔥 ${t.streak}</span>
+      ${full ? '<button class="tv-btn grey" disabled style="width:78px">Full</button>' : low ? '<button class="tv-btn grey" disabled style="width:78px">Lvl ' + t.minLvl + '</button>' : asked ? '<button class="tv-btn grey" disabled style="width:78px">Asked</button>' : `<button type="button" class="tv-btn${t.open ? '' : ' purple'}" style="width:78px" data-join="${t.id}">${t.open ? 'Join' : 'Ask'}</button>`}</div>`; }).join('') || '<div class="tv-empty">No teams match. Try another name, or make your own team.</div>'}</div>`;
+  const qi = body.querySelector('#tvQ'); qi.oninput = () => { TMV.q = qi.value; const pos = qi.selectionStart; tvRender(); const n = $('tvQ'); n.focus(); try { n.setSelectionRange(pos, pos); } catch (e) {} };
+  body.querySelectorAll('[data-f]').forEach((b) => { b.onclick = () => { sfx.tap(); TMV.find = b.dataset.f; tvRender(); }; });
+  body.querySelectorAll('[data-join]').forEach((b) => { b.onclick = () => {
+    const t = list.find((x) => x.id === b.dataset.join); if (!t) return;
+    if (!t.open) { S.teamAsk = { id: t.id, at: Date.now(), ok: Date.now() + (1 + Math.random() * 3) * 60000 }; save(); sfx.tap(); toast('Request sent to ' + t.name + '. You’ll hear back soon.'); tvRender(); return; }
+    tmJoin(t); sfx.win(); haptic('reward'); toast('Welcome to ' + t.name + '!'); TMV.tab = 'team'; tvRender(); renderTeamBtn();
+  }; });
+}
+/* make a team */
+function tvMake(body) {
+  const B = TMV.bd = TMV.bd || { badge: { shape: 'shield', col: TB.COLS[0], pat: 'stars', em: 'moon', bord: 'gold', bst: 'double', orb: 'stars' }, name: '', motto: 0, open: true, minLvl: 15 };
+  const bdg = B.badge, small = (over) => tbSvg(Object.assign({}, bdg, over), 26);
+  body.innerHTML = `<div style="display:grid;grid-template-columns:172px 1fr 1fr;gap:12px;height:100%">
+    <div class="tv-box" style="display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px">
+      <div id="tvBig">${tbHtml(bdg, 148)}</div>
+      <div class="tv-nm" style="font-size:18px;max-width:100%">${tvEsc(B.name || 'Your team')}</div>
+      <div class="tv-mini" style="text-align:center">“${tvEsc(MOTTOS[B.motto])}”</div>
+      <button type="button" class="tv-btn grey sm" style="margin-top:auto" data-rand="1">🎲 Surprise me</button></div>
+    <div style="display:flex;flex-direction:column;gap:4px;min-width:0">
+      <div class="tv-lbl">Shape</div><div class="tv-row" style="gap:4px;flex-wrap:wrap">${Object.keys(TB.SHAPE).map((s) => `<button type="button" aria-label="${s}" class="tv-opt${s === bdg.shape ? ' on' : ''}" data-k="shape" data-v="${s}">${small({ shape: s, em: 'star', pat: 'plain' })}</button>`).join('')}</div>
+      <div class="tv-lbl">Colour</div><div class="tv-row" style="gap:6px;flex-wrap:wrap">${TB.COLS.map((c) => `<button type="button" aria-label="colour" class="tv-sw${c === bdg.col ? ' on' : ''}" data-k="col" data-v="${c}" style="background:${c}"></button>`).join('')}</div>
+      <div class="tv-lbl">Pattern</div><div class="tv-row" style="gap:4px">${Object.keys(TB.PAT).map((p) => `<button type="button" aria-label="${p}" class="tv-opt${p === bdg.pat ? ' on' : ''}" data-k="pat" data-v="${p}">${small({ pat: p, em: 'none' })}</button>`).join('')}</div>
+      <div class="tv-lbl">Emblem</div><div class="tv-row" style="gap:4px;flex-wrap:wrap">${Object.keys(TB.EM).map((e) => `<button type="button" aria-label="${e}" class="tv-opt${e === bdg.em ? ' on' : ''}" data-k="em" data-v="${e}" style="background:${bdg.col}"><svg width="24" height="24" viewBox="24 24 52 52">${TB.EM[e]}</svg></button>`).join('')}</div></div>
+    <div style="display:flex;flex-direction:column;gap:4px;min-width:0">
+      <div class="tv-lbl">Border colour</div><div class="tv-row" style="gap:6px;flex-wrap:wrap">${Object.entries(TB.BORD).map(([k, [a, d]]) => `<button type="button" aria-label="${k} border" class="tv-sw${k === bdg.bord ? ' on' : ''}" data-k="bord" data-v="${k}" style="background:radial-gradient(circle at 35% 30%,#fff,${a} 45%,${d})"></button>`).join('')}</div>
+      <div class="tv-lbl">Border style</div><div class="tv-row" style="gap:4px">${TB.BST.map((t) => `<button type="button" aria-label="${t} border" class="tv-opt${t === bdg.bst ? ' on' : ''}" data-k="bst" data-v="${t}">${small({ bst: t, em: 'none', pat: 'plain' })}</button>`).join('')}</div>
+      <div class="tv-lbl">Around the badge</div><div class="tv-row" style="gap:4px;flex-wrap:wrap">${['none'].concat(Object.keys(TB.ORB)).map((t) => `<button type="button" aria-label="${t}" class="tv-opt${t === bdg.orb ? ' on' : ''}" data-k="orb" data-v="${t}" style="background:#3a2a4a">${t === 'none' ? '<span style="color:#fff;font:900 9px var(--body)">none</span>' : `<svg width="20" height="20" viewBox="-9 -9 18 18">${TB.ORB[t]}</svg>`}</button>`).join('')}</div>
+      <div class="tv-row" style="gap:6px"><input class="tv-inp" id="tvName" maxlength="16" placeholder="Team name" value="${tvEsc(B.name)}" style="flex:1;font-size:15px" autocomplete="off"><button type="button" class="tv-btn grey sm" data-motto="1" title="Change motto">Motto ▸</button></div>
+      <div class="tv-mini" id="tvNameHint">${S.coins < 500 ? 'Making a team costs 500 coins.' : '&nbsp;'}</div>
+      <div class="tv-row" style="justify-content:space-between;margin-top:auto"><div class="tv-seg" style="width:150px"><button type="button" data-open="1" class="${B.open ? 'on' : ''}">Anyone</button><button type="button" data-open="0" class="${B.open ? '' : 'on'}">Ask first</button></div>
+      <button type="button" class="tv-btn gold" data-create="1" style="font-size:16px">Create <img src="${IMG('h_coin_c')}" alt="">500</button></div></div></div>`;
+  body.onclick = (ev) => {
+    const o = ev.target.closest('[data-k],[data-rand],[data-motto],[data-open],[data-create]'); if (!o) return; sfx.tap();
+    if (o.dataset.rand) { B.badge = tbRandom(); if (!B.badge.em) B.badge.em = 'moon'; }
+    else if (o.dataset.motto) B.motto = (B.motto + 1) % MOTTOS.length;
+    else if (o.dataset.open) B.open = o.dataset.open === '1';
+    else if (o.dataset.create) {
+      const n = String(B.name || '').replace(/[^A-Za-z0-9 '&!-]/g, '').replace(/\s+/g, ' ').trim();
+      const hint = $('tvNameHint'); if (n.length < 3) { hint.textContent = 'Give your team a name of at least 3 letters.'; return; }
+      if (nameBlocked(n)) { hint.textContent = 'That name isn’t allowed. Please pick another.'; return; }
+      if (S.coins < 500) { hint.textContent = 'You need 500 coins to make a team.'; return; }
+      S.coins -= 500; renderHud(); tmCreate({ name: n, motto: MOTTOS[B.motto], badge: Object.assign({}, B.badge), open: B.open, minLvl: TEAM_FROM }); TMV.bd = null;
+      sfx.win(); haptic('reward'); FX.confetti(60); toast(n + ' is ready! Teammates will start joining soon.'); TMV.tab = 'team'; tvRender(); renderTeamBtn(); return;
+    } else B.badge[o.dataset.k] = o.dataset.v;
+    tvRender();
+  };
+  const ni = body.querySelector('#tvName'); ni.oninput = () => { B.name = ni.value; const nm = body.querySelector('.tv-box .tv-nm'); if (nm) nm.textContent = ni.value || 'Your team'; };
+}
+/* your team: chest, streak and members */
+function tvTeam(body, T) {
+  const w = TMB.week(T), goals = tmGoals(w.members.length), top = goals[3], mine = msState().week, ok = mine >= TM_SHARE;
+  const pct = (v) => Math.min(100, (v / top) * 100);
+  const news = tvNews(T, w);
+  body.innerHTML = `<div style="display:grid;grid-template-columns:1fr 250px;gap:12px;height:100%">
+    <div style="display:flex;flex-direction:column;gap:8px;min-width:0;min-height:0">
+      <div class="tv-box" style="padding:8px 14px 8px">
+        <div class="tv-row" style="justify-content:space-between"><div><span class="tv-nm" style="display:inline;font-size:17px">Weekly team chest</span> <span class="tv-mini">· ends in ${tmLeft(weekEnd() - Date.now())}</span></div><span class="tv-fire" title="Everyone's win streaks added up">🔥 Streak score ${w.streak}</span></div>
+        <div style="position:relative;margin:34px 26px 2px 8px"><div class="tv-bar" style="height:20px"><i style="width:${pct(w.total)}%"></i></div>
+          ${goals.map((g, i) => { const got = T.chest.got.includes(i), ready = !got && w.total >= g && ok; return (i < 3 ? `<div class="tv-tick" style="left:${pct(g)}%"></div>` : '') + `<button type="button" class="tv-chest${ready ? ' ready' : got ? ' got' : ''}" style="left:${pct(g)}%" data-chest="${i}" aria-label="Chest ${i + 1}: ${g} moonstones"><img src="${TM_CHEST_IMG[i]}" alt=""><b>${ready ? 'Open!' : got ? '✓' : fmt(g)}</b></button>`; }).join('')}</div>
+        <div class="tv-row" style="justify-content:space-between;margin-top:4px"><span class="tv-mini"><b style="color:#4a2c0c;font-size:13px">${fmt(w.total)}</b> moonstones this week</span><span class="tv-mini">${ok ? 'You added <b style="color:#4a2c0c">' + mine + '</b> · you share every chest' : 'Add ' + (TM_SHARE - mine) + ' more moonstones to share the chests'}</span></div>
+      </div>
+      <div class="tv-list" style="flex:1">${w.members.map((m, i) => `<div class="tv-item${m.me ? ' me' : ''}" style="padding:3px 10px 3px 6px"><span style="font:400 15px var(--display);width:18px;text-align:center;color:#8a6a3a">${i + 1}</span><div class="tv-av" style="background:${m.col}">${tvEsc((m.name || '?')[0].toUpperCase())}</div><div class="tv-grow"><div class="tv-nm" style="font-size:15px">${m.me ? 'You' : tvEsc(m.name)}${m.cap ? ' <span class="tv-mini">· Captain</span>' : ''}</div></div><span class="tv-flame${m.streak ? '' : ' cold'}" title="Days in a row with a win">🔥 ${m.streak}</span>${tvMs(m.week)}</div>`).join('')}</div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:6px;min-width:0;min-height:0">
+      <div class="tv-row" style="justify-content:space-between"><div class="tv-lbl" style="margin:0">Team news</div><button type="button" class="tv-btn grey sm" data-info="1">Team info</button></div>
+      <div class="tv-list" style="flex:1">${news.join('') || '<div class="tv-empty">Quiet so far. Win a level to get things going!</div>'}</div>
+      <div class="tv-row" style="gap:6px"><button type="button" class="tv-btn sm" style="flex:1" data-go="help"><img src="img/ic_heart.webp" alt="">Ask for lives</button><button type="button" class="tv-btn purple sm" style="flex:1" data-go="help"><img src="img/ic_album.webp" alt="">Ask for a card</button></div>
+    </div></div>`;
+  body.querySelectorAll('[data-chest]').forEach((b) => { b.onclick = () => {
+    const i = +b.dataset.chest; if (!b.classList.contains('ready')) { if (!b.classList.contains('got')) toast(w.total >= goals[i] ? 'Add ' + (TM_SHARE - mine) + ' more moonstones this week to share this chest.' : 'Your team needs ' + fmt(goals[i] - w.total) + ' more moonstones for this chest.'); return; }
+    T.chest.got.push(i); save(); tmGrant(TM_CHEST_R[i], b); toast('Team chest: ' + tmRewardTxt(TM_CHEST_R[i]) + '!'); setTimeout(() => tvRender(true), 400); }; });
+  body.querySelectorAll('[data-go]').forEach((b) => { b.onclick = () => { sfx.tap(); TMV.tab = b.dataset.go; tvRender(); }; });
+  body.querySelectorAll('[data-help]').forEach((b) => { b.onclick = () => { const a = tmTeamAsks().find((x) => x.id === b.dataset.help); if (a) { tmHelp(a, b); toast('Sent! +' + HELP.PAY + ' coins for helping.'); tvRender(true); } }; });
+  body.querySelector('[data-info]').onclick = () => { sfx.tap(); tvInfo(T, w); };
+}
+function tvNews(T, w) {
+  const out = [], now = Date.now(), d0 = utcDay(now);
+  tmTeamAsks().slice(0, 3).forEach((a) => out.push({ t: a.t, h: `<div class="tv-item"><div class="tv-av" style="background:${a.by.col}">${tvEsc(a.by.name[0])}</div><div class="tv-grow"><div class="tv-nm" style="font-size:14px">${tvEsc(a.by.name)} ${a.type === 'card' ? 'wants ' + tvEsc(a.card.name) : 'needs a life'}</div><div class="tv-sm">${a.type === 'card' ? 'You have a spare' : a.sent + ' of 5 sent'}</div></div><button type="button" class="tv-btn ${a.type === 'card' ? 'purple' : ''} sm" data-help="${a.id}">${a.type === 'card' ? 'Give' : 'Send'}</button></div>` }));
+  w.members.filter((m) => m.bot).forEach((m) => botDay(m.id, d0).forEach((x) => { if (x.t <= now && x.t >= m.joined && x.ms >= 3) out.push({ t: x.t, h: `<div class="tv-item"><div class="tv-av" style="background:${m.col}">${tvEsc(m.name[0])}</div><div class="tv-grow"><div class="tv-nm" style="font-size:14px">${tvEsc(m.name)} won a ${x.ms === 5 ? 'Super Hard' : 'Hard'} level!</div><div class="tv-sm">+${x.ms} moonstones · ${tvAgo(x.t)}</div></div></div>` }); }));
+  if (!T.base && T.created && now - T.created < 6 * 3600e3) TMB.members(T).forEach((m) => out.push({ t: m.joined, h: `<div class="tv-item"><div class="tv-av" style="background:${m.col}">${tvEsc(m.name[0])}</div><div class="tv-grow"><div class="tv-nm" style="font-size:14px">${tvEsc(m.name)} joined the team</div><div class="tv-sm">${tvAgo(m.joined)}</div></div></div>` }));
+  return out.sort((a, b) => b.t - a.t).slice(0, 8).map((x) => x.h);
+}
+const tvAgo = (t) => { const m = Math.max(1, Math.round((Date.now() - t) / 60000)); return m < 60 ? m + ' min ago' : Math.round(m / 60) + 'h ago'; };
+function tvInfo(T, w) {
+  const body = document.createElement('div'); body.style.cssText = 'display:flex;gap:14px;align-items:center;justify-content:center';
+  body.innerHTML = tbHtml(T.badge, 96) + `<div style="text-align:left"><div style="font:400 22px var(--display)">${tvEsc(T.name)}</div><div style="opacity:.85">“${tvEsc(T.motto)}”</div><div style="opacity:.85">${w.members.length} of ${TM_MAX} members · ${T.open ? 'Anyone can join' : 'Ask first'}</div></div>`;
+  modal({ title: 'Team Info', body, buttons: [{ label: 'Close', onClick: closeModal }, { label: 'Leave team', alt: true, onClick: () => {
+    modal({ title: 'Leave ' + T.name + '?', sub: 'You keep your own moonstones and streak. Chests you haven’t opened stay with the team.', buttons: [{ label: 'Stay', onClick: closeModal }, { label: 'Leave', alt: true, onClick: () => { closeModal(); tmLeave(); TMV.tab = 'find'; tvRender(); renderTeamBtn(); toast('You left the team.'); } }] });
+  } }] });
+}
+/* help: lives and cards */
+function tvHelp(body, T) {
+  const L = tmLivesIn(), lr = T.req.lives, now = Date.now(), cr = T.req.card, livesCd = lr ? lr.at + HELP.LIVES_CD - now : 0, cardCd = cr ? cr.at + HELP.CARD_CD - now : 0;
+  const lv = livesState(), asks = tmTeamAsks(), cc = cr && alCard(cr.key);
+  const hearts = lr ? [...Array(5)].map((_, i) => `<img src="img/ic_heart.webp" alt="" style="width:34px;${i < L.got + L.arrived ? '' : 'opacity:.25'}">`).join('') : '';
+  body.innerHTML = `<div style="display:grid;grid-template-columns:262px 1fr;gap:12px;height:100%">
+    <div style="display:flex;flex-direction:column;gap:8px;min-height:0">
+      <div class="tv-box" style="text-align:center;padding:8px 10px"><div class="tv-lbl">Lives from your team</div>
+        ${lr && livesCd > 0 ? `<div class="tv-row" style="justify-content:center;gap:2px;margin:4px 0">${hearts}</div><div class="tv-mini">${L.got + L.arrived} of ${L.total} sent${L.waiting ? ' · more on the way' : ''}</div>
+        ${L.arrived ? `<button type="button" class="tv-btn" data-lives="1" style="margin-top:6px" ${lv.n >= LIFE_MAX ? 'disabled' : ''}>${lv.n >= LIFE_MAX ? 'Your lives are full' : 'Collect ' + L.arrived + (L.arrived > 1 ? ' lives' : ' life')}</button>` : `<div class="tv-mini" style="margin-top:6px">Ask again in ${tmLeft(livesCd)}</div>`}`
+        : `<div class="tv-mini" style="margin:4px 0 8px">Teammates can each send you a life. Ask once every 4 hours.</div><button type="button" class="tv-btn" data-asklives="1"><img src="img/ic_heart.webp" alt="">Ask for lives</button>`}</div>
+      <div class="tv-box" style="text-align:center;padding:8px 10px;flex:1"><div class="tv-lbl">A card from your team</div>
+        ${cr && (cardCd > 0 || !cr.got) ? `<div class="tv-row" style="justify-content:center;gap:12px;margin:6px 0"><div class="tv-card${cr.t > now ? ' ghost' : ''}" style="cursor:default"><img src="${cc ? cc.img : ''}" alt=""><span class="cn">${tvEsc(cc ? cc.name : '')}</span></div><div style="text-align:left">${cr.got ? '<div class="tv-mini">Received!</div><div class="tv-mini">Ask again in ' + tmLeft(cardCd) + '</div>' : cr.t <= now ? '<button type="button" class="tv-btn purple sm" data-card="1">Collect card</button>' : '<div class="tv-mini">Asked · a teammate will send it soon</div>'}</div></div>`
+        : `<div class="tv-mini" style="margin:4px 0 8px">Ask for one card you're missing every 8 hours. Gold-star cards can't be asked for.</div><button type="button" class="tv-btn purple" data-askcard="1"><img src="img/ic_album.webp" alt="">Ask for a card</button>`}</div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:6px;min-width:0;min-height:0">
+      <div class="tv-row" style="justify-content:space-between"><div class="tv-lbl" style="margin:0">Teammates asking for help</div>${asks.length > 1 ? `<button type="button" class="tv-btn gold sm" data-all="1">Help everyone (${asks.length})</button>` : ''}</div>
+      <div class="tv-list" style="flex:1">${asks.map((a) => `<div class="tv-item"><div class="tv-av" style="background:${a.by.col}">${tvEsc(a.by.name[0])}</div><div class="tv-grow"><div class="tv-nm">${tvEsc(a.by.name)}</div><div class="tv-sm">${a.type === 'card' ? 'Needs a card · you have a spare ' + tvEsc(a.card.name) : 'Needs a life · ' + a.sent + ' of 5'}</div></div>${a.type === 'card' ? `<div class="tv-card" style="width:40px;height:52px;cursor:default"><img src="${a.card.img}" alt="" style="width:34px;height:34px"></div><button type="button" class="tv-btn purple" data-help="${a.id}">Give card</button>` : `<button type="button" class="tv-btn" data-help="${a.id}"><img src="img/ic_heart.webp" alt="">Send a life</button>`}</div>`).join('') || '<div class="tv-empty">Nobody needs help right now.</div>'}</div>
+      <div class="tv-mini" style="text-align:center">Helping a teammate gives you ${HELP.PAY} coins, up to ${HELP.PAY_MAX} times a day.</div>
+    </div></div>`;
+  const on = (sel, fn) => { const b = body.querySelector(sel); if (b) b.onclick = () => { sfx.tap(); fn(b); }; };
+  on('[data-asklives]', () => { tmAskLives(); toast('Asked your team for lives.'); tvRender(); });
+  on('[data-lives]', (b) => { const k = tmLivesIn().arrived, Lx = livesState(), add = Math.min(k, LIFE_MAX - Lx.n); if (add <= 0) return; Lx.n += add; T.req.lives.got += add; save(); renderLives(); const [x, y] = rectCenter(b.getBoundingClientRect()); FX.burst(x, y, ['#ff8aa2', '#ffffff', '#ffd0dc'], 22, 1); haptic('reward'); toast('+' + add + (add > 1 ? ' lives' : ' life') + ' from your team!'); tvRender(); });
+  on('[data-askcard]', () => tvPickCard('Ask for a card', 'Pick a card you’re missing.', alMissing(), (c) => { tmAskCard(c.key); toast('Asked your team for ' + c.name + '.'); tvRender(); }));
+  on('[data-card]', (b) => { const A = albumState(); A.c[cr.key] = (A.c[cr.key] || 0) + 1; A.fresh[cr.key] = 1; cr.got = 1; save(); renderAlbumBtn(); const [x, y] = rectCenter(b.getBoundingClientRect()); FX.burst(x, y, ['#c39bff', '#ffffff', '#ffe08a'], 22, 1); sfx.win(); toast(cc.name + ' is in your album!'); tvRender(); });
+  on('[data-all]', (b) => { tmTeamAsks().forEach((a) => tmHelp(a, b)); toast('You helped everyone!'); tvRender(); });
+  body.querySelectorAll('[data-help]').forEach((b) => { b.onclick = () => { const a = tmTeamAsks().find((x) => x.id === b.dataset.help); if (a) { tmHelp(a, b); toast(a.type === 'card' ? 'Card sent! +' + HELP.PAY + ' coins.' : 'Life sent! +' + HELP.PAY + ' coins.'); tvRender(); } }; });
+}
+function tvPickCard(title, sub, cards, done) {
+  const body = document.createElement('div'); body.style.cssText = 'display:flex;flex-wrap:wrap;gap:12px;justify-content:center;max-height:52vh;overflow-y:auto;padding:8px';
+  if (!cards.length) { body.innerHTML = '<p style="opacity:.85">No cards to pick right now.</p>'; }
+  cards.slice(0, 60).forEach((c) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'tv-card'; b.innerHTML = '<img alt=""><span class="cn"></span>'; b.querySelector('img').src = c.img; b.querySelector('.cn').textContent = c.name; b.onclick = () => { closeModal(); done(c); }; body.appendChild(b); });
+  modal({ title, sub, body, buttons: [{ label: 'Cancel', alt: true, onClick: closeModal }] });
+}
+/* trades */
+function tvTrade(body, T) {
+  const x = tmTradeIn(), A = albumState(), sp = alSpares(), o = T.tout, now = Date.now();
+  const card = (c, extra, cls) => `<div class="tv-card ${cls || ''}" style="cursor:default"><img src="${c.img}" alt=""><span class="cn">${tvEsc(c.name)}</span>${extra || ''}</div>`;
+  const sel = TMV.sel || {}; const g = sel.give && alCard(sel.give), wt = sel.want && alCard(sel.want);
+  body.innerHTML = `<div style="display:grid;grid-template-columns:1fr 290px;gap:12px;height:100%">
+    <div style="display:flex;flex-direction:column;gap:6px;min-width:0;min-height:0">
+      <div class="tv-lbl" style="margin:0">Trade offers for you</div>
+      ${x ? `<div class="tv-item" style="padding:8px 12px"><div class="tv-grow"><div class="tv-nm">${tvEsc(x.by)}</div><div class="tv-sm">Offers a card you're missing for one of your spares</div></div><div class="tv-row" style="gap:8px">${card(alCard(x.give))}<span class="tv-swap">⇄</span>${card(alCard(x.want), '<span class="dup">×' + A.c[x.want] + '</span>')}</div><div style="display:flex;flex-direction:column;gap:5px;margin-left:6px"><button type="button" class="tv-btn" data-acc="1">Accept</button><button type="button" class="tv-btn grey" data-dec="1">No thanks</button></div></div>` : '<div class="tv-box tv-mini">No offers right now. Teammates send one most days when you have spare cards.</div>'}
+      <div class="tv-lbl" style="margin:4px 0 0">Your spare cards</div>
+      <div class="tv-list" style="flex-direction:row;flex-wrap:wrap;gap:12px;padding:8px 6px;align-content:flex-start;flex:1">${sp.length ? sp.map((c) => `<button type="button" class="tv-card${sel.give === c.key ? ' on' : ''}" data-give="${c.key}"><img src="${c.img}" alt=""><span class="cn">${tvEsc(c.name)}</span><span class="dup">×${A.c[c.key]}</span></button>`).join('') : '<div class="tv-empty">No spare cards yet. Duplicates from chests and gifts show up here.</div>'}</div>
+    </div>
+    <div class="tv-box" style="display:flex;flex-direction:column;gap:8px">
+      <div class="tv-lbl" style="margin:0">${o ? 'Your offer' : 'Make an offer'}</div>
+      ${o ? `<div class="tv-row" style="justify-content:center;gap:10px">${card(alCard(o.give))}<span class="tv-swap">⇄</span>${card(alCard(o.want), '', o.t > now ? 'ghost' : '')}</div><div class="tv-mini" style="text-align:center">${o.t > now ? 'Waiting for a teammate to accept' : tvEsc(o.by) + ' accepted your trade!'}</div>${o.t <= now ? '<button type="button" class="tv-btn" data-coll="1" style="margin-top:auto">Collect card</button>' : '<button type="button" class="tv-btn grey" data-cancel="1" style="margin-top:auto">Cancel offer</button>'}`
+      : `<div class="tv-row" style="justify-content:center;gap:10px"><div style="text-align:center">${g ? card(g) : '<div class="tv-card ghost" style="cursor:default"><span class="cn">Tap a spare</span></div>'}<div class="tv-mini" style="margin-top:6px">You give</div></div><span class="tv-swap">⇄</span><div style="text-align:center"><button type="button" class="tv-card ghost" data-want="1">${wt ? `<img src="${wt.img}" alt=""><span class="cn">${tvEsc(wt.name)}</span>` : '<span class="cn">Pick a card</span>'}</button><div class="tv-mini" style="margin-top:6px">You want</div></div></div>
+        <div class="tv-mini" style="text-align:center">One card for one card. Gold-star cards can't be traded.</div>
+        <button type="button" class="tv-btn purple" data-offer="1" style="margin-top:auto" ${g && wt ? '' : 'disabled'}>Offer to the team</button>`}
+    </div></div>`;
+  const on = (s, fn) => body.querySelectorAll(s).forEach((b) => { b.onclick = () => { sfx.tap(); fn(b); }; });
+  on('[data-acc]', (b) => { tmTradeAccept(x); const [x0, y0] = rectCenter(b.getBoundingClientRect()); FX.burst(x0, y0, ['#c39bff', '#fff'], 20, 1); sfx.win(); toast(alCard(x.give).name + ' is in your album!'); tvRender(); });
+  on('[data-dec]', () => { if (x.real) { T.tinNo = (T.tinNo || []).concat(x.real); } else x.st = 'no'; save(); tvRender(); });
+  on('[data-give]', (b) => { TMV.sel = Object.assign({}, sel, { give: b.dataset.give }); tvRender(); });
+  on('[data-want]', () => tvPickCard('Pick a card you want', 'Any card you’re missing.', alMissing(), (c) => { TMV.sel = Object.assign({}, TMV.sel || {}, { want: c.key }); tvRender(); }));
+  on('[data-offer]', () => { if (!g || !wt) return; tmOffer(g.key, wt.key); TMV.sel = null; toast('Offer sent to your team.'); tvRender(); });
+  on('[data-cancel]', () => { try { TMR.cancelOffer(T.tout); } catch (e) {} T.tout = null; save(); tvRender(); });
+  on('[data-coll]', (b) => { const wk = o.want; if (tmOfferCollect()) { const [x0, y0] = rectCenter(b.getBoundingClientRect()); FX.burst(x0, y0, ['#c39bff', '#fff'], 20, 1); sfx.win(); toast(alCard(wk).name + ' is in your album!'); } tvRender(); });
+}
+/* leaderboards */
+function tvBoard(body, T, st) {
+  const slot = st.querySelector('.tv-seg-slot'); slot.innerHTML = `<div class="tv-seg" style="width:230px"><button type="button" data-seg="ms" class="${TMV.seg === 'ms' ? 'on' : ''}">Moonstones</button><button type="button" data-seg="st" class="${TMV.seg === 'st' ? 'on' : ''}">🔥 Streaks</button></div>`;
+  slot.querySelectorAll('[data-seg]').forEach((b) => { b.onclick = () => { sfx.tap(); TMV.seg = b.dataset.seg; tvRender(); }; });
+  const kind = TMV.seg, R = TM_LB_R[kind];
+  const rows = T ? TMB.bracket(T, kind) : TMB.catalog().map((t) => Object.assign({ id: t.id, name: t.name, badge: t.badge }, TMB.teamWeek(t, Date.now()))).sort((a, b) => (kind === 'st' ? b.streak - a.streak : b.total - a.total)).slice(0, 20);
+  const val = (r) => kind === 'st' ? '<span class="tv-pill">🔥 ' + fmt(r.streak) + '</span>' : tvMs(r.total);
+  body.innerHTML = `<div style="display:grid;grid-template-columns:1fr 236px;gap:12px;height:100%">
+    <div class="tv-list" style="height:100%">${rows.map((r, i) => `<div class="tv-item${r.me ? ' me' : ''}" style="padding:2px 12px 2px 8px"><span style="font:400 20px var(--display);width:30px;text-align:center;color:${i === 0 ? '#f0a810' : i === 1 ? '#9a9aaa' : i === 2 ? '#c0703a' : '#8a6a3a'}">${i + 1}</span>${tbHtml(r.badge, 34, true)}<div class="tv-grow"><div class="tv-nm">${tvEsc(r.name)}</div></div>${val(r)}</div>`).join('')}</div>
+    <div class="tv-box" style="display:flex;flex-direction:column;gap:6px">
+      <div class="tv-row"><img src="img/ic_trophy.webp" style="width:40px" alt=""><div><div class="tv-nm" style="font-size:17px">${kind === 'st' ? 'Streak race' : 'Moonstone race'}</div><div class="tv-mini">Ends in ${tmLeft(weekEnd() - Date.now())}</div></div></div>
+      <div class="tv-lbl" style="margin:2px 0 0">Prizes for every member</div>
+      ${['🥇 1st', '🥈 2nd', '🥉 3rd', '4th–10th'].map((l, i) => `<div class="tv-row" style="justify-content:space-between"><span class="tv-pill">${l}</span><span class="tv-mini" style="text-align:right">${tmRewardTxt(R[i])}</span></div>`).join('')}
+      <div class="tv-mini" style="margin-top:auto">${T ? (kind === 'st' ? 'Streak score is every member’s days in a row with a win, added up. ' : '') + 'You’re ranked against 20 teams about your size. Prizes go to members who added ' + TM_SHARE + '+ moonstones.' : 'Join or make a team to race for weekly prizes.'}</div>
+    </div></div>`;
+}
+/* the Great Bloom */
+function tvBloom(body) {
+  const M = msState(), tot = TMB.bloom() + (TMR.bloomExtra ? TMR.bloomExtra() : 0), f = Math.min(1, tot / BLOOM.GOAL), B = S.bloom && S.bloom.mon === monKey() ? S.bloom : (S.bloom = { mon: monKey(), got: [] });
+  const left = monEnd() - Date.now(), team = S.team ? TMB.week(tmState()).total : 0;
+  body.innerHTML = `<svg viewBox="0 0 300 300" style="position:absolute;left:0;top:4px;width:280px;height:280px" aria-label="The moonflower is ${Math.floor(f * 100)} percent in bloom">${tvFlower(f)}</svg>
+    <div style="position:absolute;left:300px;right:0;top:0;bottom:0;display:flex;flex-direction:column;gap:8px">
+      <div><div style="font:400 23px/1 var(--display)">Help the moonflower bloom!</div><div style="font:700 13px var(--body);color:#d9c9ee;margin-top:3px">Every moonstone anyone wins this month feeds it. When it reaches each mark, everyone who won a level this month gets that prize.</div></div>
+      <div><div class="tv-bar purple" style="height:22px;background:#3d2a5c"><i style="width:${f * 100}%"></i></div><div class="tv-row" style="justify-content:space-between;margin-top:4px;font:800 12.5px var(--body)"><span>${fmt(tot)} of ${fmt(BLOOM.GOAL)}</span><span style="color:#ffd85a">${tmLeft(left)} left</span></div></div>
+      <div class="tv-row" style="gap:8px">${BLOOM.TIERS.map(([p, r], i) => { const got = B.got.includes(i), ready = f >= p && !got && M.monWins > 0; return `<button type="button" data-tier="${i}" style="flex:1;border:0;cursor:${ready ? 'pointer' : 'default'};background:${ready ? '#4d3870' : '#3d2a5c'};border-radius:12px;padding:6px 4px;text-align:center;font:800 11px var(--body);color:#fbf3e4;${ready ? 'box-shadow:0 0 0 2px #ffd85a' : ''}"><div style="color:${got || f >= p ? '#7ad95c' : '#ffd85a'}">${got ? '✓ ' : ''}${p * 100}%</div><span style="display:inline-block;width:26px;height:26px">${tmRewardIcon(r[0]).replace('<img', '<img style="width:26px;height:26px"')}</span><div>${tmRewardTxt(r)}</div>${ready ? '<div style="color:#ffd85a">Tap to collect</div>' : ''}</button>`; }).join('')}</div>
+      <div class="tv-row" style="background:#3d2a5c;border-radius:14px;padding:7px 10px;gap:10px;margin-top:auto">
+        <div class="tv-grow"><div style="font:400 15px var(--display)">Bring a friend · your code <b style="color:#ffd85a;letter-spacing:.08em">${refCode()}</b></div><div style="font:700 11.5px var(--body);color:#d9c9ee">${S.ref && S.ref.by ? 'You joined with a friend’s code. You get 10 gems at level 10, and your moonstones count double for the Bloom in your first week.' : 'They enter your code in the Great Bloom. You both get 10 gems when they reach level 10.'}</div></div>
+        <div style="display:flex;flex-direction:column;gap:4px"><button type="button" class="tv-btn gold sm" data-share="1">Invite</button>${S.ref && S.ref.by ? '' : '<button type="button" class="tv-btn purple sm" data-enter="1">Enter a code</button>'}</div></div>
+      <div style="font:700 12px var(--body);color:#d9c9ee">You added <b style="color:#fff">${fmt(M.month)}</b> this month${S.team ? ' · your team added <b style="color:#fff">' + fmt(team) + '</b> this week' : ''}${M.monWins ? '' : ' · win a level to share'}</div>
+    </div>`;
+  body.querySelectorAll('[data-tier]').forEach((b) => { b.onclick = () => { const i = +b.dataset.tier, [p, r] = BLOOM.TIERS[i]; if (B.got.includes(i) || f < p || !M.monWins) return; B.got.push(i); save(); tmGrant(r, b); toast('Great Bloom: ' + tmRewardTxt(r) + '!'); tvRender(true); }; });
+  const sh = body.querySelector('[data-share]'); sh.onclick = async () => { sfx.tap(); const txt = 'Come grow a greenhouse with me in Witch’s Greenhouse! Enter my code ' + refCode() + ' in the Great Bloom and we both get 10 gems.'; try { if (navigator.share) { await navigator.share({ text: txt }); return; } } catch (e) { return; } try { await navigator.clipboard.writeText(txt); toast('Invite copied. Paste it to a friend!'); } catch (e) { toast('Your code is ' + refCode() + '. Share it with a friend!'); } };
+  const en = body.querySelector('[data-enter]'); if (en) en.onclick = () => { sfx.tap(); refEnter(); };
+}
+function tvFlower(f) {
+  let h = '<defs><radialGradient id="tvGlw"><stop offset="0" stop-color="#ffd85a" stop-opacity=".5"/><stop offset="1" stop-color="#ffd85a" stop-opacity="0"/></radialGradient><linearGradient id="tvPet" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3e6ff"/><stop offset="1" stop-color="#b48cf0"/></linearGradient></defs><circle cx="150" cy="140" r="140" fill="url(#tvGlw)" opacity="' + (0.3 + f * 0.7) + '"/>';
+  h += '<path d="M150 290 C146 240 152 210 150 175" stroke="#3e9e2b" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M150 250c-30-4-50-22-56-40 26 0 46 14 56 40z M152 232c26-6 44-24 48-40-24 2-42 16-48 40z" fill="#4fb36a"/>';
+  const N = 12, done = Math.floor(N * f + 0.0001);
+  for (let k = 0; k < N; k++) { const on = k < done; h += `<ellipse cx="150" cy="${on ? 88 : 104}" rx="${on ? 20 : 12}" ry="${on ? 46 : 28}" transform="rotate(${k / N * 360} 150 140)" fill="${on ? 'url(#tvPet)' : '#4d3870'}" stroke="${on ? '#8a5ad8' : '#5c4580'}" stroke-width="2"/>`; }
+  return h + `<circle cx="150" cy="140" r="26" fill="#ffd85a" stroke="#c78a10" stroke-width="3"/><text x="150" y="148" text-anchor="middle" font-family="Lilita One, sans-serif" font-size="22" fill="#6a3a00">${Math.floor(f * 100)}%</text>`;
+}
+/* invite codes */
+function refCode() { if (!S.refCode) { const a = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; S.refCode = [...Array(6)].map(() => a[Math.floor(Math.random() * a.length)]).join(''); save(); } return S.refCode; }
+function refEnter() {
+  const body = document.createElement('div'); body.innerHTML = '<input class="tv-inp" id="refIn" maxlength="6" placeholder="ABC123" autocomplete="off" style="text-align:center;letter-spacing:.2em;text-transform:uppercase;max-width:220px;margin:0 auto;display:block"><p class="sub" id="refHint" style="min-height:1.2em"></p>';
+  const done = () => { const v = $('refIn').value.toUpperCase().replace(/[^A-Z0-9]/g, ''); if (v.length !== 6) { $('refHint').textContent = 'Codes have 6 letters and numbers.'; return; } if (v === refCode()) { $('refHint').textContent = 'That’s your own code!'; return; }
+    S.ref = { by: v, at: Date.now() }; save(); try { TMR.referred(v); } catch (e) {} closeModal(); toast('Code added! You’ll both get 10 gems when you reach level 10.'); if (!$('teamView').hidden) tvRender(); };
+  modal({ title: 'Enter a friend’s code', body, buttons: [{ label: 'Add code', onClick: done }, { label: 'Cancel', alt: true, onClick: closeModal }] });
+  setTimeout(() => { try { $('refIn').focus(); } catch (e) {} }, 80);
+}
+function refCheck() { if (S.ref && S.ref.by && !S.ref.paid && (S.level || 1) > 10) { S.ref.paid = 1; save(); gainGems(10, { left: innerWidth / 2 - 20, top: innerHeight / 2 - 20, width: 40, height: 40 }); toast('You reached level 10: 10 gems for joining with a friend’s code!'); } }
+/* weekly results: prizes for last week's leaderboards and any chests left unopened */
+function tmWeekly() {
+  const T = S.team ? tmState() : null, M = msState(); if (!T) return; const last = wkKey(Date.now() - 7 * TM_DAY);
+  if (T.paidWk === last || T.at > weekStart()) { if (!T.paidWk) T.paidWk = last; return; }
+  T.paidWk = last; save(); const ws = weekStart() - 7 * TM_DAY, end = weekStart() - 1, mine = (M.hist || {})[last] || 0; if (mine < TM_SHARE) return;
+  const lines = [], gifts = [];
+  ['ms', 'st'].forEach((k) => { const rows = TMB.bracket(T, k, end, mine, ws), i = rows.findIndex((r) => r.me); if (i >= 0 && i < 10) { const r = TM_LB_R[k][Math.min(3, i)]; gifts.push(...r); lines.push((k === 'ms' ? 'Moonstone race: ' : 'Streak race: ') + (i < 3 ? ['1st', '2nd', '3rd'][i] : (i + 1) + 'th') + ' place'); } });
+  const w = TMB.week(T, end, mine, ws), goals = tmGoals(w.members.length), missed = (T.chestLast && T.chestLast.wk === last ? T.chestLast.got : []);
+  goals.forEach((g, i) => { if (w.total >= g && !missed.includes(i)) { gifts.push(...TM_CHEST_R[i]); lines.push('Team chest ' + (i + 1)); } });
+  if (!gifts.length) return;
+  { const m = {}; gifts.forEach((r) => { const k = r.k + (r.b || ''); if (m[k]) m[k].n += r.n; else m[k] = Object.assign({}, r); }); gifts.length = 0; gifts.push(...Object.values(m)); }
+  const body = document.createElement('div'); body.innerHTML = '<p class="sub" style="margin:0 0 6px">' + tvEsc(T.name) + ': ' + tvEsc(lines.filter(Boolean).join(' · ')) + '</p><p class="sub" style="margin:0">' + tvEsc(tmRewardTxt(gifts)) + '</p>';
+  setTimeout(() => modal({ title: 'Last Week’s Prizes!', rib: 'gold', body, buttons: [{ label: 'Collect', onClick: () => { closeModal(); tmGrant(gifts, null); } }] }), 300);
+}
+
+/* ---- win book, page two: turn the corner to see the moonstones you won ---- */
+function wbPage2(k, n, dbl) {
+  const book = $('winbook'), pages = book.querySelector('.lb-pages'), right = pages.querySelector('.lb-right:not(.wb-p2r)');
+  pages.querySelectorAll('.wb-flip,.wb-p2r,.wb-curl,.wb-curlhint').forEach((e) => e.remove()); right.style.visibility = '';
+  if (!k) return;
+  const hint = document.createElement('span'); hint.className = 'wb-curlhint'; hint.innerHTML = msSvg() + 'Moonstones';
+  const curl = document.createElement('button'); curl.type = 'button'; curl.className = 'wb-curl'; curl.setAttribute('aria-label', 'Turn the page to see your moonstones');
+  pages.append(hint, curl);
+  curl.onclick = () => {
+    initAudio(); try { GHAudio.playSwish && GHAudio.playSwish(); } catch (e) {} sfx.tap();
+    curl.remove(); hint.remove();
+    const T = S.team ? tmState() : null, M = msState(), d = diffOf(n), dcol = { easy: '#2e8b3e', medium: '#2f6bd0', hard: '#c0392b', super: '#7a3ad8' }[d];
+    const p2 = document.createElement('div'); p2.className = 'lb-page lb-right wb-p2r';
+    const bl = Math.min(1, (TMB.bloom() + (TMR.bloomExtra ? TMR.bloomExtra() : 0)) / BLOOM.GOAL);
+    if (T) {
+      const w = TMB.week(T), goals = tmGoals(w.members.length), next = goals.find((g) => g > w.total), rows = TMB.bracket(T, 'ms'), rank = rows.findIndex((r) => r.me) + 1;
+      p2.innerHTML = `<span class="lb-lbl">Your team</span><div class="wb-team">${tbHtml(T.badge, 88)}<div style="min-width:0"><div class="tv-nm">${tvEsc(T.name)}</div><div class="tv-mini">${rank ? ['1st', '2nd', '3rd'][rank - 1] || rank + 'th' : ''} on this week's leaderboard</div></div></div>
+        <div class="wb-line"><div class="row"><span>Weekly chest</span><span>${fmt(w.total)} / ${fmt(next || goals[3])}</span></div><div class="tv-bar"><i style="width:${Math.min(100, w.total / (next || goals[3]) * 100)}%"></i></div><div class="row" style="color:#3e9e2b;font-size:17px"><span>${next ? fmt(next - w.total) + ' more for the next chest!' : 'Every chest reached this week!'}</span></div></div>
+        <div class="wb-line"><div class="row"><span>Great Bloom</span><span>${Math.floor(bl * 100)}%</span></div><div class="tv-bar purple"><i style="width:${bl * 100}%"></i></div></div>
+        <div class="tv-row" style="gap:10px;font:800 19px var(--body);color:#7a5232"><span class="tv-flame">🔥 ${pStreak()} ${pStreak() === 1 ? 'day' : 'days'}</span>your win streak</div>`;
+    } else {
+      p2.innerHTML = `<span class="lb-lbl">Teams</span><span class="wb-sub" style="text-align:center">Join a team and your moonstones fill a weekly chest you all share.</span>
+        <div class="wb-line"><div class="row"><span>Great Bloom</span><span>${Math.floor(bl * 100)}%</span></div><div class="tv-bar purple"><i style="width:${bl * 100}%"></i></div></div>
+        <div class="tv-row" style="gap:10px;font:800 19px var(--body);color:#7a5232"><span class="tv-flame">🔥 ${pStreak()} ${pStreak() === 1 ? 'day' : 'days'}</span>your win streak</div>`;
+    }
+    const btns = document.createElement('div'); btns.className = 'lb-btns';
+    btns.innerHTML = '<button type="button" class="lb-close wb-home">Greenhouse</button><button type="button" class="lb-play">Next Level</button>';
+    btns.children[0].onclick = () => $('wbHome').click(); btns.children[1].onclick = () => $('wbNext').click(); p2.appendChild(btns);
+    const fl = document.createElement('div'); fl.className = 'wb-flip';
+    const front = right.cloneNode(true); front.querySelectorAll('[id]').forEach((e) => e.removeAttribute('id')); front.removeAttribute('id'); front.style.visibility = ''; front.style.pointerEvents = 'none';
+    const back = document.createElement('div'); back.className = 'lb-page lb-left wb-back';
+    const pile = [[80, 74], [30, 82], [130, 82], [55, 40], [105, 38], [80, 2], [6, 40], [156, 42]].slice(0, Math.min(8, k));
+    back.innerHTML = `<button type="button" class="wb-back-btn" aria-label="Turn back"></button><span class="lb-lbl">Moonstones</span><span class="wb-ms">+${k}</span>
+      <div class="wb-pile">${pile.map(([x, y], i) => `<span style="left:${x}px;top:${y + 4}px;transform:rotate(${(i * 23) % 40 - 20}deg)">${msSvg()}</span>`).join('')}</div>
+      <div class="wb-calc"><span class="wb-dl" style="background:${dcol}">${DIFF_NAMES[d]}</span>${MS_BY[d]}${dbl > 1 ? ' <span>×</span><span class="wb-x2">×2 Magic Hour</span>' : ''}</div>
+      <span class="wb-tip" style="margin-top:6px">${T ? 'Your moonstones are on their way to the team chest.' : 'Moonstones help the Great Bloom, and your team once you join one.'}</span>
+      <span class="lb-lbl" style="margin-top:auto">You've added ${fmt(M.week)} this week</span>`;
+    fl.append(front, back); pages.append(p2, fl); right.style.visibility = 'hidden';
+    requestAnimationFrame(() => requestAnimationFrame(() => fl.classList.add('turned')));
+    back.querySelector('.wb-back-btn').onclick = () => { sfx.tap(); fl.classList.remove('turned'); setTimeout(() => { if (!fl.classList.contains('turned')) { fl.remove(); p2.remove(); right.style.visibility = ''; pages.append(hint, curl); } }, 1000); };
+  };
+}
+/* Firebase side of teams: real players share teams, help, trades, the leaderboard and the Great Bloom through Firestore.
+   Only in the iPhone/iPad app, once signed in to Firebase. Everything keeps working on the device when offline. */
+const TMR = {
+  base: () => 'https://firestore.googleapis.com/v1/projects/' + FB_CONFIG.projectId + '/databases/(default)/documents',
+  tok: null, busy: false, last: 0, c: { teams: [], tAt: 0, team: null, members: [], asks: [], trades: [], bloom: 0, joins: [] }, dirty: false, t: null,
+  on() { return !!(isNativeApp() && FB_CONFIG.apiKey && FB.user && FB.user.uid && gcPlugin() && gcPlugin().firebaseToken); },
+  uid() { return FB.user && FB.user.uid; },
+  async token() {
+    if (this.tok && this.tok.exp - Date.now() > 120000) return this.tok.v;
+    const r = await gcPlugin().firebaseToken(FB_CONFIG); this.tok = { v: r.token, exp: r.expires || Date.now() + 3000e3 }; return r.token;
+  },
+  async req(method, path, body, q) {
+    const url = (path.startsWith('http') ? path : this.base() + path) + (q ? (path.includes('?') ? '&' : '?') + q : '');
+    const headers = { Authorization: 'Bearer ' + await this.token(), 'Content-Type': 'application/json' };
+    const H = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.CapacitorHttp;
+    if (H && H.request) { const r = await H.request({ url, method, headers, data: body || undefined }); if (r.status >= 300) throw new Error('fs ' + r.status); return typeof r.data === 'string' ? (r.data ? JSON.parse(r.data) : {}) : r.data; }
+    const r = await fetch(url, { method, headers, body: body ? JSON.stringify(body) : undefined }); if (!r.ok) throw new Error('fs ' + r.status); const t = await r.text(); return t ? JSON.parse(t) : {};
+  },
+  // Firestore's typed values <-> plain objects
+  enc(v) {
+    if (v === null || v === undefined) return { nullValue: null };
+    if (typeof v === 'boolean') return { booleanValue: v };
+    if (typeof v === 'number') return Number.isInteger(v) ? { integerValue: String(v) } : { doubleValue: v };
+    if (typeof v === 'string') return { stringValue: v };
+    if (Array.isArray(v)) return { arrayValue: { values: v.map((x) => this.enc(x)) } };
+    return { mapValue: { fields: this.fields(v) } };
+  },
+  fields(o) { const f = {}; Object.keys(o).forEach((k) => { if (o[k] !== undefined) f[k] = this.enc(o[k]); }); return f; },
+  dec(v) {
+    if (!v) return null; if ('stringValue' in v) return v.stringValue; if ('integerValue' in v) return +v.integerValue; if ('doubleValue' in v) return v.doubleValue; if ('booleanValue' in v) return v.booleanValue;
+    if ('arrayValue' in v) return (v.arrayValue.values || []).map((x) => this.dec(x)); if ('mapValue' in v) return this.obj(v.mapValue.fields); return null;
+  },
+  obj(f) { const o = {}; Object.keys(f || {}).forEach((k) => { o[k] = this.dec(f[k]); }); return o; },
+  doc(d) { const o = this.obj(d.fields); o._id = d.name.split('/').pop(); return o; },
+  async get(path) { try { return this.doc(await this.req('GET', path)); } catch (e) { if (/ 404/.test(e.message)) return null; throw e; } },
+  async list(path, q) { const r = await this.req('GET', path, null, 'pageSize=60' + (q ? '&' + q : '')); return (r.documents || []).map((d) => this.doc(d)); },
+  async set(path, o, merge) { const mask = merge ? Object.keys(o).map((k) => 'updateMask.fieldPaths=' + encodeURIComponent(k)).join('&') : ''; return this.req('PATCH', path, { fields: this.fields(o) }, mask); },
+  async del(path) { try { await this.req('DELETE', path); } catch (e) {} },
+  async commit(writes) { return this.req('POST', this.base().replace(/\/documents$/, '/documents:commit'), { writes }); },
+  name(path) { return 'projects/' + FB_CONFIG.projectId + '/databases/(default)/documents' + path; },
+
+  /* ---- what the rest of the game calls ---- */
+  meDoc() { const M = msState(); return { name: S.username || 'Witch', wk: wkKey(), week: M.week, streak: pStreak(), last: (S.pst && S.pst.last) || '', upd: Date.now() }; },
+  async created(T) { if (!this.on()) return; const u = this.uid();
+    await this.set('/teams/' + T.id, { name: T.name, nameLc: T.name.toLowerCase(), motto: T.motto, badge: T.badge, open: !!T.open, minLvl: T.minLvl, cap: u, base: '', created: T.created, n: 1, wk: wkKey(), week: msState().week, streak: pStreak(), upd: Date.now() });
+    await this.set('/teams/' + T.id + '/members/' + u, Object.assign(this.meDoc(), { joined: Date.now() })); await this.set('/users/' + u, { team: T.id, name: S.username || '' }, true); this.refresh(true); },
+  async joined(T) { if (!this.on()) return; const u = this.uid(), ex = await this.get('/teams/' + T.id);
+    if (!ex) { const t = TMB.catalog().find((x) => x.id === T.id); if (t) await this.set('/teams/' + T.id, { name: t.name, nameLc: t.name.toLowerCase(), motto: t.motto, badge: t.badge, open: !!t.open, minLvl: t.minLvl, cap: '', base: t.id, created: 0, n: 1, wk: wkKey(), week: msState().week, streak: pStreak(), upd: Date.now() }); }
+    else if (ex.created) { S.team.created = ex.created; S.team.base = ex.base || null; save(); }
+    await this.set('/teams/' + T.id + '/members/' + u, Object.assign(this.meDoc(), { joined: Date.now() })); await this.set('/users/' + u, { team: T.id, name: S.username || '' }, true); this.refresh(true); },
+  async left(T) { if (!this.on() || !T) return; const u = this.uid(); await this.del('/teams/' + T.id + '/members/' + u); await this.set('/users/' + u, { team: '' }, true); this.c.members = []; this.c.asks = []; this.c.trades = []; },
+  addMs(k) { if (!this.on()) return; this.bloomAdd += k; this.later(); },
+  bloomAdd: 0,
+  later() { clearTimeout(this.t); this.t = setTimeout(() => this.push(), 4000); },
+  async push() { if (!this.on()) return; const u = this.uid();
+    try {
+      if (this.bloomAdd > 0) { const k = Math.min(100, this.bloomAdd); this.bloomAdd -= k; await this.commit([{ transform: { document: this.name('/global/bloom-' + monKey()), fieldTransforms: [{ fieldPath: 'total', increment: { integerValue: String(k) } }] } }]); }
+      if (S.team) { await this.set('/teams/' + S.team.id + '/members/' + u, this.meDoc(), true); await this.sums(); }
+    } catch (e) {}
+  },
+  // the team's totals for other players' lists: real members only (helpers are added on each device)
+  async sums() { if (!S.team) return; const ms = await this.list('/teams/' + S.team.id + '/members'); this.c.members = ms; const cur = ms.filter((m) => m.wk === wkKey());
+    await this.set('/teams/' + S.team.id, { n: ms.length, wk: wkKey(), week: cur.reduce((a, m) => a + (m.week || 0), 0), streak: ms.reduce((a, m) => a + (m.last === dayKey() || m.last === yesterdayKey() ? m.streak || 0 : 0), 0), upd: Date.now() }, true); },
+  async refresh(force) {
+    // reads are kept low: every 5 minutes in the greenhouse, every 30 seconds while the Teams screen is open
+    const open = !$('teamView').hidden; if (this.busy && force) this.again = true; if (!this.on() || this.busy || (!force && Date.now() - this.last < (open ? 30000 : 300000))) return; this.busy = true; this.last = Date.now(); const u = this.uid();
+    try {
+      if ((open && ['find', 'board'].includes(TMV.tab) && (force || Date.now() - this.c.tAt > 120000)) || (force && Date.now() - this.c.tAt > 300000) || !this.c.tAt) { this.c.teams = await this.list('/teams', 'orderBy=upd%20desc'); this.c.tAt = Date.now(); }
+      const b = await this.get('/global/bloom-' + monKey()); this.c.bloom = (b && b.total) || 0;
+      if (S.team) {
+        const T = S.team, ms = await this.list('/teams/' + T.id + '/members');
+        if (!ms.find((m) => m._id === u)) await this.set('/teams/' + T.id + '/members/' + u, Object.assign(this.meDoc(), { joined: T.at || Date.now() }));   // must be a member before reading help and trades
+        const [asks, trades] = await Promise.all([this.list('/teams/' + T.id + '/asks', 'orderBy=at%20desc'), this.list('/teams/' + T.id + '/trades', 'orderBy=at%20desc')]);
+        this.c.members = ms; this.c.asks = asks.filter((a) => Date.now() - a.at < 24 * 3600e3); this.c.trades = trades.filter((x) => Date.now() - x.at < 24 * 3600e3);
+        T.real = ms.filter((m) => m._id !== u).map((m, i) => ({ id: m._id, name: m.name, week: m.wk === wkKey() ? m.week || 0 : 0, streak: m.last === dayKey() || m.last === yesterdayKey() ? m.streak || 0 : 0, col: BOT_COLS[(tmHash(m._id) + i) % BOT_COLS.length], real: 1 }));
+        const mine = this.c.asks.find((a) => a.by === u && a.type === 'card' && a.at === (T.req.card && T.req.card.at)); if (mine && (mine.givers || []).length && T.req.card && T.req.card.t > Date.now()) T.req.card.t = Date.now();
+        await this.tradesIn(); save();
+        if (!$('teamView').hidden && TMV.tab !== 'make') tvRender(true);
+      }
+      await this.refs();
+    } catch (e) {} finally { this.busy = false; renderTeamBtn(); if (this.again) { this.again = false; setTimeout(() => this.refresh(true), 50); } }
+  },
+  /* real players' teams for the Find list, and extra members on helper teams */
+  teams() { const cat = new Set(TMB.catalog().map((t) => t.id)); return this.c.teams.filter((t) => !cat.has(t._id) && t._id !== (S.team && S.team.id) && t.name).map((t) => {
+    const T = { id: t._id, created: t.created || 0, real: [] }; const helpers = t.created ? TMB.members(T).length : 0;
+    return { id: t._id, name: t.name, motto: t.motto || '', badge: t.badge, open: !!t.open, minLvl: t.minLvl || TEAM_FROM, n: Math.min(TM_MAX, (t.n || 0) + Math.max(0, helpers - Math.max(0, (t.n || 0) - 1))), total: (t.wk === wkKey() ? t.week || 0 : 0) + (t.created ? TMB.members(T).reduce((a, m) => a + botWeekMs(m.id, Date.now(), m.joined), 0) : 0), streak: t.streak || 0, real: 1, created: t.created || 0 }; }); },
+  extra(id) { const t = this.c.teams.find((x) => x._id === id); return t ? { n: t.n || 0, week: t.wk === wkKey() ? t.week || 0 : 0, streak: t.streak || 0 } : null; },
+  bloomExtra() { return Math.max(0, this.c.bloom - msState().month); },
+  /* help between real players */
+  async ask(type, card, at) { if (!this.on() || !S.team) return; await this.set('/teams/' + S.team.id + '/asks/' + this.uid() + '-' + type + '-' + at, { by: this.uid(), name: S.username || '', type, card: card || '', at, givers: [] }); },
+  realAsks() { const u = this.uid(), out = [], spares = new Set(alSpares().map((c) => c.key)); if (!this.on()) return out;
+    this.c.asks.forEach((a) => { if (a.by === u || (a.givers || []).includes(u) || (a.givers || []).length >= 5 || Date.now() - a.at > 10 * 3600e3) return; if (a.type === 'card' && !spares.has(a.card)) return;
+      const m = (S.team.real || []).find((x) => x.id === a.by) || { name: a.name, col: '#8a5ad8' }; out.push({ id: 'r:' + a._id, t: a.at, by: m, type: a.type, card: a.type === 'card' ? alCard(a.card) : null, sent: (a.givers || []).length, real: a._id }); });
+    return out; },
+  async give(ask) { if (!this.on() || !S.team) return; const a = this.c.asks.find((x) => x._id === ask.real); if (!a) return; a.givers = (a.givers || []).concat(this.uid());
+    await this.commit([{ transform: { document: this.name('/teams/' + S.team.id + '/asks/' + a._id), fieldTransforms: [{ fieldPath: 'givers', appendMissingElements: { values: [{ stringValue: this.uid() }] } }] } }]); },
+  myGivers(type, at) { const a = this.c.asks.find((x) => x.by === this.uid() && x.type === type && x.at === at); return a ? (a.givers || []).length : 0; },
+  /* trades between real players */
+  async offer(x) { if (!this.on() || !S.team) return; await this.set('/teams/' + S.team.id + '/trades/' + this.uid() + '-' + x.at, { by: this.uid(), name: S.username || '', give: x.give, want: x.want, at: x.at, st: 'open', taker: '' }); },
+  realOffer() { const u = this.uid(), A = albumState(); if (!this.on()) return null;
+    const x = this.c.trades.find((t) => t.by !== u && t.st === 'open' && (A.c[t.want] || 0) > 1 && !A.c[t.give]); return x ? { real: x._id, give: x.give, want: x.want, by: x.name || 'A teammate', st: 'open' } : null; },
+  async take(x) { if (!this.on() || !S.team) return; await this.set('/teams/' + S.team.id + '/trades/' + x.real, { st: 'taken', taker: this.uid() }, true); },
+  async tradesIn() { const T = S.team, o = T && T.tout; if (!o || !o.real) return; const x = this.c.trades.find((t) => t._id === this.uid() + '-' + o.at); if (x && x.st === 'taken' && o.t > Date.now()) { o.t = Date.now(); o.by = (T.real || []).find((m) => m.id === x.taker) ? (T.real || []).find((m) => m.id === x.taker).name : o.by; } },
+  async cancelOffer(o) { if (!this.on() || !S.team || !o) return; await this.set('/teams/' + S.team.id + '/trades/' + this.uid() + '-' + o.at, { st: 'gone' }, true); },
+  /* invite codes */
+  async referred(code) { if (!this.on()) return; S.ref.uid = this.uid(); save(); },
+  async refs() { const u = this.uid(), code = refCode();
+    if (!S.refReg) { await this.set('/refs/' + code, { uid: u }); S.refReg = 1; save(); }
+    if (S.ref && S.ref.by && (S.level || 1) > 10 && !S.ref.told) { await this.set('/refs/' + S.ref.by + '/joins/' + u, { lvl10: true, at: Date.now() }); S.ref.told = 1; save(); }
+    const js = await this.list('/refs/' + code + '/joins'); S.refPaid = S.refPaid || [];
+    const fresh = js.filter((j) => j.lvl10 && !S.refPaid.includes(j._id)); if (fresh.length) { fresh.forEach((j) => S.refPaid.push(j._id)); save(); gainGems(10 * fresh.length, { left: innerWidth / 2 - 20, top: innerHeight / 2 - 20, width: 40, height: 40 }); toast(fresh.length > 1 ? fresh.length + ' friends you invited reached level 10: ' + 10 * fresh.length + ' gems!' : 'A friend you invited reached level 10: 10 gems!'); }
+  }
+};
+
 /* ---------- Mini-games: eight quick games that cost no lives. A few prize plays a day pay coins and an album card. ---------- */
 const MG = { cur: null, ctl: null, PLAYS: 3, FROM: 6 };
 const MG_GAMES = [
@@ -4082,7 +4898,7 @@ function mgBroom(c) {
         if (safe <= 0) { hp--; safe = 1.1; sfx.bad(); haptic('bad'); me.classList.remove('hit'); void me.offsetWidth; me.classList.add('hit'); hud(); if (hp <= 0) { c.lose('Too many bats! Glide between them and try again.'); return; } } }
       if (o.x < -60) { o.el.remove(); obs.splice(i, 1); } } });
 }
-{ const x = $('mgX'); if (x) x.addEventListener('click', () => { sfx.tap(); if (MG.bonus) bonusEnd(); else screenWipe(mgClose); }); const hg = $('homeGames'); if (hg) hg.addEventListener('click', openGames); const ha = $('homeAlbum'); if (ha) ha.addEventListener('click', () => { sfx.tap(); openAlbum(); }); const hv = $('homeVisitor'); if (hv) hv.addEventListener('click', () => { sfx.tap(); openVisitor(false); });
+{ const x = $('mgX'); if (x) x.addEventListener('click', () => { sfx.tap(); if (MG.bonus) bonusEnd(); else screenWipe(mgClose); }); const hg = $('homeGames'); if (hg) hg.addEventListener('click', openGames); const ha = $('homeAlbum'); if (ha) ha.addEventListener('click', () => { sfx.tap(); openAlbum(); }); const ht = $('homeTeam'); if (ht) ht.addEventListener('click', () => tvOpen()); const hv = $('homeVisitor'); if (hv) hv.addEventListener('click', () => { sfx.tap(); openVisitor(false); });
   let rz = 0; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { if (MG.cur && MG.ctl && !MG.ctl.over) { const r = $('mgStage').getBoundingClientRect(); if (Math.abs(r.width - MG.ctl.W) > 40 || Math.abs(r.height - MG.ctl.H) > 40) mgStart(MG.cur); } }, 300); }); }
 /* ---------- Double Magic Hour: a few times a day, 30 minutes of double coins and energy from wins ---------- */
 const X2_MS = 30 * 60000;
@@ -5357,6 +6173,7 @@ async function winLevel() {
   const firstClear = !S.stars[n];
   const starGain = Math.max(0, stars - (S.stars[n] || 0));
   const dbl = x2Active() ? 2 : 1;   // Double Magic Hour doubles coins and energy
+  const msWon = msWin(n, firstClear, dbl);   // moonstones for teams and the Great Bloom
   const energy = (firstClear ? G.def.energy : Math.ceil(G.def.energy / 2)) * dbl * (visitPerk('energy') ? 2 : 1);   // a visitor can add to these
   const coins = coinsPaid ? coinsDue : Math.round(((firstClear ? G.def.coins : Math.ceil(G.def.coins / 2)) + bonus) * dbl * (visitPerk('coins') ? 1.5 : 1));
   visitWin(); if (firstClear && n % 5 === 0) S.bonusPend = Math.random() < 0.5 ? 'pour' : 'seed';   // a mini-game treat after every 5th level
@@ -5403,7 +6220,7 @@ async function winLevel() {
     setTimeout(() => { $('wbProgBar').style.width = Math.round(100 * hp2.tidy / hp2.step.tidy) + '%'; }, 700);
   } else $('wbProg').hidden = true;
   const wbFit = () => { const k = Math.min(innerWidth / 1280, innerHeight / 592) * 0.98; $('wbStage').style.transform = 'scale(' + k + ')'; };
-  wbFit(); $('winbook').hidden = false; addEventListener('resize', wbFit); wbPages();
+  wbFit(); $('winbook').hidden = false; addEventListener('resize', wbFit); wbPages(); wbPage2(msWon, n, dbl);
   setTimeout(() => $('wbNext').focus({ preventScroll: true }), 60);
   for (let i = 0; i < 3; i++) {
     setTimeout(() => {
