@@ -16,7 +16,7 @@ workflows:
         XCODE_WORKSPACE: ios/App/App.xcworkspace
         XCODE_SCHEME: App
       node: 20
-      xcode: latest
+      xcode: 26.4   # Xcode 27 cannot build this RevenueCat version yet (needs RevenueCat 5.78+); 26.x is still accepted by the App Store
       cocoapods: default
     triggering:
       events:
