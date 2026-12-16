@@ -33,6 +33,9 @@ workflows:
           sed -i '' "s/IPHONEOS_DEPLOYMENT_TARGET = [0-9.]*;/IPHONEOS_DEPLOYMENT_TARGET = 15.0;/g" ios/App/App.xcodeproj/project.pbxproj
           sed -i '' "s/platform :ios, '[0-9.]*'/platform :ios, '15.0'/" ios/App/Podfile
           npx cap sync ios
+          # Newer Xcode only builds for iOS 15 or later, but some plugin pods still ask for iOS 13: raise them all to 15
+          sed -i '' "s/IPHONEOS_DEPLOYMENT_TARGET = 1[0-4][0-9.]*;/IPHONEOS_DEPLOYMENT_TARGET = 15.0;/g" ios/App/Pods/Pods.xcodeproj/project.pbxproj
+          grep -c "IPHONEOS_DEPLOYMENT_TARGET = 15.0;" ios/App/Pods/Pods.xcodeproj/project.pbxproj
       - name: App icon
         script: npx @capacitor/assets generate --ios --iconBackgroundColor '#1d1027'
       - name: Landscape only, full screen, no status bar, iPhone and iPad
