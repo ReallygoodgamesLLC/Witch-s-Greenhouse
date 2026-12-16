@@ -1,0 +1,70 @@
+rules_version = '2';
+// Witch's Greenhouse: teams, help, trades, invite codes and the Great Bloom.
+// Paste this into Firebase console > Firestore Database > Rules, then Publish.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function me() { return request.auth.uid; }
+    function small(n) { return n is int && n >= 0 && n <= 100000; }
+    function onlyChanges(keys) { return request.resource.data.diff(resource.data).affectedKeys().hasOnly(keys); }
+    function member(team) { return exists(/databases/$(database)/documents/teams/$(team)/members/$(me())); }
+
+    match /teams/{team} {
+      allow read: if signedIn();
+      allow create: if signedIn()
+        && request.resource.data.name is string && request.resource.data.name.size() >= 3 && request.resource.data.name.size() <= 24
+        && (request.resource.data.cap == me() || request.resource.data.cap == '');
+      // members keep the team's totals up to date; only the captain changes the team's look and settings
+      allow update: if signedIn() && (
+        (member(team) && onlyChanges(['n', 'wk', 'week', 'streak', 'upd']) && small(request.resource.data.week) && request.resource.data.n <= 15)
+        || resource.data.cap == me());
+      allow delete: if false;
+
+      match /members/{uid} {
+        allow read: if signedIn();
+        allow create, update: if signedIn() && uid == me() && small(request.resource.data.week) && request.resource.data.streak is int && request.resource.data.streak <= 3650;
+        allow delete: if signedIn() && uid == me();
+      }
+      // asking for lives or a card; teammates add themselves to givers
+      match /asks/{ask} {
+        allow read: if signedIn() && member(team);
+        allow create: if signedIn() && member(team) && request.resource.data.by == me() && request.resource.data.givers.size() == 0;
+        allow update: if signedIn() && member(team) && (
+          resource.data.by == me()
+          || (onlyChanges(['givers']) && request.resource.data.givers.size() == resource.data.givers.size() + 1 && request.resource.data.givers.hasAll(resource.data.givers) && me() in request.resource.data.givers && request.resource.data.givers.size() <= 5));
+        allow delete: if signedIn() && resource.data.by == me();
+      }
+      // one-for-one card trades inside a team
+      match /trades/{trade} {
+        allow read: if signedIn() && member(team);
+        allow create: if signedIn() && member(team) && request.resource.data.by == me() && request.resource.data.st == 'open';
+        allow update: if signedIn() && member(team) && (
+          (resource.data.by == me() && onlyChanges(['st']))
+          || (resource.data.st == 'open' && resource.data.by != me() && onlyChanges(['st', 'taker']) && request.resource.data.st == 'taken' && request.resource.data.taker == me()));
+        allow delete: if signedIn() && resource.data.by == me();
+      }
+    }
+
+    match /users/{uid} {
+      allow read, write: if signedIn() && uid == me();
+    }
+
+    // invite codes: a code points to its owner; friends record when they reach level 10
+    match /refs/{code} {
+      allow read: if signedIn();
+      allow create: if signedIn() && request.resource.data.uid == me();
+      allow update, delete: if false;
+      match /joins/{friend} {
+        allow read: if signedIn() && get(/databases/$(database)/documents/refs/$(code)).data.uid == me();
+        allow create, update: if signedIn() && friend == me() && get(/databases/$(database)/documents/refs/$(code)).data.uid != me();
+      }
+    }
+
+    // the Great Bloom: everyone can add a few moonstones at a time
+    match /global/{doc} {
+      allow read: if signedIn();
+      allow create: if signedIn() && request.resource.data.keys().hasOnly(['total']) && request.resource.data.total is int && request.resource.data.total <= 100;
+      allow update: if signedIn() && request.resource.data.keys().hasOnly(['total']) && request.resource.data.total > resource.data.total && request.resource.data.total <= resource.data.total + 100;
+    }
+  }
+}
